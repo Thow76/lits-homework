@@ -72,16 +72,6 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 - **Why:** The picture shows the moment, and the gap is one word or short phrase from a bank of four.
 - **Question for you:** There is no audio in this game. Is that on purpose, since the gap is short?
 
-### Find and fix the mistake.
-
-- **Game:** Find and fix. **Status:** live.
-- **Size:** 4 questions, 4 choices each.
-- **What the learner does:** Sees a sentence with the wrong part in red and taps the right words.
-- **How they work it out:** The wrong part is red and underlined. The tapped words are written over it, green if right and red if wrong.
-- **Supports:** picture.
-- **Why:** Reshaped with Andrew on 2026-11-08. The wrong part is already marked in red, so the learner's job is to choose the right words, using the picture.
-- **Question for you:** There is no audio. I think audio of the right sentence would give the answer away. Do you agree?
-
 ### Question words. Choose the answer.
 
 - **Game:** Choose the answer. **Status:** live.
@@ -122,6 +112,7 @@ No games yet.
 
 ## Not made into games
 
+- **Find and fix the mistake (worksheet page 16):** Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
 - **Person place or thing (worksheet page 19):** Removed by Andrew on 2026-11-08. It suits the live class, not the app.
 - **Capital letters:** Planned for Whole story from the worksheet, never agreed or built.
 - **Spell it for "shopping list" and "shop assistant":** The letter boxes cannot show a space between two words.

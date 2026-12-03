@@ -125,22 +125,6 @@ sections:
         questions:
           - There is no audio in this game. Is that on purpose, since the gap is short?
 
-      - recipe: find-and-fix
-        status: live
-        title: Find and fix the mistake.
-        options: [looks at, A shop assistant, helps, self-checkout]
-        items:
-          - {sentence: "Anita pays at her shopping list.",             wrong: pays at,  answer: looks at,         image: story-looks-at-list.jpg}
-          - {sentence: "Rice helps Anita.",                            wrong: Rice,     answer: A shop assistant, image: story-assistant-pointing.jpg}
-          - {sentence: "A shop assistant looks at Anita to find rice.", wrong: looks at, answer: helps,            image: story-assistant-helps.jpg}
-          - {sentence: "Anita pays at the basket.",                    wrong: "basket.",  answer: self-checkout,    image: story-pays.jpg}
-        supports: [picture]
-        why: >-
-          Reshaped with Andrew on 2026-11-08. The wrong part is already marked in red, so the learner's job
-          is to choose the right words, using the picture.
-        questions:
-          - There is no audio. I think audio of the right sentence would give the answer away. Do you agree?
-
       - recipe: choose-answer
         status: live
         title: Question words. Choose the answer.
@@ -195,6 +179,8 @@ sections:
 
 # Activities from the worksheet that are not games in the app, and why.
 dropped:
+  - name: Find and fix the mistake (worksheet page 16)
+    why: Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
   - name: Person place or thing (worksheet page 19)
     why: Removed by Andrew on 2026-11-08. It suits the live class, not the app.
   - name: Capital letters

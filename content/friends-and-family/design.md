@@ -18,9 +18,6 @@ These games are NOT built yet.
 - Whole story: Word order
 - Understanding the story: Match the picture to the sentence.
 - Understanding the story: Complete the sentences.
-- Understanding the story: Find and fix the mistake.
-- Understanding the story: Question words. Choose the answer.
-- Understanding the story: Complete the answers.
 - Conversation practice: Put the conversation in order.
 
 ## Vocabulary
@@ -89,35 +86,6 @@ These games are NOT built yet.
 - **Supports:** picture.
 - **Why:** Sentences, word bank and pictures exactly as PLAN.md gives them for "Complete the sentences". The picture shows the action and the gap is one action word.
 
-### Find and fix the mistake.
-
-- **Game:** Find and fix. **Status:** proposed (not built).
-- **Size:** 4 questions, 4 choices each.
-- **What the learner does:** Sees a sentence with the wrong part in red and taps the right words.
-- **How they work it out:** The wrong part is red and underlined. The tapped words are written over it, green if right and red if wrong.
-- **Supports:** picture.
-- **Why:** The four sentences and the word bank exactly as PLAN.md gives them. Built the way you reshaped it on Shopping: the wrong word is already red, and the learner chooses the right word using the picture.
-
-### Question words. Choose the answer.
-
-- **Game:** Choose the answer. **Status:** proposed (not built).
-- **Size:** 3 questions, 3 choices each.
-- **What the learner does:** Reads a question and taps one of the answers.
-- **How they work it out:** A question at the top and a list of answer buttons. Tapping one answers.
-- **Supports:** none (text only).
-- **Why:** The three questions and their choices exactly as PLAN.md gives them.
-- **Question for you:** This is the same text-only game as on Shopping, so your answer there (what should the learner hold on to?) applies here too. I have not added a picture or audio.
-
-### Complete the answers.
-
-- **Game:** Missing word. **Status:** proposed (not built).
-- **Size:** 5 questions, 5 choices each.
-- **What the learner does:** Sees a sentence with a gap and taps a word from the word bank.
-- **How they work it out:** The gap is a line in the sentence. The tapped word is written on the line, green if right and red if wrong.
-- **Supports:** none (text only).
-- **Why:** The five questions and answer sentences exactly as PLAN.md gives them ("Check the answers").
-- **Question for you:** Text only, as on Shopping. Same question as above.
-
 ## Conversation practice
 
 ### Put the conversation in order.
@@ -137,6 +105,8 @@ No games yet.
 
 ## Not made into games
 
+- **Find and fix the mistake:** Andrew removed this game on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
+- **Question words (Choose the answer, Complete the answers):** On hold. Andrew said on 2026-12-03 that these do not work as games as they are, text only with nothing to hold on to. A different presentation is being decided.
 - **Understanding the actions, part 1 (watch a clip, choose the action):** Needs video in the app, which is a later phase. The clips and montages are ready.
 - **Say the sentence, Read and copy / trace, Make the sentence, Capital or lowercase, What is a sentence:** Class and booklet activities (see the plan, section 1). Not proposed as games.
 - **Listen (the 9 sentences) and Whole story listen and read:** Need the story player, a new game type in a later phase.

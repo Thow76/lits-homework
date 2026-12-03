@@ -143,47 +143,6 @@ sections:
           Sentences, word bank and pictures exactly as PLAN.md gives them for "Complete the sentences".
           The picture shows the action and the gap is one action word.
 
-      - recipe: find-and-fix
-        status: proposed
-        title: Find and fix the mistake.
-        options: [meets, waves, chat, watch]
-        items:
-          - {sentence: "He waves Dawit at the bus station.",   wrong: waves, answer: meets, image: "images/story/02_He meets Dawit at the bus station.png"}
-          - {sentence: "Dawit meets goodbye.",                 wrong: meets, answer: waves, image: "images/story/09_Dawit waves goodbye.png"}
-          - {sentence: "They watch about friends and family.", wrong: watch, answer: chat,  image: "images/story/05_They chat about friends and family.png"}
-          - {sentence: "They chat a film.",                    wrong: chat,  answer: watch, image: "images/story/07_They watch a film.png"}
-        supports: [picture]
-        why: >-
-          The four sentences and the word bank exactly as PLAN.md gives them. Built the way you reshaped it
-          on Shopping: the wrong word is already red, and the learner chooses the right word using the picture.
-
-      - recipe: choose-answer
-        status: proposed
-        title: Question words. Choose the answer.
-        items:
-          - {question: "Where does Dawit live?", answer: Glasgow,    wrong: [Tesfaye, coffee and cake]}
-          - {question: "Where do they go?",      answer: the cinema, wrong: [Dawit, a film]}
-          - {question: "What do they watch?",    answer: a film,     wrong: [Tesfaye, the bus station]}
-        supports: []
-        why: The three questions and their choices exactly as PLAN.md gives them.
-        questions:
-          - This is the same text-only game as on Shopping, so your answer there (what should the learner hold on to?) applies here too. I have not added a picture or audio.
-
-      - recipe: missing-word
-        status: proposed
-        title: Complete the answers.
-        bank: [Dawit, Glasgow, coffee and cake, the cinema, a film]
-        items:
-          - {sentence: "WHO does Tesfaye visit? Tesfaye visits ___.",    answer: Dawit}
-          - {sentence: "WHERE does Dawit live? Dawit lives in ___.",     answer: Glasgow}
-          - {sentence: "WHAT do they have at the café? They have ___.",  answer: coffee and cake}
-          - {sentence: "WHERE do they go? They go to ___.",              answer: the cinema}
-          - {sentence: "WHAT do they watch? They watch ___.",            answer: a film}
-        supports: []
-        why: The five questions and answer sentences exactly as PLAN.md gives them ("Check the answers").
-        questions:
-          - Text only, as on Shopping. Same question as above.
-
   - id: conversation
     title: Conversation practice
     release: 2099-01-01
@@ -208,6 +167,10 @@ sections:
     games: []
 
 dropped:
+  - name: Find and fix the mistake
+    why: Andrew removed this game on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
+  - name: Question words (Choose the answer, Complete the answers)
+    why: On hold. Andrew said on 2026-12-03 that these do not work as games as they are, text only with nothing to hold on to. A different presentation is being decided.
   - name: Understanding the actions, part 1 (watch a clip, choose the action)
     why: Needs video in the app, which is a later phase. The clips and montages are ready.
   - name: Say the sentence, Read and copy / trace, Make the sentence, Capital or lowercase, What is a sentence
