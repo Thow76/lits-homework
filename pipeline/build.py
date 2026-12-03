@@ -155,7 +155,15 @@ def story_questions(unit, g, where):
         if 'audio' in it:
             item['audio'] = it['audio']
         items.append(item)
-    return {'type': 'story-question', 'title': g['title'], 'items': items}
+    act = {'type': 'story-question', 'title': g['title']}
+    if g.get('intro'):
+        intro = g['intro']
+        need(intro.get('text') and intro.get('rows'), f'{where}: intro needs text and rows')
+        for code, tr in (intro.get('l2') or {}).items():
+            need(len(tr.get('rows', [])) == len(intro['rows']), f'{where}: intro l2 "{code}" needs one line for each row')
+        act['intro'] = intro
+    act['items'] = items
+    return act
 
 
 def conversation_order(unit, g, where):
@@ -262,7 +270,7 @@ def build(unit):
     if story:
         need(story.get('pages'), 'story: there are no pages')
         out['story'] = {'title': story.get('title', 'The story'),
-                        'pages': [{k: pg[k] for k in ('text', 'image', 'audio') if k in pg} for pg in story['pages']]}
+                        'pages': [{k: pg[k] for k in ('text', 'image', 'audio', 'l2') if k in pg} for pg in story['pages']]}
         need(all('text' in pg for pg in out['story']['pages']), 'story: every page needs its sentence (text)')
     out['sections'] = sections
     return out
@@ -278,6 +286,9 @@ def check(unit, built, src):
     for sec in built['sections']:
         for act in sec['activities']:
             t = act['title']
+            for r in (act.get('intro') or {}).get('rows', []):
+                if 'image' in r:
+                    need((src / r['image']).is_file(), f'{sec["id"]} / {t} / intro: file {r["image"]} is not in {src.relative_to(ROOT)}/')
             for i, it in enumerate(act['items'], 1):
                 q = f'{sec["id"]} / {t} / question {i}'
                 opts = it.get('options') or act.get('bank')
@@ -309,6 +320,7 @@ def copy_media(built, src, dst):
     never overwritten: learners' phones have it, and it may have been resized for the page."""
     copied, differ = [], []
     names = [pg[k] for pg in (built.get('story') or {}).get('pages', []) for k in ('image', 'audio') if k in pg]
+    names += [r['image'] for sec in built['sections'] for act in sec['activities'] for r in (act.get('intro') or {}).get('rows', []) if 'image' in r]
     for sec in built['sections']:
         for act in sec['activities']:
             for it in act['items']:

@@ -7,17 +7,26 @@
    {
     "text": "Amina goes to the shop.",
     "image": "../dummy/shop.svg",
-    "audio": "../dummy/s1.mp3"
+    "audio": "../dummy/s1.mp3",
+    "l2": {
+     "ar": "أمينة تذهب إلى المتجر."
+    }
    },
    {
     "text": "She buys bread.",
     "image": "../dummy/bread.svg",
-    "audio": "../dummy/s2.mp3"
+    "audio": "../dummy/s2.mp3",
+    "l2": {
+     "ar": "تشتري الخبز."
+    }
    },
    {
     "text": "She buys milk.",
     "image": "../dummy/milk.svg",
-    "audio": "../dummy/s3.mp3"
+    "audio": "../dummy/s3.mp3",
+    "l2": {
+     "ar": "تشتري الحليب."
+    }
    }
   ]
  },
@@ -29,6 +38,31 @@
     {
      "type": "story-question",
      "title": "Listen. Choose the answer.",
+     "intro": {
+      "title": "Question words",
+      "text": "This game is about places and things.",
+      "rows": [
+       {
+        "word": "Where?",
+        "meaning": "a place",
+        "image": "../dummy/shop.svg"
+       },
+       {
+        "word": "What?",
+        "meaning": "a thing",
+        "image": "../dummy/bread.svg"
+       }
+      ],
+      "l2": {
+       "ar": {
+        "text": "هذه اللعبة عن الأماكن والأشياء.",
+        "rows": [
+         "أين؟ = مكان",
+         "ماذا؟ = شيء"
+        ]
+       }
+      }
+     },
      "items": [
       {
        "question": "Where does Amina go?",

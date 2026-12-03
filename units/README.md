@@ -228,3 +228,29 @@ A question about the story with picture answers. Needs the unit's `story`.
   page under the heading "Look again." with its picture, sentence and Listen. Try again brings the
   question back with the tried answer switched off. Lives and points are the same as every game.
 - `audio` — optional recording of the question; Listen sits below the answers.
+
+### intro (instruction screen, own-language help and summary)
+
+A `story-question` game may carry an `intro`:
+
+```json
+"intro": {
+  "title": "Question words",
+  "text": "This game is about people, places and things.",
+  "rows": [ { "word": "Who?", "meaning": "a person", "image": "shop-assistant.jpg" } ],
+  "l2": { "ar": { "text": "…", "rows": ["مَن؟ = شخص"] } }
+}
+```
+
+- Before the game's first question the learner sees one instruction screen: `text`, then one row for
+  each question word. Start begins the game.
+- `l2` holds the same text in the learner's own language, keyed by a language code that
+  `strings.json` knows. Until a language is chosen, the screen shows one button for each language,
+  written in that language. The choice is remembered for every unit (`lits.lang`). A phone set to
+  one of those languages counts as having chosen it.
+- A story page may also carry `"l2": { "ar": "…" }`. When a language is chosen, Look again shows a
+  help button written in that language; tapping it shows the story sentence in that language and
+  what the question word means. It is offered only after a wrong answer and lasts for that
+  question only. The English always stays on screen.
+- After the game's last question a summary shows each question word with one question and its
+  answer, and the own-language meaning when a language is chosen.

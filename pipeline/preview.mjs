@@ -126,7 +126,9 @@ for (let si = 0; si < unit.sections.length; si++) {
     const q = await page.evaluate(() => { const r = window.LITS.run; const x = r.qs[r.idx]; return { type: x.type, item: x.item, idx: r.idx, act: r.section.activities.indexOf(x.activity), title: x.activity.title }; });
     const row = { section: sec, q, n: i + 1, of: n };
     try {
-      await page.locator('.qcontent').waitFor(); await settle(page);
+      await page.locator('.qcontent').waitFor();
+      if (await page.locator('.btn[data-key="start"]').count()) await page.locator('.btn[data-key="start"]').click(); // a game's instruction screen
+      await settle(page);
       row.fits = await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1);
       row.start = await shot(page);
       await remember(page);
@@ -140,6 +142,7 @@ for (let si = 0; si < unit.sections.length; si++) {
       row.afterRight = await moved(page); row.right = await shot(page);
       row.score = await page.evaluate(() => window.LITS.run.pending);
       await page.locator('.btn[data-key="next"]').click();
+      if (await page.locator('.sum-q').count()) await page.locator('.btn[data-key="next"]').click(); // a game's summary screen
     } catch (err) { row.error = String(err.message || err).split('\n')[0]; failed++; results.push(row); console.log(`  FAIL ${sec.id} question ${i + 1}: ${row.error}`); break; }
     results.push(row);
   }

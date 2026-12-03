@@ -23,7 +23,8 @@
     "countingNote": "This page counts visits anonymously. It does not record names or scores.",
     "back": "Back",
     "pictures": "Pictures",
-    "text": "Text"
+    "text": "Text",
+    "start": "Start"
   },
   "ar": {
     "name": "العربية",
@@ -47,6 +48,8 @@
     "countingNote": "تحسب هذه الصفحة الزيارات بشكل مجهول. لا تسجل الأسماء أو الدرجات.",
     "back": "رجوع",
     "pictures": "صور",
-    "text": "نص"
+    "text": "نص",
+    "start": "ابدأ",
+    "helpOwn": "مساعدة بالعربية"
   }
 }

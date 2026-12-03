@@ -171,6 +171,29 @@
         if (page.audio) look.appendChild(ctx.listenButton(page.audio));
         ctx.root.appendChild(look);
         if (ctx.head) ctx.head.textContent = ctx.activity.lookTitle || 'Look again.';
+        // Help in the learner's own language: only here, after a wrong answer, and only for this question.
+        const own = ctx.own && ctx.own();
+        const tr = own && page.l2 && page.l2[own];
+        if (tr && ctx.actions) {
+          const hb = ctx.ownSpan('button', 'btn secondary help-own', ctx.ownText('helpOwn') || own); hb.type = 'button'; hb.id = 'helpOwn';
+          hb.addEventListener('click', () => {
+            hb.remove();
+            const help = ctx.el('div', 'own-help');
+            help.appendChild(ctx.ownSpan('p', 'own-sentence', tr));
+            const intro = ctx.activity.intro || {};
+            const i = (intro.rows || []).findIndex((r) => String(r.word).replace(/\?$/, '') === it.highlight);
+            if (i >= 0) {
+              const box = ctx.el('div', 'story own-meaning');
+              const line = ctx.el('div'); line.appendChild(ctx.el('span', 'qword', intro.rows[i].word)); line.appendChild(document.createTextNode(' = ' + intro.rows[i].meaning));
+              box.appendChild(line);
+              const m = intro.l2 && intro.l2[own] && intro.l2[own].rows && intro.l2[own].rows[i];
+              if (m) box.appendChild(ctx.ownSpan('div', null, m));
+              help.appendChild(box);
+            }
+            const s = look.querySelector('.story-sentence'); s.classList.add('tight'); s.after(help);
+          });
+          ctx.actions.appendChild(hb);
+        }
         window.scrollTo(0, 0);
       };
       const hideLook = () => {
