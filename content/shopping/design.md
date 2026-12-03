@@ -80,38 +80,7 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 - **How they work it out:** The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.
 - **Supports:** picture.
 - **Why:** Approved by Andrew on the planning form (P2), 2026-12-03. The six different questions from the three text games, each asked once, in story order. Every answer is a picture from the story. The three answers are different kinds of thing (a person, a place, a thing), so the question word decides. After a wrong tap the game shows the story page that holds the answer (Look again). The questions have no audio, by Andrew's decision (2026-12-03): the audio belongs to the story sentence that holds the answer, which Look again plays.
-- **Question for you:** The three text games below are still here because you have not decided P4. Until then the same questions are asked again after this game.
 - **Question for you:** The right answers are the ones already in the text games, with "the" added to supermarket and self-checkout. Please check them.
-
-### Question words. Choose the answer.
-
-- **Game:** Choose the answer. **Status:** live.
-- **Size:** 3 questions, 3 choices each.
-- **What the learner does:** Reads a question and taps one of the answers.
-- **How they work it out:** A question at the top and a list of answer buttons. Tapping one answers.
-- **Supports:** none (text only).
-- **Why:** From worksheet page 17. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-- **Question for you:** This game is text only, with no picture and no audio. What should the learner hold on to here?
-
-### Complete the answers.
-
-- **Game:** Missing word. **Status:** live.
-- **Size:** 5 questions, 5 choices each.
-- **What the learner does:** Sees a sentence with a gap and taps a word from the word bank.
-- **How they work it out:** The gap is a line in the sentence. The tapped word is written on the line, green if right and red if wrong.
-- **Supports:** none (text only).
-- **Why:** From worksheet page 18. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-- **Question for you:** This game is text only, with no picture and no audio. What should the learner hold on to here?
-
-### Read. Choose the answer.
-
-- **Game:** Choose the answer. **Status:** live.
-- **Size:** 6 questions, 3 choices each.
-- **What the learner does:** Reads a question and taps one of the answers.
-- **How they work it out:** A question at the top and a list of answer buttons. Tapping one answers.
-- **Supports:** none (text only).
-- **Why:** From worksheet page 21. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-- **Question for you:** This game is text only, and the story is not shown. What should the learner hold on to here?
 
 ## Conversation practice
 
@@ -123,6 +92,7 @@ No games yet.
 
 ## Not made into games
 
+- **Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21):** Removed by Andrew on 2026-12-03. Text only, repetitive, and nothing to hold on to. Replaced by the picture game "Choose the answer.", which asks the same six questions once each.
 - **Find and fix the mistake (worksheet page 16):** Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
 - **Person place or thing (worksheet page 19):** Removed by Andrew on 2026-11-08. It suits the live class, not the app.
 - **Capital letters:** Planned for Whole story from the worksheet, never agreed or built.

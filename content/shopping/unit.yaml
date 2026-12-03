@@ -165,50 +165,7 @@ sections:
           The questions have no audio, by Andrew's decision (2026-12-03): the audio belongs to the story sentence
           that holds the answer, which Look again plays.
         questions:
-          - The three text games below are still here because you have not decided P4. Until then the same questions are asked again after this game.
           - The right answers are the ones already in the text games, with "the" added to supermarket and self-checkout. Please check them.
-
-      - recipe: choose-answer
-        status: live
-        title: Question words. Choose the answer.
-        items:
-          - {question: "Who helps Anita?",      answer: shop assistant, wrong: [supermarket, rice]}
-          - {question: "Where does Anita pay?", answer: self-checkout,  wrong: [shopping list, bread]}
-          - {question: "What does Anita buy?",  answer: milk,           wrong: [shop assistant, school]}
-        supports: []
-        why: From worksheet page 17. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-        questions:
-          - This game is text only, with no picture and no audio. What should the learner hold on to here?
-
-      - recipe: missing-word
-        status: live
-        title: Complete the answers.
-        bank: [supermarket, milk, rice, shop assistant, self-checkout]
-        items:
-          - {sentence: "Where is Anita? Anita is at the ___.",      answer: supermarket}
-          - {sentence: "Who helps Anita? A ___ helps Anita.",       answer: shop assistant}
-          - {sentence: "What does Anita buy? Anita buys ___.",      answer: milk}
-          - {sentence: "Where does Anita pay? Anita pays at the ___.", answer: self-checkout}
-          - {sentence: "What does the assistant help Anita find? The assistant helps Anita find ___.", answer: rice}
-        supports: []
-        why: From worksheet page 18. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-        questions:
-          - This game is text only, with no picture and no audio. What should the learner hold on to here?
-
-      - recipe: choose-answer
-        status: live
-        title: Read. Choose the answer.
-        items:
-          - {question: "Where is Anita?",          answer: supermarket,               wrong: [home, school]}
-          - {question: "What does Anita have?",    answer: a shopping list,           wrong: [a bus ticket, a letter]}
-          - {question: "What does Anita buy?",     answer: "milk, bread and bananas", wrong: [tea and coffee, apples and potatoes]}
-          - {question: "Who helps Anita?",         answer: a shop assistant,          wrong: [a doctor, a teacher]}
-          - {question: "What does the assistant help her find?", answer: rice,        wrong: [bread, milk]}
-          - {question: "Where does Anita pay?",    answer: self-checkout,             wrong: [bus stop, café]}
-        supports: []
-        why: From worksheet page 21. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
-        questions:
-          - This game is text only, and the story is not shown. What should the learner hold on to here?
 
   - id: conversation
     title: Conversation practice
@@ -222,6 +179,8 @@ sections:
 
 # Activities from the worksheet that are not games in the app, and why.
 dropped:
+  - name: Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21)
+    why: Removed by Andrew on 2026-12-03. Text only, repetitive, and nothing to hold on to. Replaced by the picture game "Choose the answer.", which asks the same six questions once each.
   - name: Find and fix the mistake (worksheet page 16)
     why: Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
   - name: Person place or thing (worksheet page 19)
