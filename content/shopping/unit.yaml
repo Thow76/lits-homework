@@ -1,0 +1,203 @@
+# Shopping unit file. This is the one place the unit's content is written.
+# `python3 pipeline/build.py shopping` turns it into units/shopping/unit.json.
+#
+# status on each game:
+#   live      already on learners' phones, settled with Andrew. Must rebuild exactly as it is.
+#   approved  Andrew approved it in the design note. Built.
+#   proposed  waiting for Andrew. Shown in the design note only. NOT built.
+# why / questions feed the design note (content/shopping/design.md).
+
+id: shopping
+title: Shopping
+
+# The new words. key = the word as learners see it.
+words:
+  rice:           {image: rice.jpg,           audio: rice.mp3}
+  shopping list:  {image: shopping-list.jpg,  audio: shopping-list.mp3}
+  shop assistant: {image: shop-assistant.jpg, audio: shop-assistant.mp3}
+  self-checkout:  {image: self-checkout.jpg,  audio: self-checkout.mp3}
+  basket:         {image: basket.jpg,         audio: basket.mp3}
+
+# Story sentences used in games. picture = the scene that shows this moment.
+sentences:
+  has-list:
+    text: She has a shopping list.
+    audio: She-has-a-shopping-list.mp3
+    picture: she-has-a-shopping-list.jpg
+  helps-rice:
+    text: A shop assistant helps Anita to find rice.
+    audio: A-shop-assistant-helps-Anita-to-find-rice.mp3
+    picture: a-shop-assistant-helps-Anita-to-find-rice.jpg
+  in-basket:
+    text: Anita has everything on her list in the basket.
+    audio: Anita-has-everything-on-her-list-in-the-basket.mp3
+    picture: Anita-has-everything-on-her-list-in-the-basket.jpg
+  pays:
+    text: She pays at the self-checkout.
+    audio: She-pays-at-the-self-checkout.mp3
+    picture: she-pays-at-the-self-checkout.jpg
+
+sections:
+  - id: vocabulary
+    title: Vocabulary
+    release: 2026-10-29
+    games:
+      - recipe: match-words
+        status: live
+        title: Match the picture to the word.
+        words: [rice, shopping list, shop assistant, self-checkout, basket]
+        options: [self-checkout, basket, shopping list, shop assistant, rice]
+        supports: [picture]
+        why: The picture carries the meaning. The learner only has to recognise the written word.
+
+      - recipe: which-word
+        status: live
+        title: Complete the sentence with the missing word.
+        options: [shopping list, rice, basket, self-checkout]
+        items:
+          - {sentence: has-list,   gap: shopping list}
+          - {sentence: helps-rice, gap: rice}
+          - {sentence: in-basket,  gap: basket}
+          - {sentence: pays,       gap: self-checkout}
+        supports: [audio, clue]
+        why: >-
+          Settled with Andrew on 2026-10-31 and 2026-11-18. More than one word fits the grammar of each gap,
+          so Listen plays the whole sentence and a Clue picture is offered after a wrong tap. A picture shown
+          from the start made learners tap the word for the picture and ignore the sentence.
+        questions:
+          - The four right answers are still waiting for your confirmation (shopping list, rice, basket, self-checkout).
+
+      - recipe: spell-it
+        status: live
+        title: Spell it
+        words: [self-checkout, rice, basket]
+        supports: [picture, audio]
+        why: >-
+          The picture says which word, and Listen gives its sound to hold on to while building it.
+          Only the word's own letters are offered. "shopping list" and "shop assistant" are left out
+          because the letter boxes cannot show a space.
+
+  - id: story
+    title: Whole story
+    release: 2026-11-03
+    games:
+      - recipe: word-order
+        status: live
+        title: Word order
+        sentences: [has-list, helps-rice, in-basket, pays]
+        supports: [audio]
+        why: >-
+          Nothing on the screen gives the order of the words, so Listen plays the sentence for the learner
+          to hold on to. Only the sentence's own words are offered, and Undo takes back one tap.
+        questions:
+          - There is no picture in this game today. Is that on purpose?
+
+  - id: understanding
+    title: Understanding the story
+    release: 2026-11-04
+    games:
+      - recipe: match-sentences
+        status: live
+        title: Match the picture to the sentence.
+        imageSize: large
+        items:
+          - {image: story-pays.jpg,            sentence: pays}
+          - {image: story-assistant-helps.jpg, sentence: helps-rice}
+          - {image: story-shopping-list.jpg,   sentence: has-list}
+        supports: [picture]
+        why: >-
+          Redone with Andrew on 2026-11-08 and 2026-11-18: three pictures that cannot be mistaken for
+          each other, three sentences, large pictures so the scene can be seen.
+        questions:
+          - The choices are whole sentences to read. Should the learner be able to hear them? The app cannot play audio for a choice today.
+
+      - recipe: missing-word
+        status: live
+        title: Complete the sentences.
+        bank: [looks at, shop assistant, helps, self-checkout]
+        items:
+          - {sentence: "Anita ___ her shopping list.",            answer: looks at,       image: story-looks-at-list.jpg}
+          - {sentence: "A ___ helps Anita.",                      answer: shop assistant, image: story-assistant-pointing.jpg}
+          - {sentence: "A shop assistant ___ Anita to find rice.", answer: helps,          image: story-assistant-helps.jpg}
+          - {sentence: "Anita pays at the ___.",                  answer: self-checkout,  image: story-pays.jpg}
+        supports: [picture]
+        why: The picture shows the moment, and the gap is one word or short phrase from a bank of four.
+        questions:
+          - There is no audio in this game. Is that on purpose, since the gap is short?
+
+      - recipe: find-and-fix
+        status: live
+        title: Find and fix the mistake.
+        options: [looks at, A shop assistant, helps, self-checkout]
+        items:
+          - {sentence: "Anita pays at her shopping list.",             wrong: pays at,  answer: looks at,         image: story-looks-at-list.jpg}
+          - {sentence: "Rice helps Anita.",                            wrong: Rice,     answer: A shop assistant, image: story-assistant-pointing.jpg}
+          - {sentence: "A shop assistant looks at Anita to find rice.", wrong: looks at, answer: helps,            image: story-assistant-helps.jpg}
+          - {sentence: "Anita pays at the basket.",                    wrong: "basket.",  answer: self-checkout,    image: story-pays.jpg}
+        supports: [picture]
+        why: >-
+          Reshaped with Andrew on 2026-11-08. The wrong part is already marked in red, so the learner's job
+          is to choose the right words, using the picture.
+        questions:
+          - There is no audio. I think audio of the right sentence would give the answer away. Do you agree?
+
+      - recipe: choose-answer
+        status: live
+        title: Question words. Choose the answer.
+        items:
+          - {question: "Who helps Anita?",      answer: shop assistant, wrong: [supermarket, rice]}
+          - {question: "Where does Anita pay?", answer: self-checkout,  wrong: [shopping list, bread]}
+          - {question: "What does Anita buy?",  answer: milk,           wrong: [shop assistant, school]}
+        supports: []
+        why: From worksheet page 17. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
+        questions:
+          - This game is text only, with no picture and no audio. What should the learner hold on to here?
+
+      - recipe: missing-word
+        status: live
+        title: Complete the answers.
+        bank: [supermarket, milk, rice, shop assistant, self-checkout]
+        items:
+          - {sentence: "Where is Anita? Anita is at the ___.",      answer: supermarket}
+          - {sentence: "Who helps Anita? A ___ helps Anita.",       answer: shop assistant}
+          - {sentence: "What does Anita buy? Anita buys ___.",      answer: milk}
+          - {sentence: "Where does Anita pay? Anita pays at the ___.", answer: self-checkout}
+          - {sentence: "What does the assistant help Anita find? The assistant helps Anita find ___.", answer: rice}
+        supports: []
+        why: From worksheet page 18. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
+        questions:
+          - This game is text only, with no picture and no audio. What should the learner hold on to here?
+
+      - recipe: choose-answer
+        status: live
+        title: Read. Choose the answer.
+        items:
+          - {question: "Where is Anita?",          answer: supermarket,               wrong: [home, school]}
+          - {question: "What does Anita have?",    answer: a shopping list,           wrong: [a bus ticket, a letter]}
+          - {question: "What does Anita buy?",     answer: "milk, bread and bananas", wrong: [tea and coffee, apples and potatoes]}
+          - {question: "Who helps Anita?",         answer: a shop assistant,          wrong: [a doctor, a teacher]}
+          - {question: "What does the assistant help her find?", answer: rice,        wrong: [bread, milk]}
+          - {question: "Where does Anita pay?",    answer: self-checkout,             wrong: [bus stop, café]}
+        supports: []
+        why: From worksheet page 21. The worksheet prints no answers, so the right answers were worked out from the story and are waiting for your check.
+        questions:
+          - This game is text only, and the story is not shown. What should the learner hold on to here?
+
+  - id: conversation
+    title: Conversation practice
+    release: 2099-01-22
+    games: []
+
+  - id: personalisation
+    title: Personalisation
+    release: 2099-01-29
+    games: []
+
+# Activities from the worksheet that are not games in the app, and why.
+dropped:
+  - name: Person place or thing (worksheet page 19)
+    why: Removed by Andrew on 2026-11-08. It suits the live class, not the app.
+  - name: Capital letters
+    why: Planned for Whole story from the worksheet, never agreed or built.
+  - name: Spell it for "shopping list" and "shop assistant"
+    why: The letter boxes cannot show a space between two words.
