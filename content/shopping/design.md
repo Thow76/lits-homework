@@ -72,15 +72,14 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 - **Why:** The picture shows the moment, and the gap is one word or short phrase from a bank of four.
 - **Question for you:** There is no audio in this game. Is that on purpose, since the gap is short?
 
-### Listen. Choose the answer.
+### Choose the answer.
 
 - **Game:** Story question. **Status:** approved.
 - **Size:** 6 questions, 3 choices each.
 - **What the learner does:** Sees a question about the story and taps one of three pictures.
 - **How they work it out:** The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.
 - **Supports:** picture.
-- **Why:** Approved by Andrew on the planning form (P2), 2026-12-03. The six different questions from the three text games, each asked once, in story order. Every answer is a picture from the story. The three answers are different kinds of thing (a person, a place, a thing), so the question word decides. After a wrong tap the game shows the story page that holds the answer (Look again).
-- **Question for you:** The questions have no recordings yet, so there is no Listen on the question. Will you record the six questions, or shall I generate them?
+- **Why:** Approved by Andrew on the planning form (P2), 2026-12-03. The six different questions from the three text games, each asked once, in story order. Every answer is a picture from the story. The three answers are different kinds of thing (a person, a place, a thing), so the question word decides. After a wrong tap the game shows the story page that holds the answer (Look again). The questions have no audio, by Andrew's decision (2026-12-03): the audio belongs to the story sentence that holds the answer, which Look again plays.
 - **Question for you:** The three text games below are still here because you have not decided P4. Until then the same questions are asked again after this game.
 - **Question for you:** The right answers are the ones already in the text games, with "the" added to supermarket and self-checkout. Please check them.
 

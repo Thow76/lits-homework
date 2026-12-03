@@ -297,7 +297,7 @@
     },
     {
      "type": "story-question",
-     "title": "Listen. Choose the answer.",
+     "title": "Choose the answer.",
      "items": [
       {
        "question": "Where is Anita?",
