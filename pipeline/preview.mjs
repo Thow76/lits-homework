@@ -49,7 +49,7 @@ async function answer(page, q, wrong) {
   const it = q.item;
   const swap = (a) => { const b = a.slice(); const j = b.findIndex((x) => x !== b[0]); if (j > 0) { [b[0], b[j]] = [b[j], b[0]]; } return b; };
   switch (q.type) {
-    case 'match': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix':
+    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix':
       if (wrong) await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { const e = els.find((x) => x.dataset.value !== a); e.click(); }, String(it.answer));
       else await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { els.find((x) => x.dataset.value === a).click(); }, String(it.answer));
       break;
@@ -132,6 +132,7 @@ for (let si = 0; si < unit.sections.length; si++) {
       await remember(page);
       await answer(page, q, true);
       await page.locator('.btn[data-key="tryAgain"]').waitFor({ timeout: 3000 });
+      if (q.type === 'story-question') await page.locator('.look').waitFor({ timeout: 3000 }); // the story page replaces the question after a wrong tap
       row.afterWrong = await moved(page); row.wrong = await shot(page);
       await page.locator('.btn[data-key="tryAgain"]').click();
       await answer(page, q, false);

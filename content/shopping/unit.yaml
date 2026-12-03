@@ -37,6 +37,21 @@ sentences:
     audio: She-pays-at-the-self-checkout.mp3
     picture: she-pays-at-the-self-checkout.jpg
 
+# The story, freestanding: the first row on the home screen, always open, no score (Andrew, 2026-12-03).
+# Pictures were taken from the class slide decks in class-templates and matched to sentences by eye.
+story:
+  title: The story
+  pages:
+    - {text: Anita is at the supermarket.,                     image: story-1.jpg, audio: Anita-is-at-the-supermarket.mp3}
+    - {text: She has a shopping list.,                         image: story-2.jpg, audio: She-has-a-shopping-list.mp3}
+    - {text: The list helps her to do the shopping.,           image: story-3.jpg, audio: The-list-helps-her-to-do-the-shopping.mp3}
+    - {text: It helps her to remember what she needs.,         image: story-4.jpg, audio: It-helps-her-to-remember-what-she-needs.mp3}
+    - {text: She looks at her list when she shops.,            image: story-5.jpg, audio: She-looks-at-her-list-when-she-shops.mp3}
+    - {text: "She buys milk, bread, and bananas.",             image: story-6.jpg, audio: She-buys-milk-bread-and-bananas.mp3}
+    - {text: A shop assistant helps Anita to find rice.,       image: story-7.jpg, audio: A-shop-assistant-helps-Anita-to-find-rice.mp3}
+    - {text: Anita has everything on her list in the basket.,  image: story-8.jpg, audio: Anita-has-everything-on-her-list-in-the-basket.mp3}
+    - {text: She pays at the self-checkout.,                   image: story-9.jpg, audio: She-pays-at-the-self-checkout.mp3}
+
 sections:
   - id: vocabulary
     title: Vocabulary
@@ -124,6 +139,33 @@ sections:
         why: The picture shows the moment, and the gap is one word or short phrase from a bank of four.
         questions:
           - There is no audio in this game. Is that on purpose, since the gap is short?
+
+      - recipe: story-questions
+        status: approved
+        title: Listen. Choose the answer.
+        items:
+          - {question: "Where is Anita?",       highlight: Where, answer: the supermarket,  look: 1,
+             options: [{text: the supermarket, image: story-1.jpg}, {text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
+          - {question: "What does Anita have?", highlight: What,  answer: a shopping list,  look: 2,
+             options: [{text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}, {text: the self-checkout, image: self-checkout.jpg}]}
+          - {question: "What does Anita buy?",  highlight: What,  answer: "milk, bread and bananas", look: 6,
+             options: [{text: "milk, bread and bananas", image: story-6.jpg}, {text: the supermarket, image: story-1.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
+          - {question: "Who helps Anita?",      highlight: Who,   answer: a shop assistant, look: 7,
+             options: [{text: a shop assistant, image: shop-assistant.jpg}, {text: rice, image: rice.jpg}, {text: the self-checkout, image: self-checkout.jpg}]}
+          - {question: "What does the assistant help her find?", highlight: What, answer: rice, look: 7,
+             options: [{text: rice, image: rice.jpg}, {text: a shop assistant, image: shop-assistant.jpg}, {text: the supermarket, image: story-1.jpg}]}
+          - {question: "Where does Anita pay?", highlight: Where, answer: the self-checkout, look: 9,
+             options: [{text: the self-checkout, image: self-checkout.jpg}, {text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
+        supports: [picture]
+        why: >-
+          Approved by Andrew on the planning form (P2), 2026-12-03. The six different questions from the three
+          text games, each asked once, in story order. Every answer is a picture from the story. The three
+          answers are different kinds of thing (a person, a place, a thing), so the question word decides.
+          After a wrong tap the game shows the story page that holds the answer (Look again).
+        questions:
+          - The questions have no recordings yet, so there is no Listen on the question. Will you record the six questions, or shall I generate them?
+          - The three text games below are still here because you have not decided P4. Until then the same questions are asked again after this game.
+          - The right answers are the ones already in the text games, with "the" added to supermarket and self-checkout. Please check them.
 
       - recipe: choose-answer
         status: live

@@ -143,6 +143,21 @@ def choose_answer(unit, g, where):
     return {'type': 'understanding', 'title': g['title'], 'items': items}
 
 
+def story_questions(unit, g, where):
+    pages = (unit.get('story') or {}).get('pages') or []
+    items = []
+    for it in g['items']:
+        need(1 <= it['look'] <= len(pages), f'{where}: "{it["question"]}" looks at story page {it["look"]}, which does not exist')
+        need(it['question'].startswith(it['highlight']), f'{where}: "{it["question"]}" does not start with "{it["highlight"]}"')
+        item = {'question': it['question'], 'highlight': it['highlight'],
+                'options': [{'text': o['text'], 'image': o['image']} for o in it['options']],
+                'answer': it['answer'], 'look': it['look']}
+        if 'audio' in it:
+            item['audio'] = it['audio']
+        items.append(item)
+    return {'type': 'story-question', 'title': g['title'], 'items': items}
+
+
 def conversation_order(unit, g, where):
     conv = unit.get('conversation') or []
     items = []
@@ -185,6 +200,9 @@ RECIPES = {
     'choose-answer': (choose_answer, 'Choose the answer',
                       'Reads a question and taps one of the answers.',
                       'A question at the top and a list of answer buttons. Tapping one answers.'),
+    'story-questions': (story_questions, 'Story question',
+                        'Sees a question about the story and taps one of three pictures.',
+                        'The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.'),
     'conversation-order': (conversation_order, 'Conversation order',
                            'Sees the lines of a conversation mixed up and taps the line that comes next.',
                            'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it.'),
@@ -200,7 +218,8 @@ def supports_of(activity):
     out = []
     items = activity['items']
     for name, key in (('picture', 'image'), ('audio', 'audio'), ('clue', 'clue')):
-        n = sum(1 for it in items if key in it or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines'])))
+        n = sum(1 for it in items if key in it or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines']))
+                or (key == 'image' and it.get('options') and all(isinstance(o, dict) and 'image' in o for o in it['options'])))
         need(n in (0, len(items)), f'"{activity["title"]}": only {n} of {len(items)} questions have {name}')
         if n:
             out.append(name)
@@ -238,18 +257,34 @@ def build(unit):
                 acts.append(act)
         out['activities'] = acts
         sections.append(out)
-    return {'id': unit['id'], 'title': unit['title'], 'sections': sections}
+    out = {'id': unit['id'], 'title': unit['title']}
+    story = unit.get('story')
+    if story:
+        need(story.get('pages'), 'story: there are no pages')
+        out['story'] = {'title': story.get('title', 'The story'),
+                        'pages': [{k: pg[k] for k in ('text', 'image', 'audio') if k in pg} for pg in story['pages']]}
+        need(all('text' in pg for pg in out['story']['pages']), 'story: every page needs its sentence (text)')
+    out['sections'] = sections
+    return out
 
 
 def check(unit, built, src):
     """Faults stop the build. Notes are shown to Andrew and do not stop it."""
     notes = []
+    for n, pg in enumerate((built.get('story') or {}).get('pages', []), 1):
+        for k in ('image', 'audio'):
+            if k in pg:
+                need((src / pg[k]).is_file(), f'story page {n}: file {pg[k]} is not in {src.relative_to(ROOT)}/')
     for sec in built['sections']:
         for act in sec['activities']:
             t = act['title']
             for i, it in enumerate(act['items'], 1):
                 q = f'{sec["id"]} / {t} / question {i}'
                 opts = it.get('options') or act.get('bank')
+                if opts and isinstance(opts[0], dict):
+                    for o in opts:
+                        need((src / o['image']).is_file(), f'{q}: file {o["image"]} is not in {src.relative_to(ROOT)}/')
+                    opts = [o['text'] for o in opts]
                 if 'answer' in it and opts is not None:
                     need(it['answer'] in opts, f'{q}: the answer "{it["answer"]}" is not one of its choices')
                     need(len(set(opts)) == len(opts), f'{q}: a choice appears twice')
@@ -273,17 +308,19 @@ def copy_media(built, src, dst):
     """Copy pictures and audio the games use into units/<unit>/. A file that is already there is
     never overwritten: learners' phones have it, and it may have been resized for the page."""
     copied, differ = [], []
+    names = [pg[k] for pg in (built.get('story') or {}).get('pages', []) for k in ('image', 'audio') if k in pg]
     for sec in built['sections']:
         for act in sec['activities']:
             for it in act['items']:
-                for k in ('image', 'audio', 'clue'):
-                    if k in it:
-                        a, b = src / it[k], dst / it[k]
-                        if not b.is_file():
-                            shutil.copyfile(a, b)
-                            copied.append(it[k])
-                        elif a.read_bytes() != b.read_bytes():
-                            differ.append(it[k])
+                names += [it[k] for k in ('image', 'audio', 'clue') if k in it]
+                names += [o['image'] for o in it.get('options') or [] if isinstance(o, dict) and 'image' in o]
+    for name in names:
+        a, b = src / name, dst / name
+        if not b.is_file():
+            shutil.copyfile(a, b)
+            copied.append(name)
+        elif a.read_bytes() != b.read_bytes():
+            differ.append(name)
     return sorted(set(copied)), sorted(set(differ))
 
 
