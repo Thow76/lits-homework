@@ -94,14 +94,17 @@ const rightAnswerText = (q) => {
 
 /* Remember where everything the learner can see is, so a later look can tell what moved. */
 const remember = (page) => page.evaluate(() => {
-  window.__seen = Array.from(document.querySelectorAll('.qcontent *, .qbar')).filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden')
+  window.__seen = Array.from(document.querySelectorAll('.qcontent *, .qbar')).filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && (e.children.length === 0 || e.matches('button, img')))
     .map((e) => ({ e, top: e.getBoundingClientRect().top + window.scrollY }));
   window.__scroll = window.scrollY;
 });
 const moved = (page) => page.evaluate(() => {
-  let max = 0;
-  for (const s of window.__seen) if (s.e.isConnected && s.e.getBoundingClientRect().height > 0) max = Math.max(max, Math.abs(s.e.getBoundingClientRect().top + window.scrollY - s.top));
-  return { shift: Math.round(max), scrolled: Math.round(Math.abs(window.scrollY - window.__scroll)) };
+  let max = 0, what = '';
+  for (const s of window.__seen) if (s.e.isConnected && s.e.getBoundingClientRect().height > 0) {
+    const d = Math.abs(s.e.getBoundingClientRect().top + window.scrollY - s.top);
+    if (d > max) { max = d; what = (s.e.textContent || '').trim().slice(0, 30) || s.e.className || s.e.tagName.toLowerCase(); }
+  }
+  return { shift: Math.round(max), scrolled: Math.round(Math.abs(window.scrollY - window.__scroll)), what };
 });
 const shot = async (page) => 'data:image/jpeg;base64,' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64');
 const settle = (page) => page.evaluate(() => Promise.all(Array.from(document.images).map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
@@ -174,8 +177,8 @@ for (const r of results) {
   if (r.error) html += `<li class="look">The robot could not play this question: ${esc(r.error)}</li>`;
   else {
     html += yn(r.fits, 'Fits the screen without scrolling', 'Does not fit the screen: the learner must scroll');
-    html += yn(r.afterWrong.shift <= 1 && r.afterWrong.scrolled <= 1, 'Nothing moved after a wrong answer', `After a wrong answer something moved (${r.afterWrong.shift}px) or the screen scrolled (${r.afterWrong.scrolled}px)`);
-    html += yn(r.afterRight.shift <= 1 && r.afterRight.scrolled <= 1, 'Nothing moved after the right answer', `After the right answer something moved (${r.afterRight.shift}px) or the screen scrolled (${r.afterRight.scrolled}px)`);
+    html += yn(r.afterWrong.shift <= 1 && r.afterWrong.scrolled <= 1, 'Nothing moved after a wrong answer', `After a wrong answer the screen moved: "${esc(r.afterWrong.what)}" shifted ${r.afterWrong.shift}px, scroll ${r.afterWrong.scrolled}px`);
+    html += yn(r.afterRight.shift <= 1 && r.afterRight.scrolled <= 1, 'Nothing moved after the right answer', `After the right answer the screen moved: "${esc(r.afterRight.what)}" shifted ${r.afterRight.shift}px, scroll ${r.afterRight.scrolled}px`);
     html += yn(r.score === 3, 'Scored 3 points after one wrong answer, as expected', `Scored ${r.score} after one wrong answer (expected 3)`);
   }
   html += '</ul></div></div>';
