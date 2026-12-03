@@ -57,7 +57,7 @@ async function solveCurrent(page) {
   const it = q.item;
   const tapOpt = async (text) => { await page.locator('.opt', { hasText: text }).first().click(); };
   switch (q.type) {
-    case 'match': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word':
+    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word':
       await page.locator(`.opt[data-value="${it.answer}"]`).click(); break;
     case 'yes-no': await page.locator(`.opt[data-value="${it.answer ? 'yes' : 'no'}"]`).click(); break;
     case 'audio-true-false': await page.locator(`.opt[data-value="${it.answer ? 'true' : 'false'}"]`).click(); break;
@@ -281,6 +281,66 @@ console.log('Testing ' + URL_);
   check(m.ok && m.json.name && m.json.icons && m.json.icons.length >= 2 && m.json.display === 'standalone', 'manifest valid with icons and standalone display');
   const icons = await page.evaluate(async (icons) => { const out = []; for (const i of icons) { const r = await fetch(i.src); out.push(r.ok); } return out; }, m.json.icons);
   check(icons.every(Boolean), 'all manifest icons fetch');
+  await ctx.close();
+}
+{
+  console.log('\n[8] The story (freestanding) and story questions');
+  const ctx = await newContext();
+  const page = await ctx.newPage(); watch(page);
+  await page.goto(base + '?unit=storytest');
+  await page.locator('.story-row').waitFor();
+  check((await page.locator('.story-row').count()) === 1 && (await page.locator('.section-row').count()) === 1, 'home shows the story row above one section row');
+  check((await page.locator('#unitTotal').textContent()).trim() === '0 / 10', 'the story adds nothing to the score');
+  check((await page.evaluate(() => { const s = document.querySelector('.story-row').getBoundingClientRect(), r = document.querySelector('.section-row').getBoundingClientRect(); return s.bottom <= r.top; })) === true, 'story row sits above the sections');
+  await page.locator('.story-row').click();
+  await page.locator('.story-card').waitFor();
+  check((await page.locator('.story-sentence').textContent()) === 'Amina goes to the shop.', 'Pictures view opens on the first sentence');
+  check((await page.locator('.story-content .progress-text').textContent()) === '1 / 3', 'page counter 1 / 3');
+  check(await page.locator('.btn[data-key="back"]').isDisabled(), 'Back is off on the first page');
+  check((await page.locator('.story-content .btn.listen').count()) === 1 && (await page.locator('.story-img').count()) === 1, 'picture and Listen shown');
+  check((await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)) === true, 'story page fits the phone screen');
+  await page.locator('.btn[data-key="next"]').click();
+  check((await page.locator('.story-sentence').textContent()) === 'She buys bread.', 'Next goes to the second sentence');
+  await page.locator('.btn[data-key="back"]').click();
+  check((await page.locator('.story-sentence').textContent()) === 'Amina goes to the shop.', 'Back returns to the first sentence');
+  await page.locator('.btn[data-key="next"]').click(); await page.locator('.btn[data-key="next"]').click();
+  check((await page.locator('.story-nav .btn[data-key="home"]').count()) === 1 && (await page.locator('.story-nav .btn[data-key="next"]').count()) === 0, 'the last page offers Home in place of Next');
+  await page.locator('.btn.tab[data-view="text"]').click();
+  check((await page.locator('.story-line').count()) === 3 && (await page.locator('.story-line .minilisten').count()) === 3, 'Text view lists every sentence with its own listen button');
+  check((await page.locator('#storyAll').count()) === 1, 'Text view has one button for the whole story');
+  check((await page.locator('.story-content').getAttribute('translate')) === 'no', 'story text is marked as learning content');
+  await page.locator('.btn.tab[data-view="pictures"]').click();
+  check((await page.locator('.story-sentence').textContent()) === 'She buys milk.', 'switching views keeps the place in the story');
+  await page.locator('.story-nav .btn[data-key="home"]').click();
+  await page.locator('.section-row').waitFor();
+  check((await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('lits.storytest')).length)) === 0, 'reading the story saves nothing');
+
+  await page.locator('.section-row').click();
+  await page.locator('.qcontent').waitFor();
+  check((await page.locator('.story-q .qword').textContent()) === 'Where', 'the question word is marked');
+  check((await page.locator('.opt.pic img').count()) === 3, 'three picture answers');
+  check((await page.evaluate(() => { const o = document.querySelector('.options').getBoundingClientRect(), l = document.querySelector('.qcontent .btn.listen').getBoundingClientRect(); return l.top >= o.bottom; })) === true, 'Listen sits below the answers');
+  await page.locator('.opt[data-value="bread"]').click();
+  await page.locator('.look').waitFor({ timeout: 3000 });
+  check((await page.locator('.look .story-sentence').textContent()) === 'Amina goes to the shop.', 'a wrong tap shows the story page that holds the answer');
+  check((await page.locator('.act-head').textContent()) === 'Look again.', 'the heading says Look again.');
+  check((await page.locator('.options').isVisible()) === false, 'the question is hidden while looking again');
+  check((await page.locator('#lives svg.lit').count()) === 1, 'one life used');
+  await page.locator('.btn[data-key="tryAgain"]').click();
+  check((await page.locator('.look').count()) === 0 && (await page.locator('.options').isVisible()), 'Try again brings the question back');
+  check((await page.locator('.act-head').textContent()) === 'Listen. Choose the answer.', 'the heading is restored');
+  check(await page.locator('.opt[data-value="bread"]').isDisabled(), 'the tried answer is switched off');
+  await page.locator('.opt[data-value="the shop"]').click();
+  await page.locator('.btn[data-key="next"]').waitFor();
+  check((await page.locator('.opt.right .opt-score').textContent()) === '+3', 'second try scores 3, shown in the green answer');
+  await page.locator('.btn[data-key="next"]').click();
+  await page.locator('.opt[data-value="the shop"]').click(); // wrong, then Try again at once (before the story page appears)
+  await page.locator('.btn[data-key="tryAgain"]').click();
+  await page.waitForTimeout(900);
+  check((await page.locator('.look').count()) === 0 && (await page.locator('.options').isVisible()), 'a quick Try again does not leave the story page on screen');
+  await page.locator('.opt[data-value="bread"]').click();
+  await page.locator('.btn[data-key="next"]').click();
+  check((await page.locator('#sectionScore').textContent()).trim() === '6 / 10', 'section score 6 / 10');
   await ctx.close();
 }
 await browser.close();

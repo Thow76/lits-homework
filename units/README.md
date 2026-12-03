@@ -193,3 +193,38 @@ ffmpeg -i in.wav -ac 1 -b:a 48k -ar 22050 out.mp3
 - `release` dates are `YYYY-MM-DD`
 - run `node test/e2e.mjs` after editing the dummy unit; for a real unit, open
   `index.html?unit=<id>` and play every section once
+
+## The story (freestanding)
+
+A unit may carry its story at the top level of `unit.json`, beside `sections`:
+
+```json
+"story": {
+  "title": "The story",
+  "pages": [ { "text": "Anita is at the supermarket.", "image": "story-1.jpg", "audio": "Anita-is-at-the-supermarket.mp3" } ]
+}
+```
+
+When it is there, the home screen shows one extra row above the sections. It is always open and has
+no number, no score and no saved progress. Inside are two views: **Pictures** (one sentence at a
+time with its picture, Listen, Back and Next) and **Text** (every sentence with its own small listen
+button, and one Listen button that plays the whole story in order). `image` and `audio` are optional
+on each page.
+
+### story-question
+
+A question about the story with picture answers. Needs the unit's `story`.
+
+```json
+{ "type": "story-question", "title": "Listen. Choose the answer.", "items": [
+  { "question": "Who helps Anita?", "highlight": "Who",
+    "options": [ { "text": "a shop assistant", "image": "shop-assistant.jpg" }, { "text": "rice", "image": "rice.jpg" } ],
+    "answer": "a shop assistant", "look": 7, "audio": "who-helps-anita.mp3" } ] }
+```
+
+- `highlight` — the question word at the start of `question`; it is shown in colour.
+- `options` — each has `text` and `image`. `answer` is the `text` of the right one.
+- `look` — the story page (1 = first) that holds the answer. After a wrong tap the game shows that
+  page under the heading "Look again." with its picture, sentence and Listen. Try again brings the
+  question back with the tried answer switched off. Lives and points are the same as every game.
+- `audio` — optional recording of the question; Listen sits below the answers.

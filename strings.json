@@ -20,7 +20,10 @@
     "check": "Check",
     "loading": "Loading…",
     "loadError": "Could not load. Check your connection and try again.",
-    "countingNote": "This page counts visits anonymously. It does not record names or scores."
+    "countingNote": "This page counts visits anonymously. It does not record names or scores.",
+    "back": "Back",
+    "pictures": "Pictures",
+    "text": "Text"
   },
   "ar": {
     "name": "العربية",
@@ -41,6 +44,9 @@
     "check": "تحقق",
     "loading": "جارٍ التحميل…",
     "loadError": "تعذّر التحميل. تحقق من الاتصال وحاول مرة أخرى.",
-    "countingNote": "تحسب هذه الصفحة الزيارات بشكل مجهول. لا تسجل الأسماء أو الدرجات."
+    "countingNote": "تحسب هذه الصفحة الزيارات بشكل مجهول. لا تسجل الأسماء أو الدرجات.",
+    "back": "رجوع",
+    "pictures": "صور",
+    "text": "نص"
   }
 }

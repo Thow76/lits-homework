@@ -1,6 +1,56 @@
 {
  "id": "shopping",
  "title": "Shopping",
+ "story": {
+  "title": "The story",
+  "pages": [
+   {
+    "text": "Anita is at the supermarket.",
+    "image": "story-1.jpg",
+    "audio": "Anita-is-at-the-supermarket.mp3"
+   },
+   {
+    "text": "She has a shopping list.",
+    "image": "story-2.jpg",
+    "audio": "She-has-a-shopping-list.mp3"
+   },
+   {
+    "text": "The list helps her to do the shopping.",
+    "image": "story-3.jpg",
+    "audio": "The-list-helps-her-to-do-the-shopping.mp3"
+   },
+   {
+    "text": "It helps her to remember what she needs.",
+    "image": "story-4.jpg",
+    "audio": "It-helps-her-to-remember-what-she-needs.mp3"
+   },
+   {
+    "text": "She looks at her list when she shops.",
+    "image": "story-5.jpg",
+    "audio": "She-looks-at-her-list-when-she-shops.mp3"
+   },
+   {
+    "text": "She buys milk, bread, and bananas.",
+    "image": "story-6.jpg",
+    "audio": "She-buys-milk-bread-and-bananas.mp3"
+   },
+   {
+    "text": "A shop assistant helps Anita to find rice.",
+    "image": "story-7.jpg",
+    "audio": "A-shop-assistant-helps-Anita-to-find-rice.mp3"
+   },
+   {
+    "text": "Anita has everything on her list in the basket.",
+    "image": "story-8.jpg",
+    "audio": "Anita-has-everything-on-her-list-in-the-basket.mp3"
+   },
+   {
+    "text": "She pays at the self-checkout.",
+    "image": "story-9.jpg",
+    "audio": "She-pays-at-the-self-checkout.mp3"
+   }
+  ]
+ },
  "sections": [
   {
    "id": "vocabulary",
@@ -246,182 +296,128 @@
      ]
     },
     {
-     "type": "find-and-fix",
-     "title": "Find and fix the mistake.",
-     "items": [
-      {
-       "sentence": "Anita pays at her shopping list.",
-       "wrong": "pays at",
-       "options": [
-        "looks at",
-        "A shop assistant",
-        "helps",
-        "self-checkout"
-       ],
-       "answer": "looks at",
-       "image": "story-looks-at-list.jpg"
-      },
-      {
-       "sentence": "Rice helps Anita.",
-       "wrong": "Rice",
-       "options": [
-        "looks at",
-        "A shop assistant",
-        "helps",
-        "self-checkout"
-       ],
-       "answer": "A shop assistant",
-       "image": "story-assistant-pointing.jpg"
-      },
-      {
-       "sentence": "A shop assistant looks at Anita to find rice.",
-       "wrong": "looks at",
-       "options": [
-        "looks at",
-        "A shop assistant",
-        "helps",
-        "self-checkout"
-       ],
-       "answer": "helps",
-       "image": "story-assistant-helps.jpg"
-      },
-      {
-       "sentence": "Anita pays at the basket.",
-       "wrong": "basket.",
-       "options": [
-        "looks at",
-        "A shop assistant",
-        "helps",
-        "self-checkout"
-       ],
-       "answer": "self-checkout",
-       "image": "story-pays.jpg"
-      }
-     ]
-    },
-    {
-     "type": "understanding",
-     "title": "Question words. Choose the answer.",
-     "items": [
-      {
-       "question": "Who helps Anita?",
-       "options": [
-        "shop assistant",
-        "supermarket",
-        "rice"
-       ],
-       "answer": "shop assistant"
-      },
-      {
-       "question": "Where does Anita pay?",
-       "options": [
-        "self-checkout",
-        "shopping list",
-        "bread"
-       ],
-       "answer": "self-checkout"
-      },
-      {
-       "question": "What does Anita buy?",
-       "options": [
-        "milk",
-        "shop assistant",
-        "school"
-       ],
-       "answer": "milk"
-      }
-     ]
-    },
-    {
-     "type": "missing-word",
-     "title": "Complete the answers.",
-     "bank": [
-      "supermarket",
-      "milk",
-      "rice",
-      "shop assistant",
-      "self-checkout"
-     ],
-     "items": [
-      {
-       "sentence": "Where is Anita? Anita is at the ___.",
-       "answer": "supermarket"
-      },
-      {
-       "sentence": "Who helps Anita? A ___ helps Anita.",
-       "answer": "shop assistant"
-      },
-      {
-       "sentence": "What does Anita buy? Anita buys ___.",
-       "answer": "milk"
-      },
-      {
-       "sentence": "Where does Anita pay? Anita pays at the ___.",
-       "answer": "self-checkout"
-      },
-      {
-       "sentence": "What does the assistant help Anita find? The assistant helps Anita find ___.",
-       "answer": "rice"
-      }
-     ]
-    },
-    {
-     "type": "understanding",
-     "title": "Read. Choose the answer.",
+     "type": "story-question",
+     "title": "Choose the answer.",
      "items": [
       {
        "question": "Where is Anita?",
+       "highlight": "Where",
        "options": [
-        "supermarket",
-        "home",
-        "school"
+        {
+         "text": "the supermarket",
+         "image": "story-1.jpg"
+        },
+        {
+         "text": "a shopping list",
+         "image": "shopping-list.jpg"
+        },
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        }
        ],
-       "answer": "supermarket"
+       "answer": "the supermarket",
+       "look": 1
       },
       {
        "question": "What does Anita have?",
+       "highlight": "What",
        "options": [
-        "a shopping list",
-        "a bus ticket",
-        "a letter"
+        {
+         "text": "a shopping list",
+         "image": "shopping-list.jpg"
+        },
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        },
+        {
+         "text": "the self-checkout",
+         "image": "self-checkout.jpg"
+        }
        ],
-       "answer": "a shopping list"
+       "answer": "a shopping list",
+       "look": 2
       },
       {
        "question": "What does Anita buy?",
+       "highlight": "What",
        "options": [
-        "milk, bread and bananas",
-        "tea and coffee",
-        "apples and potatoes"
+        {
+         "text": "milk, bread and bananas",
+         "image": "story-6.jpg"
+        },
+        {
+         "text": "the supermarket",
+         "image": "story-1.jpg"
+        },
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        }
        ],
-       "answer": "milk, bread and bananas"
+       "answer": "milk, bread and bananas",
+       "look": 6
       },
       {
        "question": "Who helps Anita?",
+       "highlight": "Who",
        "options": [
-        "a shop assistant",
-        "a doctor",
-        "a teacher"
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        },
+        {
+         "text": "rice",
+         "image": "rice.jpg"
+        },
+        {
+         "text": "the self-checkout",
+         "image": "self-checkout.jpg"
+        }
        ],
-       "answer": "a shop assistant"
+       "answer": "a shop assistant",
+       "look": 7
       },
       {
        "question": "What does the assistant help her find?",
+       "highlight": "What",
        "options": [
-        "rice",
-        "bread",
-        "milk"
+        {
+         "text": "rice",
+         "image": "rice.jpg"
+        },
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        },
+        {
+         "text": "the supermarket",
+         "image": "story-1.jpg"
+        }
        ],
-       "answer": "rice"
+       "answer": "rice",
+       "look": 7
       },
       {
        "question": "Where does Anita pay?",
+       "highlight": "Where",
        "options": [
-        "self-checkout",
-        "bus stop",
-        "café"
+        {
+         "text": "the self-checkout",
+         "image": "self-checkout.jpg"
+        },
+        {
+         "text": "a shopping list",
+         "image": "shopping-list.jpg"
+        },
+        {
+         "text": "a shop assistant",
+         "image": "shop-assistant.jpg"
+        }
        ],
-       "answer": "self-checkout"
+       "answer": "the self-checkout",
+       "look": 9
       }
      ]
     }

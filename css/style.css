@@ -255,3 +255,30 @@ html[dir="rtl"] .btn[data-key="next"] svg, html[dir="rtl"] .btn[data-key="startA
 .fixspot { color: var(--bad); text-decoration: underline dashed 3px; text-underline-offset: 0.25em; }
 .fixspot.right { color: var(--good); text-decoration: underline solid 3px; }
 .fixspot.wrong { color: var(--bad); text-decoration: underline solid 3px; }
+
+/* The story (freestanding) and story questions (Andrew, 2026-12-03) */
+.story-row {
+  width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: 0.75rem;
+  background: var(--card); border: 2px solid var(--brand); border-radius: var(--radius);
+  padding: 0.75rem 1rem; text-align: start; cursor: pointer; margin-bottom: var(--gap);
+  color: var(--brand); font-weight: 700; font-size: 1.25rem;
+}
+.story-row:active { background: var(--tile); }
+.story-row .name { flex: 1; }
+.story-row > svg { width: 1.75rem; height: 1.75rem; flex: none; }
+.tabs { display: flex; gap: var(--gap); margin-bottom: 1rem; }
+.btn.tab { flex: 1; min-height: 3rem; background: var(--card); color: var(--brand); border-color: var(--line); }
+.btn.tab.on { border-color: var(--brand); background: var(--tile); }
+.story-content .progress-text { margin: 0 0 0.5rem; color: var(--muted); }
+.qimg.story-img { width: 100%; margin-bottom: 0.75rem; }
+/* Room for two lines, so Listen and Next stay in the same place from page to page. */
+.q.sentence.story-sentence { text-align: center; min-height: 4.4rem; display: flex; align-items: center; justify-content: center; }
+.story-nav .btn { flex: 1; }
+.story-line { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.story-line:last-child { border-bottom: 0; margin-bottom: 1rem; }
+.story-text { flex: 1; font-size: 1.2rem; line-height: 1.35; }
+.q.sentence.story-q { margin-top: 0; }
+.qword { color: var(--brand); font-weight: 800; }
+.opt.pic { gap: 1rem; padding: 0.5rem 0.75rem; }
+.opt.pic img { height: 5rem; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; flex: none; }
+.qcontent [hidden] { display: none !important; }

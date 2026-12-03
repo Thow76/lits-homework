@@ -90,9 +90,25 @@
   /* ---------- audio ---------- */
   const player = new Audio();
   let playingBtn = null;
-  player.addEventListener('ended', () => { if (playingBtn) playingBtn.classList.remove('playing'); playingBtn = null; });
+  let queue = [];
+  player.addEventListener('ended', () => {
+    if (queue.length) { const n = queue.shift(); try { player.src = assetUrl(n); const p = player.play(); if (p && p.catch) p.catch(() => stopAudio()); } catch (_) { stopAudio(); } return; }
+    if (playingBtn) playingBtn.classList.remove('playing'); playingBtn = null;
+  });
+  function stopAudio() {
+    queue = [];
+    try { player.pause(); } catch (_) { /* no audio */ }
+    if (playingBtn) playingBtn.classList.remove('playing'); playingBtn = null;
+  }
+  /* Play several recordings one after another (the whole story). */
+  function playAll(names, btn) {
+    if (!names.length) return;
+    playAudio(names[0], btn);
+    queue = names.slice(1);
+  }
   function playAudio(name, btn) {
     try {
+      queue = [];
       player.pause();
       player.src = assetUrl(name);
       if (playingBtn) playingBtn.classList.remove('playing');
@@ -139,6 +155,7 @@
   /* ---------- home screen ---------- */
   function showHome() {
     state.view = 'home';
+    stopAudio();
     const unit = state.unit;
     setTop(unit.title || 'Homework', false, null);
     $app.innerHTML = '';
@@ -155,6 +172,15 @@
     const bar = el('div', 'bar'); const fill = el('span'); fill.style.width = (max ? Math.round(100 * total / max) : 0) + '%'; bar.appendChild(fill);
     head.appendChild(bar);
     $app.appendChild(head);
+
+    if (unit.story && Array.isArray(unit.story.pages) && unit.story.pages.length) {
+      // The story is freestanding: always open, no number, no score (Andrew, 2026-12-03).
+      const row = el('button', 'story-row'); row.type = 'button'; row.dataset.section = 'story';
+      row.appendChild(svg('listen'));
+      const name = contentBox('span', 'name'); name.textContent = unit.story.title || 'The story'; row.appendChild(name);
+      row.addEventListener('click', () => showStory('pictures', 0));
+      $app.appendChild(row);
+    }
 
     const list = el('ul', 'sections');
     unit.sections.forEach((sec, i) => {
@@ -182,6 +208,51 @@
     const n2 = t2('countingNote');
     if (n2) { note.appendChild(el('br')); const s = el('span', null, n2); s.lang = state.lang2; note.appendChild(s); }
     $app.appendChild(note);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- the story (freestanding, no score) ----------
+     Two views. Pictures: one sentence at a time with its picture, Listen, Back and Next.
+     Text: every sentence with its own small listen button, and one button for the whole story. */
+  function showStory(view, page) {
+    const story = state.unit.story; const pages = story.pages;
+    state.view = 'story';
+    stopAudio();
+    setTop(story.title || 'The story', true, null);
+    $app.innerHTML = '';
+    const card = el('div', 'card story-card');
+    const tabs = el('div', 'tabs');
+    [['pictures', 'pictures'], ['text', 'text']].forEach(([v, key]) => {
+      const b = mkBtn(key, null, 'tab' + (v === view ? ' on' : ''), () => { if (v !== view) showStory(v, page); });
+      b.setAttribute('aria-pressed', v === view ? 'true' : 'false'); b.dataset.view = v;
+      tabs.appendChild(b);
+    });
+    card.appendChild(tabs);
+    const content = contentBox('div', 'story-content');
+    card.appendChild(content);
+    if (view === 'text') {
+      pages.forEach((pg) => {
+        const r = el('div', 'story-line');
+        if (pg.audio) r.appendChild(listenButton(pg.audio, true));
+        r.appendChild(el('span', 'story-text', pg.text));
+        content.appendChild(r);
+      });
+      const all = pages.map((pg) => pg.audio).filter(Boolean);
+      if (all.length) { const b = mkBtn('listen', 'listen', 'listen', function () { playAll(all, this); }); b.id = 'storyAll'; card.appendChild(b); }
+    } else {
+      const pg = pages[page];
+      content.appendChild(el('p', 'progress-text', (page + 1) + ' / ' + pages.length));
+      if (pg.image) { const img = el('img', 'qimg story-img'); img.src = assetUrl(pg.image); img.alt = ''; content.appendChild(img); }
+      content.appendChild(el('p', 'q sentence story-sentence', pg.text));
+      if (pg.audio) content.appendChild(listenButton(pg.audio));
+      const row = el('div', 'row2 story-nav');
+      const back = mkBtn('back', null, 'secondary', () => showStory('pictures', page - 1)); back.disabled = page === 0;
+      const last = page === pages.length - 1;
+      const next = last ? mkBtn('home', 'home', '', () => showHome()) : mkBtn('next', 'next', '', () => showStory('pictures', page + 1));
+      row.appendChild(back); row.appendChild(next);
+      card.appendChild(row);
+    }
+    $app.appendChild(card);
     window.scrollTo(0, 0);
   }
 
@@ -269,6 +340,7 @@
 
     const ctx = {
       item: q.item, activity: q.activity, section: run.section, root: content,
+      story: state.unit.story || null, head: head.firstChild,
       el, svg, shuffle, t, t2, mkBtn, asset: assetUrl, contentBox,
       listenButton, autoplay: (name) => playAudio(name),
       canAnswer: () => run.qstate === 'answering',
@@ -414,6 +486,7 @@
       });
     };
     unit.sections.filter(isOpen).forEach(walk);
+    walk(unit.story);
     if (!urls.size) return;
     navigator.serviceWorker.ready.then((reg) => {
       if (reg.active) reg.active.postMessage({ type: 'precache', urls: Array.from(urls) });
@@ -458,6 +531,6 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
   // Exposed for tests and for Andrew to inspect; no learner data here.
-  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, openSection, get run() { return run; } };
+  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, showStory, openSection, get run() { return run; } };
   boot();
 })();

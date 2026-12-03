@@ -136,6 +136,58 @@
     }
   };
 
+  /* ---- Story question: a question about the story with picture answers (Andrew, 2026-12-03).
+     The question word is coloured. Listen reads the question if it has a recording.
+     After a wrong tap the game shows the story page that holds the answer ("Look again"), with its
+     picture, sentence and Listen. Try again brings the question back with the tried answer switched off.
+     item: { question, highlight, options: [{ text, image }], answer, look: story page number (1 = first), audio } ---- */
+  A['story-question'] = {
+    icon: 'understanding', label: 'Story question',
+    render(ctx) {
+      const it = ctx.item;
+      const q = ctx.el('p', 'q sentence story-q');
+      const hl = it.highlight && String(it.question).indexOf(it.highlight) === 0 ? it.highlight : '';
+      if (hl) q.appendChild(ctx.el('span', 'qword', hl));
+      q.appendChild(document.createTextNode(String(it.question).slice(hl.length)));
+      ctx.root.appendChild(q);
+      addListen(ctx, ctx.root, it.audio);
+      const opts = ctx.activity.shuffle === false ? it.options : ctx.shuffle(it.options);
+      const options = opts.map((o) => {
+        const box = document.createDocumentFragment();
+        if (o.image) { const img = ctx.el('img'); img.src = ctx.asset(o.image); img.alt = ''; box.appendChild(img); }
+        box.appendChild(ctx.el('span', 'opt-text', o.text));
+        return { html: box, value: o.text, cls: 'pic' };
+      });
+      const page = ctx.story && Array.isArray(ctx.story.pages) ? ctx.story.pages[(it.look || 0) - 1] : null;
+      const headText = ctx.head ? ctx.head.textContent : '';
+      let look = null, timer = null;
+      const showLook = () => {
+        timer = null;
+        if (!page || ctx.canAnswer()) return; // already tapped Try again
+        Array.from(ctx.root.children).forEach((c) => { c.hidden = true; });
+        look = ctx.el('div', 'look');
+        if (page.image) { const img = ctx.el('img', 'qimg story-img'); img.src = ctx.asset(page.image); img.alt = ''; look.appendChild(img); }
+        look.appendChild(ctx.el('p', 'q sentence story-sentence', page.text));
+        if (page.audio) look.appendChild(ctx.listenButton(page.audio));
+        ctx.root.appendChild(look);
+        if (ctx.head) ctx.head.textContent = ctx.activity.lookTitle || 'Look again.';
+        window.scrollTo(0, 0);
+      };
+      const hideLook = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (look) { look.remove(); look = null; }
+        Array.from(ctx.root.children).forEach((c) => { c.hidden = false; });
+        if (ctx.head) ctx.head.textContent = headText;
+      };
+      // The red cross shows on the tapped answer for a moment, then the story page takes its place.
+      const h = choice(ctx, { options, answer: it.answer, onWrong() { if (page) timer = setTimeout(showLook, 700); } });
+      const retry = h.retry, reveal = h.reveal;
+      h.retry = () => { hideLook(); retry(); };
+      h.reveal = () => { hideLook(); reveal(); };
+      return h;
+    }
+  };
+
   /* ---- Yes/No: a statement about the story ---- */
   A['yes-no'] = {
     icon: 'yesNo', label: 'Yes or no',

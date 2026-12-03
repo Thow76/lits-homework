@@ -1,0 +1,181 @@
+# Friends and Family unit file (story: Tesfaye visits Dawit).
+# Every game here is `proposed`: nothing is built until Andrew approves it in the design note.
+# Content comes from class-templates/topics/friends-and-family/PLAN.md, word for word.
+# Pictures and audio are still in class-templates/topics/friends-and-family/inputs/ ; the paths below
+# are relative to that folder. They are copied and resized when the first game is approved.
+# This file only uses game types the page already has. Video games wait for a later phase.
+
+id: friends-and-family
+title: Friends and Family
+
+words:
+  bus station: {image: images/vocabulary/01_bus_station.png}
+  coffee:      {image: images/vocabulary/02_coffee.png}
+  cake:        {image: images/vocabulary/03_cake.png}
+  cinema:      {image: images/vocabulary/04_cinema.png}
+  film:        {image: images/vocabulary/05_film.png}
+
+sentences:
+  s1: {text: Tesfaye visits his friend Dawit in Glasgow., audio: audio/story/01_tesfaye_visits_his_friend_dawit_in_glasgow.mp3, picture: "images/story/01_Tesfaye visits his friend Dawit in Glasgow.png"}
+  s2: {text: He meets Dawit at the bus station.,          audio: audio/story/02_he_meets_dawit_at_the_bus_station.mp3,          picture: "images/story/02_He meets Dawit at the bus station.png"}
+  s3: {text: They go to a café.,                          audio: audio/story/03_they_go_to_a_cafe.mp3,                          picture: "images/story/03_They go to a cafe.png"}
+  s4: {text: They have coffee and cake.,                  audio: audio/story/04_they_have_coffee_and_cake.mp3,                  picture: "images/story/04_They have coffee and cake.png"}
+  s5: {text: They chat about friends and family.,         audio: audio/story/05_they_chat_about_friends_and_family.mp3,         picture: "images/story/05_They chat about friends and family.png"}
+  s6: {text: They go to the cinema.,                      audio: audio/story/06_they_go_to_the_cinema.mp3,                      picture: "images/story/06_They go to the cinema.png"}
+  s7: {text: They watch a film.,                          audio: audio/story/07_they_watch_a_film.mp3,                          picture: "images/story/07_They watch a film.png"}
+  s8: {text: They leave and return to the bus station.,   audio: audio/story/08_they_leave_and_return_to_the_bus_station.mp3,   picture: "images/story/08_They leave and return to the bus station.png"}
+  s9: {text: Dawit waves goodbye.,                        audio: audio/story/09_dawit_waves_goodbye.mp3,                        picture: "images/story/09_Dawit waves goodbye.png"}
+
+conversation:
+  - {speaker: Dawit,   text: "Hi, Tesfaye. Great to see you.", audio: audio/conversation practice/01_dawit_hi_tesfaye_great_to_see_you.mp3}
+  - {speaker: Tesfaye, text: "Good to see you too, Dawit.",    audio: audio/conversation practice/02_tesfaye_good_to_see_you_too_dawit.mp3}
+  - {speaker: Dawit,   text: "How are you?",                   audio: audio/conversation practice/03_dawit_how_are_you.mp3}
+  - {speaker: Tesfaye, text: "I'm good, thanks.",              audio: audio/conversation practice/04_tesfaye_im_good_thanks.mp3}
+  - {speaker: Tesfaye, text: "And how are you?",               audio: audio/conversation practice/05_tesfaye_and_how_are_you.mp3}
+  - {speaker: Dawit,   text: "I'm great, thanks.",             audio: audio/conversation practice/06_dawit_im_great_thanks.mp3}
+  - {speaker: Dawit,   text: "How's your family?",             audio: audio/conversation practice/07_dawit_hows_your_family.mp3}
+  - {speaker: Tesfaye, text: "They're fine, thanks.",          audio: audio/conversation practice/08_tesfaye_theyre_fine_thanks.mp3}
+  - {speaker: Tesfaye, text: "And you? How are the kids?",     audio: audio/conversation practice/09_tesfaye_and_you_how_are_the_kids.mp3}
+  - {speaker: Dawit,   text: "They're great.",                 audio: audio/conversation practice/10_dawit_theyre_great.mp3}
+  - {speaker: Dawit,   text: "Do you want to have a coffee?",  audio: audio/conversation practice/11_dawit_do_you_want_to_have_a_coffee.mp3}
+  - {speaker: Tesfaye, text: "Yes, that sounds good.",         audio: audio/conversation practice/12_tesfaye_yes_that_sounds_good.mp3}
+  - {speaker: Dawit,   text: "Okay. I know a great place.",    audio: audio/conversation practice/13_dawit_okay_i_know_a_great_place.mp3}
+  - {speaker: Tesfaye, text: "Do they have chocolate cake?",   audio: audio/conversation practice/14_tesfaye_do_they_have_chocolate_cake.mp3}
+  - {speaker: Dawit,   text: "Of course they do.",             audio: audio/conversation practice/15_dawit_of_course_they_do.mp3}
+  - {speaker: Tesfaye, text: "Great. Let's go.",               audio: audio/conversation practice/16_tesfaye_great_lets_go.mp3}
+
+sections:
+  - id: vocabulary
+    title: Vocabulary
+    release: 2099-01-01
+    games:
+      - recipe: match-words
+        status: proposed
+        title: Match the picture to the word.
+        words: [bus station, coffee, cake, cinema, film]
+        options: [bus station, coffee, cake, cinema, film]
+        supports: [picture]
+        why: >-
+          The same game as Shopping's first one. The picture carries the meaning and the learner
+          recognises the written word among the five new words.
+        questions:
+          - There are no recordings of the five words on their own, only of the story sentences. Shopping has no audio in this game either, so none is proposed. Is that right?
+
+      - recipe: which-word
+        status: proposed
+        title: Complete the sentence with the missing word.
+        options: [bus station, cake, cinema, film]
+        items:
+          - {sentence: s2, gap: bus station}
+          - {sentence: s4, gap: cake}
+          - {sentence: s6, gap: cinema}
+          - {sentence: s7, gap: film}
+        supports: [audio, clue]
+        why: >-
+          The four sentences, right answers and four choices are the ones PLAN.md gives for "Complete the phrase".
+          It is built the way you settled Which word on Shopping: Listen plays the whole sentence, and the
+          story picture is a Clue after a wrong tap. The Clue matters most for "They go to the ___", where
+          both cinema and bus station fit the grammar.
+        questions:
+          - Coffee is never a right answer here, because PLAN.md's four choices are bus station, cake, cinema and film. Is that fine?
+          - In the slides this activity belongs to Understanding the actions, not Vocabulary. Shopping has Which word in Vocabulary, so it is placed there. Which do you want?
+
+      - recipe: spell-it
+        status: proposed
+        title: Spell it
+        words: [coffee, cake, cinema, film]
+        supports: [picture]
+        why: >-
+          The picture says which word to build. "bus station" is left out because the letter boxes cannot
+          show a space, as on Shopping.
+        questions:
+          - Shopping's Spell it has Listen for each word. There are no word recordings for this unit. Should I make them with the Charles voice, or will you record them? Without them the game has the picture only.
+
+  - id: story
+    title: Whole story
+    release: 2099-01-01
+    games:
+      - recipe: word-order
+        status: proposed
+        title: Word order
+        sentences: [s7, s4, s6, s2]
+        supports: [audio]
+        why: >-
+          The four "Build from words" sentences from PLAN.md, shortest first (4, 5, 5 and 7 words).
+          Nothing on the screen gives the order of the words, so Listen plays the sentence for the learner
+          to hold on to, as on Shopping.
+        questions:
+          - Shopping's Word order has no picture. Should this one show the story picture too?
+
+  - id: understanding
+    title: Understanding the story
+    release: 2099-01-01
+    games:
+      - recipe: match-sentences
+        status: proposed
+        title: Match the picture to the sentence.
+        imageSize: large
+        items:
+          - {image: "images/story/04_They have coffee and cake.png", sentence: s4}
+          - {image: "images/story/07_They watch a film.png",         sentence: s7}
+          - {image: "images/story/09_Dawit waves goodbye.png",       sentence: s9}
+        supports: [picture]
+        why: >-
+          Three pictures and three sentences, as you settled on Shopping. I looked at the nine story
+          pictures and chose three scenes that cannot be mistaken for each other: the café table, the
+          cinema seats and the wave at the bus station. Left out as too alike: coffee and cake / chatting
+          (same café table), meeting / waving (both at a bus station), going to the cinema / leaving
+          (both outside the cinema).
+        questions:
+          - Are these the three you would pick?
+
+      - recipe: missing-word
+        status: proposed
+        title: Complete the sentences.
+        bank: [meets, chat, watch, waves]
+        items:
+          - {sentence: "He ___ Dawit at the bus station.",      answer: meets, image: "images/story/02_He meets Dawit at the bus station.png"}
+          - {sentence: "They ___ about friends and family.",    answer: chat,  image: "images/story/05_They chat about friends and family.png"}
+          - {sentence: "They ___ a film.",                      answer: watch, image: "images/story/07_They watch a film.png"}
+          - {sentence: "Dawit ___ goodbye.",                    answer: waves, image: "images/story/09_Dawit waves goodbye.png"}
+        supports: [picture]
+        why: >-
+          Sentences, word bank and pictures exactly as PLAN.md gives them for "Complete the sentences".
+          The picture shows the action and the gap is one action word.
+
+  - id: conversation
+    title: Conversation practice
+    release: 2099-01-01
+    games:
+      - recipe: conversation-order
+        status: proposed
+        title: Put the conversation in order.
+        groups: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+        supports: [audio]
+        why: >-
+          The 16 lines from PLAN.md in four short turns of four lines. The lines appear mixed up and the
+          learner taps the one that comes next. Each line has its own small Listen button and shows who
+          says it, so the learner can hear a line before choosing it. This game type is in the app but no
+          unit has used it yet, so it has not been through your phone testing.
+        questions:
+          - The slides use two groups of eight lines. I propose four groups of four so there is less to read and hold at once. Which do you want?
+          - This game still shows points in the old green box (noted as open in your Shopping notes). Change it to the new style first?
+
+  - id: personalisation
+    title: Personalisation
+    release: 2099-01-01
+    games: []
+
+dropped:
+  - name: Find and fix the mistake
+    why: Andrew removed this game on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
+  - name: Question words (Choose the answer, Complete the answers)
+    why: On hold. Andrew said on 2026-12-03 that these do not work as games as they are, text only with nothing to hold on to. A different presentation is being decided.
+  - name: Understanding the actions, part 1 (watch a clip, choose the action)
+    why: Needs video in the app, which is a later phase. The clips and montages are ready.
+  - name: Say the sentence, Read and copy / trace, Make the sentence, Capital or lowercase, What is a sentence
+    why: Class and booklet activities (see the plan, section 1). Not proposed as games.
+  - name: Listen (the 9 sentences) and Whole story listen and read
+    why: Need the story player, a new game type in a later phase.
+  - name: Personalisation
+    why: PLAN.md says this is not decided yet.

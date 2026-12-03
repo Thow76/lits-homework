@@ -1,0 +1,75 @@
+{
+ "id": "storytest",
+ "title": "Story test unit (not for learners)",
+ "story": {
+  "title": "The story",
+  "pages": [
+   {
+    "text": "Amina goes to the shop.",
+    "image": "../dummy/shop.svg",
+    "audio": "../dummy/s1.mp3"
+   },
+   {
+    "text": "She buys bread.",
+    "image": "../dummy/bread.svg",
+    "audio": "../dummy/s2.mp3"
+   },
+   {
+    "text": "She buys milk.",
+    "image": "../dummy/milk.svg",
+    "audio": "../dummy/s3.mp3"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "one",
+   "title": "Story questions",
+   "activities": [
+    {
+     "type": "story-question",
+     "title": "Listen. Choose the answer.",
+     "items": [
+      {
+       "question": "Where does Amina go?",
+       "highlight": "Where",
+       "options": [
+        {
+         "text": "the shop",
+         "image": "../dummy/shop.svg"
+        },
+        {
+         "text": "bread",
+         "image": "../dummy/bread.svg"
+        },
+        {
+         "text": "milk",
+         "image": "../dummy/milk.svg"
+        }
+       ],
+       "answer": "the shop",
+       "look": 1,
+       "audio": "../dummy/s1.mp3"
+      },
+      {
+       "question": "What does she buy?",
+       "highlight": "What",
+       "options": [
+        {
+         "text": "bread",
+         "image": "../dummy/bread.svg"
+        },
+        {
+         "text": "the shop",
+         "image": "../dummy/shop.svg"
+        }
+       ],
+       "answer": "bread",
+       "look": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
