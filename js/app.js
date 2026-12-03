@@ -16,6 +16,7 @@
 
   const state = {
     strings: null, lang: 'en', lang2: null,
+    own: null, // the learner's own language for help text (chosen once, or the phone's language)
     index: null, unit: null, unitBase: '',
     view: null
   };
@@ -76,6 +77,20 @@
     flag(name) { try { return localStorage.getItem('lits.' + state.unit.id + '.' + name) === '1'; } catch (_) { return false; } },
     setFlag(name) { try { localStorage.setItem('lits.' + state.unit.id + '.' + name, '1'); } catch (_) { /* ignore */ } }
   };
+
+  /* ---------- the learner's own language ----------
+     Used only where a game asks for it: the instruction before a game, help after a wrong answer and
+     the summary at the end (Andrew, 2026-12-03). It never replaces the English. */
+  function setOwn(code) {
+    state.own = code;
+    try { localStorage.setItem('lits.lang', code); } catch (_) { /* ignore */ }
+  }
+  function ownSpan(tag, cls, text) {
+    const e = el(tag, 'own' + (cls ? ' ' + cls : ''), text);
+    e.lang = state.own; e.dir = (state.strings[state.own] && state.strings[state.own].dir) || 'ltr';
+    return e;
+  }
+  function ownText(key) { return (state.own && state.strings[state.own] && state.strings[state.own][key]) || null; }
 
   /* ---------- anonymous counting (GoatCounter) ---------- */
   function count(name) {
@@ -305,9 +320,81 @@
     store.set(run.section.id, d);
   }
 
+  /* A game may carry an `intro`: one instruction screen before its first question, and a summary
+     after its last. intro: { title, text, rows: [{ word, meaning, image }], l2: { ar: { text, rows: [..] } } } */
+  function introCard(title) {
+    setTop(run.section.title, true, restartButton(run.section, () => $app.firstElementChild || $app));
+    $app.innerHTML = '';
+    const card = el('div', 'card');
+    const head = contentBox('div', 'act-head'); head.appendChild(el('span', null, title)); card.appendChild(head);
+    const content = contentBox('div', 'qcontent intro'); card.appendChild(content);
+    const actions = el('div', 'actions'); actions.id = 'actions'; card.appendChild(actions);
+    $app.appendChild(card);
+    window.scrollTo(0, 0);
+    return { content, actions };
+  }
+  function showIntro(activity, then) {
+    state.view = 'intro';
+    const intro = activity.intro;
+    const l2 = state.own && intro.l2 && intro.l2[state.own];
+    const { content, actions } = introCard(intro.title || activity.title || '');
+    content.appendChild(el('p', 'q intro-text', intro.text));
+    if (l2 && l2.text) content.appendChild(ownSpan('p', 'q', l2.text));
+    (intro.rows || []).forEach((r, i) => {
+      const row = el('div', 'intro-row');
+      if (r.image) { const img = el('img'); img.src = assetUrl(r.image); img.alt = ''; row.appendChild(img); }
+      const box = el('div', 'intro-words');
+      box.appendChild(el('div', 'qword intro-word', r.word));
+      box.appendChild(el('div', 'intro-meaning', r.meaning));
+      if (l2 && l2.rows && l2.rows[i]) box.appendChild(ownSpan('div', null, l2.rows[i]));
+      row.appendChild(box); content.appendChild(row);
+    });
+    actions.appendChild(mkBtn('start', 'next', '', then));
+    if (!state.own && intro.l2) {
+      // One button for each language the game has, written in that language (Andrew, 2026-12-03).
+      const langs = Object.keys(intro.l2).filter((c) => state.strings[c]);
+      if (langs.length) {
+        const row = el('div', 'row2 lang-row');
+        langs.forEach((c) => {
+          const b = el('button', 'btn secondary lang-btn', state.strings[c].name || c); b.type = 'button';
+          b.lang = c; b.dir = state.strings[c].dir || 'ltr'; b.dataset.lang = c;
+          b.addEventListener('click', () => { setOwn(c); showIntro(activity, then); });
+          row.appendChild(b);
+        });
+        actions.appendChild(row);
+      }
+    }
+  }
+  function showSummary(activity, then) {
+    state.view = 'summary';
+    const intro = activity.intro;
+    const l2 = state.own && intro.l2 && intro.l2[state.own];
+    const { content, actions } = introCard(intro.summaryTitle || 'Well done');
+    (intro.rows || []).forEach((r, i) => {
+      const key = String(r.word).replace(/\?$/, '');
+      const it = (activity.items || []).find((x) => x.highlight === key);
+      if (!it) return;
+      const ans = (it.options || []).find((o) => o.text === it.answer) || {};
+      const row = el('div', 'intro-row');
+      if (ans.image) { const img = el('img'); img.src = assetUrl(ans.image); img.alt = ''; row.appendChild(img); }
+      const box = el('div', 'intro-words');
+      const q = el('div', 'sum-q'); q.appendChild(el('span', 'qword', key)); q.appendChild(document.createTextNode(String(it.question).slice(key.length)));
+      box.appendChild(q);
+      box.appendChild(el('div', 'sum-a', it.answer));
+      box.appendChild(el('div', 'intro-meaning', r.word + ' = ' + r.meaning));
+      if (l2 && l2.rows && l2.rows[i]) box.appendChild(ownSpan('div', null, l2.rows[i]));
+      row.appendChild(box); content.appendChild(row);
+    });
+    actions.appendChild(mkBtn('next', 'next', '', then));
+  }
+
   function showQuestion() {
-    state.view = 'question';
     const q = run.qs[run.idx];
+    if (q.activity.intro && run.introDone !== q.activity && run.qs.findIndex((x) => x.activity === q.activity) === run.idx) {
+      showIntro(q.activity, () => { run.introDone = q.activity; showQuestion(); });
+      return;
+    }
+    state.view = 'question';
     const def = window.ACTIVITIES && window.ACTIVITIES[q.type];
     run.wrong = 0; run.qstate = 'answering';
 
@@ -340,7 +427,8 @@
 
     const ctx = {
       item: q.item, activity: q.activity, section: run.section, root: content,
-      story: state.unit.story || null, head: head.firstChild,
+      story: state.unit.story || null, head: head.firstChild, actions,
+      own: () => state.own, ownText, ownSpan,
       el, svg, shuffle, t, t2, mkBtn, asset: assetUrl, contentBox,
       listenButton, autoplay: (name) => playAudio(name),
       canAnswer: () => run.qstate === 'answering',
@@ -418,6 +506,12 @@
   function finishQuestion(score) {
     run.scores[run.idx] = score;
     saveRun();
+    const act = run.qs[run.idx].activity;
+    const lastOfGame = !run.qs.some((x, i) => i > run.idx && x.activity === act);
+    if (act.intro && lastOfGame) { showSummary(act, afterQuestion); return; }
+    afterQuestion();
+  }
+  function afterQuestion() {
     const nextIdx = run.scores.findIndex((s) => s === null);
     if (nextIdx === -1) { showFinished(); return; }
     run.idx = nextIdx;
@@ -504,6 +598,7 @@
     try {
       state.strings = await fetchJson('strings.json');
       state.lang2 = pickLanguage();
+      try { const c = localStorage.getItem('lits.lang'); state.own = c && state.strings[c] ? c : state.lang2; } catch (_) { state.own = state.lang2; }
       const dir = state.lang2 ? (state.strings[state.lang2].dir || 'ltr') : 'ltr';
       document.documentElement.dir = dir;
       document.documentElement.lang = 'en';

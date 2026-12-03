@@ -282,3 +282,18 @@ html[dir="rtl"] .btn[data-key="next"] svg, html[dir="rtl"] .btn[data-key="startA
 .opt.pic { gap: 1rem; padding: 0.5rem 0.75rem; }
 .opt.pic img { height: 5rem; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; flex: none; }
 .qcontent [hidden] { display: none !important; }
+
+/* Own-language help and the instruction / summary screens (Andrew, 2026-12-03) */
+.own { color: var(--muted); unicode-bidi: isolate; }
+p.own.q { margin-top: -0.6rem; }
+.intro-row { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.intro-row img { height: 4.6rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; flex: none; }
+.intro-words { flex: 1; font-size: 1.15rem; line-height: 1.35; }
+.intro-words .own { text-align: left; }
+.intro-word { font-size: 1.5rem; line-height: 1.2; }
+.sum-a { font-weight: 700; }
+.lang-row .btn { flex: 1; min-height: 3rem; font-size: 1.15rem; }
+.btn.help-own { border-style: dashed; font-size: 1.2rem; color: var(--brand); }
+.q.sentence.story-sentence.tight { min-height: 0; margin-bottom: 0.3rem; }
+.own-sentence { text-align: center; font-size: 1.2rem; margin: 0 0 0.6rem; }
+.own-meaning { text-align: center; }
