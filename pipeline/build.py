@@ -143,6 +143,23 @@ def choose_answer(unit, g, where):
     return {'type': 'understanding', 'title': g['title'], 'items': items}
 
 
+def conversation_order(unit, g, where):
+    conv = unit.get('conversation') or []
+    items = []
+    for group in g['groups']:
+        lines = []
+        for n in group:
+            need(1 <= n <= len(conv), f'{where}: there is no conversation line {n}')
+            c = conv[n - 1]
+            line = {'speaker': c['speaker'], 'text': c['text']}
+            if 'audio' in g.get('supports', []):
+                need(c.get('audio'), f'{where}: conversation line {n} has no audio')
+                line['audio'] = c['audio']
+            lines.append(line)
+        items.append({'lines': lines})
+    return {'type': 'conversation-order', 'title': g['title'], 'items': items}
+
+
 RECIPES = {
     'match-words': (match_words, 'Match, picture to word',
                     'Sees a picture and taps one of the words.',
@@ -168,6 +185,9 @@ RECIPES = {
     'choose-answer': (choose_answer, 'Choose the answer',
                       'Reads a question and taps one of the answers.',
                       'A question at the top and a list of answer buttons. Tapping one answers.'),
+    'conversation-order': (conversation_order, 'Conversation order',
+                           'Sees the lines of a conversation mixed up and taps the line that comes next.',
+                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it.'),
 }
 EVERY_GAME = ('A wrong tap turns red and Try again switches that choice off. After three wrong answers, '
               'Show answer appears. Spell it and Word order have Undo, and only a wrong Check counts.')
@@ -180,7 +200,7 @@ def supports_of(activity):
     out = []
     items = activity['items']
     for name, key in (('picture', 'image'), ('audio', 'audio'), ('clue', 'clue')):
-        n = sum(1 for it in items if key in it)
+        n = sum(1 for it in items if key in it or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines'])))
         need(n in (0, len(items)), f'"{activity["title"]}": only {n} of {len(items)} questions have {name}')
         if n:
             out.append(name)
@@ -205,8 +225,6 @@ def build(unit):
             need(g.get('recipe') in RECIPES, f'{where}: unknown recipe "{g.get("recipe")}"')
             need('supports' in g, f'{where}: say which supports the game has (supports: [...], may be empty)')
             need(all(s in SUPPORTS for s in g['supports']), f'{where}: supports can only be {", ".join(SUPPORTS)}')
-            if g['status'] not in BUILT:
-                continue
             act = RECIPES[g['recipe']][0](unit, g, where)
             if g.get('imageSize'):
                 items = act.pop('items')
@@ -216,7 +234,8 @@ def build(unit):
             need(sorted(got) == sorted(g['supports']),
                  f'{where}: the design note lists supports {sorted(g["supports"])} but the built game has {sorted(got)}')
             g['_activity'] = act
-            acts.append(act)
+            if g['status'] in BUILT:
+                acts.append(act)
         out['activities'] = acts
         sections.append(out)
     return {'id': unit['id'], 'title': unit['title'], 'sections': sections}
@@ -296,6 +315,8 @@ def design_note(unit, notes):
                 n = f'{len(act["items"])} questions'
                 if counts != [0]:
                     n += f', {" or ".join(str(c) for c in counts)} choices each'
+                if 'lines' in act['items'][0]:
+                    n += f', {" or ".join(str(c) for c in sorted({len(it["lines"]) for it in act["items"]}))} lines each'
                 L.append(f'- **Size:** {n}.')
             L += [f'- **What the learner does:** {does}',
                   f'- **How they work it out:** {works}',
@@ -324,7 +345,7 @@ def design_data(unit, notes):
                  'works': works, 'supports': g['supports'], 'why': ' '.join(str(g.get('why', '')).split()),
                  'questions': g.get('questions') or [],
                  'source': f'content/{unit["id"]}/unit.yaml, section "{sec["id"]}", game {n}'}
-            if '_activity' in g:
+            if g['status'] in BUILT:
                 d['activity'] = built_n
                 built_n += 1
             games.append(d)
@@ -369,6 +390,12 @@ def main(argv):
             print(f'OK  {uid}: the build is identical to the live unit.json '
                   f'({sum(len(a["items"]) for s in built["sections"] for a in s["activities"])} questions).')
         else:
+            nothing = not any(s['activities'] for s in built['sections']) and not live_file.is_file()
+            if nothing:
+                (src / 'design.md').write_text(design_note(unit, notes), encoding='utf-8')
+                print(f'OK  {uid}: no game is approved yet, so nothing was built. '
+                      f'Design note written to content/{uid}/design.md.')
+                return 0
             dst.mkdir(parents=True, exist_ok=True)
             changed = (not live_file.is_file()) or live_file.read_text(encoding='utf-8') != text
             live_file.write_text(text, encoding='utf-8')
