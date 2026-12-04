@@ -225,11 +225,10 @@ A question about the story with picture answers. Needs the unit's `story`.
 - `highlight` — the question word at the start of `question`; it is shown in colour.
 - `options` — each has `text` and `image`. `answer` is the `text` of the right one.
 - `look` — the story page (1 = first) that holds the answer. A wrong tap leaves the question on
-  screen: the answer turns red with a short shake and Try again switches it off. From the second
-  wrong tap on a question a Look again button appears above Try again; it opens that page under the
-  heading "Look again." with its picture, sentence and Listen, and Try again brings the question
-  back. So a question needs at least three options for Look again (and the own-language help on it)
-  to be reachable. Lives and points are the same as every game.
+  screen: the answer turns red with a short shake and the only button is Listen and read. It opens
+  that page under the heading "Listen and read." with its picture, sentence and Listen. Try again
+  appears only after the learner taps Listen (at once if the page has no audio), and brings the
+  question back with the tried answer switched off. Lives and points are the same as every game.
 - `audio` — optional recording of the question; Listen sits below the answers.
 
 ### intro (instruction screen, own-language help and summary)
@@ -251,7 +250,7 @@ A `story-question` game may carry an `intro`:
   `strings.json` knows. Until a language is chosen, the screen shows one button for each language,
   written in that language. The choice is remembered for every unit (`lits.lang`). A phone set to
   one of those languages counts as having chosen it.
-- A story page may also carry `"l2": { "ar": "…" }`. When a language is chosen, Look again shows a
+- A story page may also carry `"l2": { "ar": "…" }`. When a language is chosen, the Listen and read page shows a
   help button written in that language; tapping it shows the story sentence in that language and
   what the question word means. It is offered only after a wrong answer and lasts for that
   question only. The English always stays on screen.
