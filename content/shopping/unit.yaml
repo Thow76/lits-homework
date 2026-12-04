@@ -39,18 +39,20 @@ sentences:
 
 # The story, freestanding: the first row on the home screen, always open, no score (Andrew, 2026-12-03).
 # Pictures were taken from the class slide decks in class-templates and matched to sentences by eye.
+# Picture order set by Andrew on 2026-12-04 from a numbered sheet. File names keep their old numbers, so
+# a file's number is not its page. story-2.jpg and story-9.jpg are no longer used in the story.
 story:
   title: The story
   pages:
-    - {text: Anita is at the supermarket.,                     image: story-1.jpg, audio: Anita-is-at-the-supermarket.mp3, l2: {ar: "أنيتا في السوبر ماركت."}}
-    - {text: She has a shopping list.,                         image: story-2.jpg, audio: She-has-a-shopping-list.mp3, l2: {ar: "معها قائمة تسوّق."}}
-    - {text: The list helps her to do the shopping.,           image: story-3.jpg, audio: The-list-helps-her-to-do-the-shopping.mp3, l2: {ar: "القائمة تساعدها في التسوّق."}}
-    - {text: It helps her to remember what she needs.,         image: story-4.jpg, audio: It-helps-her-to-remember-what-she-needs.mp3, l2: {ar: "تساعدها على تذكّر ما تحتاجه."}}
-    - {text: She looks at her list when she shops.,            image: story-5.jpg, audio: She-looks-at-her-list-when-she-shops.mp3, l2: {ar: "تنظر إلى قائمتها عندما تتسوّق."}}
+    - {text: Anita is at the supermarket.,                     image: story-in-aisle.jpg, audio: Anita-is-at-the-supermarket.mp3, l2: {ar: "أنيتا في السوبر ماركت."}}
+    - {text: She has a shopping list.,                         image: story-3.jpg, audio: She-has-a-shopping-list.mp3, l2: {ar: "معها قائمة تسوّق."}}
+    - {text: The list helps her to do the shopping.,           image: story-5.jpg, audio: The-list-helps-her-to-do-the-shopping.mp3, l2: {ar: "القائمة تساعدها في التسوّق."}}
+    - {text: It helps her to remember what she needs.,         image: story-ticked-list.jpg, audio: It-helps-her-to-remember-what-she-needs.mp3, l2: {ar: "تساعدها على تذكّر ما تحتاجه."}}
+    - {text: She looks at her list when she shops.,            image: story-1.jpg, audio: She-looks-at-her-list-when-she-shops.mp3, l2: {ar: "تنظر إلى قائمتها عندما تتسوّق."}}
     - {text: "She buys milk, bread, and bananas.",             image: story-6.jpg, audio: She-buys-milk-bread-and-bananas.mp3, l2: {ar: "تشتري الحليب والخبز والموز."}}
     - {text: A shop assistant helps Anita to find rice.,       image: story-7.jpg, audio: A-shop-assistant-helps-Anita-to-find-rice.mp3, l2: {ar: "موظفة المتجر تساعد أنيتا في العثور على الأرز."}}
-    - {text: Anita has everything on her list in the basket.,  image: story-8.jpg, audio: Anita-has-everything-on-her-list-in-the-basket.mp3, l2: {ar: "كل ما في قائمة أنيتا موجود في السلة."}}
-    - {text: She pays at the self-checkout.,                   image: story-9.jpg, audio: She-pays-at-the-self-checkout.mp3, l2: {ar: "تدفع عند صندوق الدفع الذاتي."}}
+    - {text: Anita has everything on her list in the basket.,  image: story-list-basket.jpg, audio: Anita-has-everything-on-her-list-in-the-basket.mp3, l2: {ar: "كل ما في قائمة أنيتا موجود في السلة."}}
+    - {text: She pays at the self-checkout.,                   image: story-8.jpg, audio: She-pays-at-the-self-checkout.mp3, l2: {ar: "تدفع عند صندوق الدفع الذاتي."}}
 
 sections:
   - id: vocabulary
@@ -159,15 +161,15 @@ sections:
               rows: ["مَن؟ = شخص", "أين؟ = مكان", "ماذا؟ = شيء"]
         items:
           - {question: "Where is Anita?",       highlight: Where, answer: the supermarket,  look: 1,
-             options: [{text: the supermarket, image: story-1.jpg}, {text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
+             options: [{text: the supermarket, image: story-in-aisle.jpg}, {text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
           - {question: "What does Anita have?", highlight: What,  answer: a shopping list,  look: 2,
              options: [{text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}, {text: the self-checkout, image: self-checkout.jpg}]}
           - {question: "What does Anita buy?",  highlight: What,  answer: "milk, bread and bananas", look: 6,
-             options: [{text: "milk, bread and bananas", image: story-6.jpg}, {text: the supermarket, image: story-1.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
+             options: [{text: "milk, bread and bananas", image: story-6.jpg}, {text: the supermarket, image: story-in-aisle.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
           - {question: "Who helps Anita?",      highlight: Who,   answer: a shop assistant, look: 7,
              options: [{text: a shop assistant, image: shop-assistant.jpg}, {text: rice, image: rice.jpg}, {text: the self-checkout, image: self-checkout.jpg}]}
           - {question: "What does the assistant help her find?", highlight: What, answer: rice, look: 7,
-             options: [{text: rice, image: rice.jpg}, {text: a shop assistant, image: shop-assistant.jpg}, {text: the supermarket, image: story-1.jpg}]}
+             options: [{text: rice, image: rice.jpg}, {text: a shop assistant, image: shop-assistant.jpg}, {text: the supermarket, image: story-in-aisle.jpg}]}
           - {question: "Where does Anita pay?", highlight: Where, answer: the self-checkout, look: 9,
              options: [{text: the self-checkout, image: self-checkout.jpg}, {text: a shopping list, image: shopping-list.jpg}, {text: a shop assistant, image: shop-assistant.jpg}]}
         supports: [picture]
