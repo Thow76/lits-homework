@@ -175,7 +175,8 @@ sections:
           Approved by Andrew on the planning form (P2), 2026-12-03. The six different questions from the three
           text games, each asked once, in story order. Every answer is a picture from the story. The three
           answers are different kinds of thing (a person, a place, a thing), so the question word decides.
-          After a wrong tap the game shows the story page that holds the answer (Look again).
+          A wrong tap leaves the question on screen with Try again; after a second wrong tap a Look again
+          button opens the story page that holds the answer (Andrew, 2026-12-04).
           The questions have no audio, by Andrew's decision (2026-12-03): the audio belongs to the story sentence
           that holds the answer, which Look again plays.
         questions:
