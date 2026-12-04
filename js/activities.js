@@ -138,8 +138,11 @@
 
   /* ---- Story question: a question about the story with picture answers (Andrew, 2026-12-03).
      The question word is coloured. Listen reads the question if it has a recording.
-     After a wrong tap the game shows the story page that holds the answer ("Look again"), with its
-     picture, sentence and Listen. Try again brings the question back with the tried answer switched off.
+     A wrong tap leaves the question on screen: the tapped answer turns red with a short shake, and
+     Try again switches it off. From the second wrong tap on a question a "Look again" button appears
+     above Try again; it opens the story page that holds the answer, with its picture, sentence and
+     Listen. Try again brings the question back (Andrew, 2026-12-04; before that the story page
+     appeared by itself after 0.7 seconds).
      item: { question, highlight, options: [{ text, image }], answer, look: story page number (1 = first), audio } ---- */
   A['story-question'] = {
     icon: 'understanding', label: 'Story question',
@@ -160,9 +163,8 @@
       });
       const page = ctx.story && Array.isArray(ctx.story.pages) ? ctx.story.pages[(it.look || 0) - 1] : null;
       const headText = ctx.head ? ctx.head.textContent : '';
-      let look = null, timer = null;
+      let look = null, wrongs = 0;
       const showLook = () => {
-        timer = null;
         if (!page || ctx.canAnswer()) return; // already tapped Try again
         Array.from(ctx.root.children).forEach((c) => { c.hidden = true; });
         look = ctx.el('div', 'look');
@@ -197,13 +199,20 @@
         window.scrollTo(0, 0);
       };
       const hideLook = () => {
-        if (timer) { clearTimeout(timer); timer = null; }
         if (look) { look.remove(); look = null; }
         Array.from(ctx.root.children).forEach((c) => { c.hidden = false; });
         if (ctx.head) ctx.head.textContent = headText;
       };
-      // The red cross shows on the tapped answer for a moment, then the story page takes its place.
-      const h = choice(ctx, { options, answer: it.answer, onWrong() { if (page) timer = setTimeout(showLook, 700); } });
+      // The engine puts Try again (or Show answer) in the actions when it hears the answer; from the
+      // second wrong tap Look again goes above it.
+      const c2 = Object.create(ctx);
+      c2.answer = (ok) => {
+        ctx.answer(ok);
+        if (ok || !page || !ctx.actions || ++wrongs < 2) return;
+        const lb = ctx.mkBtn('lookAgain', 'lookAgain', 'secondary', () => { lb.remove(); showLook(); }); lb.id = 'lookBtn';
+        ctx.actions.insertBefore(lb, ctx.actions.firstChild);
+      };
+      const h = choice(c2, { options, answer: it.answer, onWrong(b) { b.classList.add('shake'); } });
       const retry = h.retry, reveal = h.reveal;
       h.retry = () => { hideLook(); retry(); };
       h.reveal = () => { hideLook(); reveal(); };

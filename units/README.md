@@ -224,9 +224,12 @@ A question about the story with picture answers. Needs the unit's `story`.
 
 - `highlight` — the question word at the start of `question`; it is shown in colour.
 - `options` — each has `text` and `image`. `answer` is the `text` of the right one.
-- `look` — the story page (1 = first) that holds the answer. After a wrong tap the game shows that
-  page under the heading "Look again." with its picture, sentence and Listen. Try again brings the
-  question back with the tried answer switched off. Lives and points are the same as every game.
+- `look` — the story page (1 = first) that holds the answer. A wrong tap leaves the question on
+  screen: the answer turns red with a short shake and Try again switches it off. From the second
+  wrong tap on a question a Look again button appears above Try again; it opens that page under the
+  heading "Look again." with its picture, sentence and Listen, and Try again brings the question
+  back. So a question needs at least three options for Look again (and the own-language help on it)
+  to be reachable. Lives and points are the same as every game.
 - `audio` — optional recording of the question; Listen sits below the answers.
 
 ### intro (instruction screen, own-language help and summary)
