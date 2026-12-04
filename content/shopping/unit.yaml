@@ -47,8 +47,8 @@ story:
     - {text: Anita is at the supermarket.,                     image: story-in-aisle.jpg, audio: Anita-is-at-the-supermarket.mp3, l2: {ar: "أنيتا في السوبر ماركت."}}
     - {text: She has a shopping list.,                         image: story-3.jpg, audio: She-has-a-shopping-list.mp3, l2: {ar: "معها قائمة تسوّق."}}
     - {text: The list helps her to do the shopping.,           image: story-5.jpg, audio: The-list-helps-her-to-do-the-shopping.mp3, l2: {ar: "القائمة تساعدها في التسوّق."}}
-    - {text: It helps her to remember what she needs.,         image: story-1.jpg, audio: It-helps-her-to-remember-what-she-needs.mp3, l2: {ar: "تساعدها على تذكّر ما تحتاجه."}}
-    - {text: She looks at her list when she shops.,            image: story-ticked-list.jpg, audio: She-looks-at-her-list-when-she-shops.mp3, l2: {ar: "تنظر إلى قائمتها عندما تتسوّق."}}
+    - {text: It helps her to remember what she needs.,         image: story-ticked-list.jpg, audio: It-helps-her-to-remember-what-she-needs.mp3, l2: {ar: "تساعدها على تذكّر ما تحتاجه."}}
+    - {text: She looks at her list when she shops.,            image: story-1.jpg, audio: She-looks-at-her-list-when-she-shops.mp3, l2: {ar: "تنظر إلى قائمتها عندما تتسوّق."}}
     - {text: "She buys milk, bread, and bananas.",             image: story-6.jpg, audio: She-buys-milk-bread-and-bananas.mp3, l2: {ar: "تشتري الحليب والخبز والموز."}}
     - {text: A shop assistant helps Anita to find rice.,       image: story-7.jpg, audio: A-shop-assistant-helps-Anita-to-find-rice.mp3, l2: {ar: "موظفة المتجر تساعد أنيتا في العثور على الأرز."}}
     - {text: Anita has everything on her list in the basket.,  image: story-list-basket.jpg, audio: Anita-has-everything-on-her-list-in-the-basket.mp3, l2: {ar: "كل ما في قائمة أنيتا موجود في السلة."}}
