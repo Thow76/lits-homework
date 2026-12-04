@@ -6,7 +6,7 @@
   "pages": [
    {
     "text": "Anita is at the supermarket.",
-    "image": "story-in-aisle.jpg",
+    "image": "story-aisle.jpg",
     "audio": "Anita-is-at-the-supermarket.mp3",
     "l2": {
      "ar": "أنيتا في السوبر ماركت."
@@ -363,7 +363,7 @@
        "options": [
         {
          "text": "the supermarket",
-         "image": "story-in-aisle.jpg"
+         "image": "story-aisle.jpg"
         },
         {
          "text": "a shopping list",
@@ -407,7 +407,7 @@
         },
         {
          "text": "the supermarket",
-         "image": "story-in-aisle.jpg"
+         "image": "story-aisle.jpg"
         },
         {
          "text": "a shop assistant",
@@ -451,7 +451,7 @@
         },
         {
          "text": "the supermarket",
-         "image": "story-in-aisle.jpg"
+         "image": "story-aisle.jpg"
         }
        ],
        "answer": "rice",
