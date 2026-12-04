@@ -6,7 +6,7 @@
   "pages": [
    {
     "text": "Anita is at the supermarket.",
-    "image": "story-1.jpg",
+    "image": "story-in-aisle.jpg",
     "audio": "Anita-is-at-the-supermarket.mp3",
     "l2": {
      "ar": "أنيتا في السوبر ماركت."
@@ -14,7 +14,7 @@
    },
    {
     "text": "She has a shopping list.",
-    "image": "story-2.jpg",
+    "image": "story-3.jpg",
     "audio": "She-has-a-shopping-list.mp3",
     "l2": {
      "ar": "معها قائمة تسوّق."
@@ -22,7 +22,7 @@
    },
    {
     "text": "The list helps her to do the shopping.",
-    "image": "story-3.jpg",
+    "image": "story-5.jpg",
     "audio": "The-list-helps-her-to-do-the-shopping.mp3",
     "l2": {
      "ar": "القائمة تساعدها في التسوّق."
@@ -30,7 +30,7 @@
    },
    {
     "text": "It helps her to remember what she needs.",
-    "image": "story-4.jpg",
+    "image": "story-1.jpg",
     "audio": "It-helps-her-to-remember-what-she-needs.mp3",
     "l2": {
      "ar": "تساعدها على تذكّر ما تحتاجه."
@@ -38,7 +38,7 @@
    },
    {
     "text": "She looks at her list when she shops.",
-    "image": "story-5.jpg",
+    "image": "story-4.jpg",
     "audio": "She-looks-at-her-list-when-she-shops.mp3",
     "l2": {
      "ar": "تنظر إلى قائمتها عندما تتسوّق."
@@ -62,7 +62,7 @@
    },
    {
     "text": "Anita has everything on her list in the basket.",
-    "image": "story-8.jpg",
+    "image": "story-looks-at-list.jpg",
     "audio": "Anita-has-everything-on-her-list-in-the-basket.mp3",
     "l2": {
      "ar": "كل ما في قائمة أنيتا موجود في السلة."
@@ -70,7 +70,7 @@
    },
    {
     "text": "She pays at the self-checkout.",
-    "image": "story-9.jpg",
+    "image": "story-8.jpg",
     "audio": "She-pays-at-the-self-checkout.mp3",
     "l2": {
      "ar": "تدفع عند صندوق الدفع الذاتي."
@@ -363,7 +363,7 @@
        "options": [
         {
          "text": "the supermarket",
-         "image": "story-1.jpg"
+         "image": "story-in-aisle.jpg"
         },
         {
          "text": "a shopping list",
@@ -407,7 +407,7 @@
         },
         {
          "text": "the supermarket",
-         "image": "story-1.jpg"
+         "image": "story-in-aisle.jpg"
         },
         {
          "text": "a shop assistant",
@@ -451,7 +451,7 @@
         },
         {
          "text": "the supermarket",
-         "image": "story-1.jpg"
+         "image": "story-in-aisle.jpg"
         }
        ],
        "answer": "rice",
