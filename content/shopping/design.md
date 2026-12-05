@@ -85,7 +85,28 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 
 ## Conversation practice
 
-No games yet.
+### Listen. Put the words in the bubble.
+
+- **Game:** Speech bubble. **Status:** approved.
+- **Size:** 8 questions, 2 or 3 choices each.
+- **What the learner does:** Sees a comic frame with an empty speech bubble and puts the right words in it.
+- **How they work it out:** The empty bubble is next to the person who speaks. The learner drags one of the bubbles under the picture into it, or taps it. A wrong bubble turns red. A right one stays in the picture, green. Each bubble has its own small listen button, and Listen plays the line of this frame.
+- **Supports:** picture, audio.
+- **Why:** Andrew's idea (2026-12-05), from the class activity "Stick the speech bubbles in the comic", mocked and then asked for: first in the section, before the ordering game. The section opens with the comic (worksheet page 25, "Listen and follow"), one frame at a time with its lines and their listen buttons, Back and Next, then Start: Andrew wants it as "just the introduction to the actual section". Then one question for each frame of the bubble-free comic from the class slides: an empty bubble next to the person who speaks, and under the picture the right line and two other lines of the conversation as bubbles. The learner drags a bubble into the empty one, or taps it (both work; dragging is new to the app and harder on a small phone). Frames 1 to 4 look almost the same, so the picture alone cannot decide: Listen plays the line of this frame, and each bubble has its own listen button, so the learner matches what they hear. In frame 8 Anything else? is already in place and the learner adds the reply, so it has two choices.
+- **Question for you:** The empty bubbles were placed by eye. If one covers a face or points at the wrong person, tell me which frame.
+- **Question for you:** The two wrong bubbles for each frame are lines that sit near the right one in the conversation. Change any you like.
+
+### Listen. Put the conversation in order.
+
+- **Game:** Conversation order. **Status:** approved.
+- **Size:** 2 questions, 4 or 5 lines each.
+- **What the learner does:** Sees the lines of a conversation mixed up and taps the line that comes next.
+- **How they work it out:** A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part. When the game has a comic, it opens with the comic one frame at a time (picture, lines, Listen, Back and Next), then Start.
+- **Supports:** audio.
+- **Why:** Andrew asked for this on 2026-12-05, with Friends and Family as the model. It comes last in the section, after the speech bubble game (Andrew, 2026-12-05). It is worksheet activity 3 (page 24, "Listen. Put the conversation in order."): the same two parts, lines 1 to 4 and 5 to 9. Nothing on the screen gives the order of the lines, so the big Listen button plays the whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also has its own small listen button, so a learner who cannot yet read a line can hear it and match it to what they heard. Each line shows who says it, as on the class slide "Say it together". The learner taps instead of writing numbers. No unit had used this game before, so three things on the page changed for it: the big Listen button for the part sits under the lines, where Listen sits in the other tap-to-choose games; the speaker's name runs in line with the words ("Anita: Okay.") and the lines are a little slimmer, so all five lines of part 2 fit the screen; and the tick and points show inside the last green line, as in the other tap-to-choose games, in place of the old green points box that made the screen scroll.
+- **Question for you:** The line recordings were cut by Claude from the full recording at its pauses. Please listen to each line once on your phone.
+- **Question for you:** The speakers are called "Anita" and "Assistant", as on the slide "Say it together". Is "Assistant" right, or "Shop assistant"?
+- **Question for you:** The section stays locked (opening date not set yet, as you asked). Learners cannot see it until it has a date.
 
 ## Personalisation
 
@@ -93,6 +114,8 @@ No games yet.
 
 ## Not made into games
 
+- **Conversation practice 1 and 2, Anita needs help / Watch and listen (worksheet pages 22 and 23):** A picture to set the scene, then the tutor plays the video. Nothing to answer, and the app cannot play video.
+- **Practise with a partner, Say it together, Can you remember? (worksheet page 25, class slides):** Speaking with a partner or the class. The app cannot hear or check speaking.
 - **Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21):** Removed by Andrew on 2026-12-03. Text only, repetitive, and nothing to hold on to. Replaced by the picture game "Choose the answer.", which asks the same six questions once each.
 - **Find and fix the mistake (worksheet page 16):** Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
 - **Person place or thing (worksheet page 19):** Removed by Andrew on 2026-11-08. It suits the live class, not the app.

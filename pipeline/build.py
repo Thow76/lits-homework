@@ -166,12 +166,28 @@ def story_questions(unit, g, where):
     return act
 
 
+def comic_intro(conv, g, where):
+    """The comic, one frame at a time with its lines, before a conversation game (Andrew, 2026-12-05)."""
+    frames = []
+    for f in g['comic']:
+        need(f.get('image') and f.get('lines'), f'{where}: each comic frame needs image and lines')
+        lines = []
+        for n in f['lines']:
+            need(1 <= n <= len(conv), f'{where}: comic frame {f["image"]}: there is no conversation line {n}')
+            c = conv[n - 1]
+            lines.append({k: c[k] for k in ('speaker', 'text', 'audio') if k in c})
+        frames.append({'image': f['image'], 'lines': lines})
+    return {'title': g.get('comic_title', 'Listen and read.'), 'comic': frames}
+
+
 def conversation_order(unit, g, where):
     conv = unit.get('conversation') or []
     items = []
     for group in g['groups']:
+        # a group is a list of line numbers, or {lines: [...], audio: file} when the part has its own recording
+        part = group if isinstance(group, dict) else {'lines': group}
         lines = []
-        for n in group:
+        for n in part['lines']:
             need(1 <= n <= len(conv), f'{where}: there is no conversation line {n}')
             c = conv[n - 1]
             line = {'speaker': c['speaker'], 'text': c['text']}
@@ -179,8 +195,43 @@ def conversation_order(unit, g, where):
                 need(c.get('audio'), f'{where}: conversation line {n} has no audio')
                 line['audio'] = c['audio']
             lines.append(line)
-        items.append({'lines': lines})
-    return {'type': 'conversation-order', 'title': g['title'], 'items': items}
+        item = {'lines': lines}
+        if part.get('audio'):
+            item['audio'] = part['audio']
+        items.append(item)
+    act = {'type': 'conversation-order', 'title': g['title']}
+    if g.get('comic'):
+        act['intro'] = comic_intro(conv, g, where)
+    act['items'] = items
+    return act
+
+
+def speech_bubbles(unit, g, where):
+    conv = unit.get('conversation') or []
+    def line(n):
+        need(1 <= n <= len(conv), f'{where}: there is no conversation line {n}')
+        return conv[n - 1]
+    def spot(d, what):
+        need(all(k in d for k in ('x', 'y')) and d.get('tail', 'left') in ('left', 'right'),
+             f'{where}: {what} needs x and y (and tail left or right)')
+        return {k: d[k] for k in ('x', 'y', 'w', 'tail') if k in d}
+    items = []
+    for f in g['frames']:
+        ans = line(f['line'])
+        item = {'image': f['image'], 'slot': spot(f['slot'], f'frame {f["image"]} slot')}
+        if f.get('given'):
+            item['given'] = [dict(text=line(gv['line'])['text'], **spot(gv, f'frame {f["image"]} given bubble')) for gv in f['given']]
+        item['options'] = [{k: c[k] for k in ('text', 'audio') if k in c} for c in [ans] + [line(n) for n in f['others']]]
+        item['answer'] = ans['text']
+        if 'audio' in g.get('supports', []):
+            need(ans.get('audio'), f'{where}: conversation line {f["line"]} has no audio')
+            item['audio'] = ans['audio']
+        items.append(item)
+    act = {'type': 'speech-bubble', 'title': g['title']}
+    if g.get('comic'):
+        act['intro'] = comic_intro(conv, g, where)
+    act['items'] = items
+    return act
 
 
 RECIPES = {
@@ -211,9 +262,12 @@ RECIPES = {
     'story-questions': (story_questions, 'Story question',
                         'Sees a question about the story and taps one of three pictures.',
                         'The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.'),
+    'speech-bubbles': (speech_bubbles, 'Speech bubble',
+                       'Sees a comic frame with an empty speech bubble and puts the right words in it.',
+                       'The empty bubble is next to the person who speaks. The learner drags one of the bubbles under the picture into it, or taps it. A wrong bubble turns red. A right one stays in the picture, green. Each bubble has its own small listen button, and Listen plays the line of this frame.'),
     'conversation-order': (conversation_order, 'Conversation order',
                            'Sees the lines of a conversation mixed up and taps the line that comes next.',
-                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it.'),
+                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part. When the game has a comic, it opens with the comic one frame at a time (picture, lines, Listen, Back and Next), then Start.'),
 }
 EVERY_GAME = ('A wrong tap turns red and Try again switches that choice off. After three wrong answers, '
               'Show answer appears. Spell it and Word order have Undo, and only a wrong Check counts.')
@@ -226,7 +280,7 @@ def supports_of(activity):
     out = []
     items = activity['items']
     for name, key in (('picture', 'image'), ('audio', 'audio'), ('clue', 'clue')):
-        n = sum(1 for it in items if key in it or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines']))
+        n = sum(1 for it in items if (key in it and 'lines' not in it) or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines']))
                 or (key == 'image' and it.get('options') and all(isinstance(o, dict) and 'image' in o for o in it['options'])))
         need(n in (0, len(items)), f'"{activity["title"]}": only {n} of {len(items)} questions have {name}')
         if n:
@@ -289,12 +343,17 @@ def check(unit, built, src):
             for r in (act.get('intro') or {}).get('rows', []):
                 if 'image' in r:
                     need((src / r['image']).is_file(), f'{sec["id"]} / {t} / intro: file {r["image"]} is not in {src.relative_to(ROOT)}/')
+            for f in (act.get('intro') or {}).get('comic', []):
+                for name in [f['image']] + [l['audio'] for l in f['lines'] if 'audio' in l]:
+                    need((src / name).is_file(), f'{sec["id"]} / {t} / comic: file {name} is not in {src.relative_to(ROOT)}/')
             for i, it in enumerate(act['items'], 1):
                 q = f'{sec["id"]} / {t} / question {i}'
                 opts = it.get('options') or act.get('bank')
                 if opts and isinstance(opts[0], dict):
                     for o in opts:
-                        need((src / o['image']).is_file(), f'{q}: file {o["image"]} is not in {src.relative_to(ROOT)}/')
+                        for k in ('image', 'audio'):
+                            if k in o:
+                                need((src / o[k]).is_file(), f'{q}: file {o[k]} is not in {src.relative_to(ROOT)}/')
                     opts = [o['text'] for o in opts]
                 if 'answer' in it and opts is not None:
                     need(it['answer'] in opts, f'{q}: the answer "{it["answer"]}" is not one of its choices')
@@ -306,6 +365,9 @@ def check(unit, built, src):
                 for k in ('image', 'audio', 'clue'):
                     if k in it:
                         need((src / it[k]).is_file(), f'{q}: file {it[k]} is not in {src.relative_to(ROOT)}/')
+                for l in it.get('lines') or []:
+                    if 'audio' in l:
+                        need((src / l['audio']).is_file(), f'{q}: file {l["audio"]} is not in {src.relative_to(ROOT)}/')
                 if act['type'] == 'word-order' and len(it['sentence'].split()) > 8:
                     notes.append(f'{q}: the sentence has {len(it["sentence"].split())} words (the page suggests about eight).')
     return notes
@@ -323,9 +385,14 @@ def copy_media(built, src, dst):
     names += [r['image'] for sec in built['sections'] for act in sec['activities'] for r in (act.get('intro') or {}).get('rows', []) if 'image' in r]
     for sec in built['sections']:
         for act in sec['activities']:
+            for f in (act.get('intro') or {}).get('comic', []):
+                names += [f['image']] + [l['audio'] for l in f['lines'] if 'audio' in l]
+    for sec in built['sections']:
+        for act in sec['activities']:
             for it in act['items']:
                 names += [it[k] for k in ('image', 'audio', 'clue') if k in it]
-                names += [o['image'] for o in it.get('options') or [] if isinstance(o, dict) and 'image' in o]
+                names += [o[k] for o in it.get('options') or [] if isinstance(o, dict) for k in ('image', 'audio') if k in o]
+                names += [l['audio'] for l in it.get('lines') or [] if 'audio' in l]
     for name in names:
         a, b = src / name, dst / name
         if not b.is_file():

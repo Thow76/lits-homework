@@ -333,7 +333,37 @@
     window.scrollTo(0, 0);
     return { content, actions };
   }
+  /* A conversation game's intro may be the comic: one frame at a time, its lines under it, each with its
+     own small listen button, Listen for the frame, Back and Next; Start after the last frame (Andrew, 2026-12-05).
+     intro: { title, comic: [{ image, lines: [{ speaker, text, audio }] }] } */
+  function showComic(activity, then, page) {
+    state.view = 'intro';
+    stopAudio();
+    const frames = activity.intro.comic; const fr = frames[page];
+    const { content, actions } = introCard(activity.intro.title || 'Listen and read.');
+    content.appendChild(el('p', 'progress-text comic-count', (page + 1) + ' / ' + frames.length));
+    if (fr.image) { const img = el('img', 'comic-img'); img.src = assetUrl(fr.image); img.alt = ''; content.appendChild(img); }
+    const box = el('div', 'comic-lines');
+    fr.lines.forEach((l) => {
+      const r = el('div', 'story-line');
+      if (l.audio) r.appendChild(listenButton(l.audio, true));
+      const tx = el('span', 'story-text');
+      if (l.speaker) tx.appendChild(el('span', 'speaker', l.speaker + ': '));
+      tx.appendChild(document.createTextNode(l.text));
+      r.appendChild(tx); box.appendChild(r);
+    });
+    content.appendChild(box);
+    const all = fr.lines.map((l) => l.audio).filter(Boolean);
+    if (all.length) actions.appendChild(mkBtn('listen', 'listen', 'listen', function () { playAll(all, this); }));
+    const row = el('div', 'row2 story-nav');
+    const back = mkBtn('back', null, 'secondary', () => showComic(activity, then, page - 1)); back.disabled = page === 0;
+    const last = page === frames.length - 1;
+    const next = last ? mkBtn('start', 'next', '', () => { stopAudio(); then(); }) : mkBtn('next', 'next', '', () => showComic(activity, then, page + 1));
+    row.appendChild(back); row.appendChild(next);
+    actions.appendChild(row);
+  }
   function showIntro(activity, then) {
+    if (activity.intro.comic) { showComic(activity, then, 0); return; }
     state.view = 'intro';
     const intro = activity.intro;
     const l2 = state.own && intro.l2 && intro.l2[state.own];
@@ -508,7 +538,7 @@
     saveRun();
     const act = run.qs[run.idx].activity;
     const lastOfGame = !run.qs.some((x, i) => i > run.idx && x.activity === act);
-    if (act.intro && lastOfGame) { showSummary(act, afterQuestion); return; }
+    if (act.intro && !act.intro.comic && lastOfGame) { showSummary(act, afterQuestion); return; }
     afterQuestion();
   }
   function afterQuestion() {

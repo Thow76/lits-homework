@@ -485,7 +485,363 @@
    "id": "conversation",
    "title": "Conversation practice",
    "release": "2099-01-22",
-   "activities": []
+   "activities": [
+    {
+     "type": "speech-bubble",
+     "title": "Listen. Put the words in the bubble.",
+     "intro": {
+      "title": "Listen and read.",
+      "comic": [
+       {
+        "image": "comic-1.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Excuse me. Can you help me?",
+          "audio": "conversation-1.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-2.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Yes, of course.",
+          "audio": "conversation-2.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-3.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Where is the rice? I can't find it.",
+          "audio": "conversation-3.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-4.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "No problem. Follow me.",
+          "audio": "conversation-4.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-5.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Okay.",
+          "audio": "conversation-5.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-6.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Here it is.",
+          "audio": "conversation-6.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-7.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Thank you.",
+          "audio": "conversation-7.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-8.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Anything else?",
+          "audio": "conversation-8.mp3"
+         },
+         {
+          "speaker": "Anita",
+          "text": "No, that's everything.",
+          "audio": "conversation-9.mp3"
+         }
+        ]
+       }
+      ]
+     },
+     "items": [
+      {
+       "image": "bubble-1.jpg",
+       "slot": {
+        "x": 22,
+        "y": 2,
+        "tail": "left"
+       },
+       "options": [
+        {
+         "text": "Excuse me. Can you help me?",
+         "audio": "conversation-1.mp3"
+        },
+        {
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        },
+        {
+         "text": "Where is the rice? I can't find it.",
+         "audio": "conversation-3.mp3"
+        }
+       ],
+       "answer": "Excuse me. Can you help me?",
+       "audio": "conversation-1.mp3"
+      },
+      {
+       "image": "bubble-2.jpg",
+       "slot": {
+        "x": 40,
+        "y": 2,
+        "tail": "right"
+       },
+       "options": [
+        {
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        },
+        {
+         "text": "Excuse me. Can you help me?",
+         "audio": "conversation-1.mp3"
+        },
+        {
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        }
+       ],
+       "answer": "Yes, of course.",
+       "audio": "conversation-2.mp3"
+      },
+      {
+       "image": "bubble-3.jpg",
+       "slot": {
+        "x": 20,
+        "y": 2,
+        "tail": "left"
+       },
+       "options": [
+        {
+         "text": "Where is the rice? I can't find it.",
+         "audio": "conversation-3.mp3"
+        },
+        {
+         "text": "Excuse me. Can you help me?",
+         "audio": "conversation-1.mp3"
+        },
+        {
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        }
+       ],
+       "answer": "Where is the rice? I can't find it.",
+       "audio": "conversation-3.mp3"
+      },
+      {
+       "image": "bubble-4.jpg",
+       "slot": {
+        "x": 36,
+        "y": 2,
+        "tail": "right"
+       },
+       "options": [
+        {
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        },
+        {
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        },
+        {
+         "text": "Here it is.",
+         "audio": "conversation-6.mp3"
+        }
+       ],
+       "answer": "No problem. Follow me.",
+       "audio": "conversation-4.mp3"
+      },
+      {
+       "image": "bubble-5.jpg",
+       "slot": {
+        "x": 20,
+        "y": 2,
+        "tail": "left"
+       },
+       "options": [
+        {
+         "text": "Okay.",
+         "audio": "conversation-5.mp3"
+        },
+        {
+         "text": "Thank you.",
+         "audio": "conversation-7.mp3"
+        },
+        {
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        }
+       ],
+       "answer": "Okay.",
+       "audio": "conversation-5.mp3"
+      },
+      {
+       "image": "bubble-6.jpg",
+       "slot": {
+        "x": 50,
+        "y": 1,
+        "tail": "left"
+       },
+       "options": [
+        {
+         "text": "Here it is.",
+         "audio": "conversation-6.mp3"
+        },
+        {
+         "text": "Anything else?",
+         "audio": "conversation-8.mp3"
+        },
+        {
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        }
+       ],
+       "answer": "Here it is.",
+       "audio": "conversation-6.mp3"
+      },
+      {
+       "image": "bubble-7.jpg",
+       "slot": {
+        "x": 11,
+        "y": 1,
+        "tail": "left"
+       },
+       "options": [
+        {
+         "text": "Thank you.",
+         "audio": "conversation-7.mp3"
+        },
+        {
+         "text": "Okay.",
+         "audio": "conversation-5.mp3"
+        },
+        {
+         "text": "No, that's everything.",
+         "audio": "conversation-9.mp3"
+        }
+       ],
+       "answer": "Thank you.",
+       "audio": "conversation-7.mp3"
+      },
+      {
+       "image": "bubble-8.jpg",
+       "slot": {
+        "x": 1,
+        "y": 36,
+        "w": 34,
+        "tail": "right"
+       },
+       "given": [
+        {
+         "text": "Anything else?",
+         "x": 50,
+         "y": 2,
+         "w": 46,
+         "tail": "right"
+        }
+       ],
+       "options": [
+        {
+         "text": "No, that's everything.",
+         "audio": "conversation-9.mp3"
+        },
+        {
+         "text": "Thank you.",
+         "audio": "conversation-7.mp3"
+        }
+       ],
+       "answer": "No, that's everything.",
+       "audio": "conversation-9.mp3"
+      }
+     ]
+    },
+    {
+     "type": "conversation-order",
+     "title": "Listen. Put the conversation in order.",
+     "items": [
+      {
+       "lines": [
+        {
+         "speaker": "Anita",
+         "text": "Excuse me. Can you help me?",
+         "audio": "conversation-1.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "Where is the rice? I can't find it.",
+         "audio": "conversation-3.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        }
+       ],
+       "audio": "conversation-part-1.mp3"
+      },
+      {
+       "lines": [
+        {
+         "speaker": "Anita",
+         "text": "Okay.",
+         "audio": "conversation-5.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Here it is.",
+         "audio": "conversation-6.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "Thank you.",
+         "audio": "conversation-7.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Anything else?",
+         "audio": "conversation-8.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "No, that's everything.",
+         "audio": "conversation-9.mp3"
+        }
+       ],
+       "audio": "conversation-part-2.mp3"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "personalisation",

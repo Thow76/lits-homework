@@ -49,7 +49,7 @@ async function answer(page, q, wrong) {
   const it = q.item;
   const swap = (a) => { const b = a.slice(); const j = b.findIndex((x) => x !== b[0]); if (j > 0) { [b[0], b[j]] = [b[j], b[0]]; } return b; };
   switch (q.type) {
-    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix':
+    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix': case 'speech-bubble':
       if (wrong) await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { const e = els.find((x) => x.dataset.value !== a); e.click(); }, String(it.answer));
       else await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { els.find((x) => x.dataset.value === a).click(); }, String(it.answer));
       break;
@@ -127,6 +127,8 @@ for (let si = 0; si < unit.sections.length; si++) {
     const row = { section: sec, q, n: i + 1, of: n };
     try {
       await page.locator('.qcontent').waitFor();
+      // a game's comic: page through its frames to Start
+      for (let k = 0; k < 30 && await page.locator('.comic-img').count() && !(await page.locator('.btn[data-key="start"]').count()); k++) await page.locator('.story-nav .btn[data-key="next"]').click();
       if (await page.locator('.btn[data-key="start"]').count()) await page.locator('.btn[data-key="start"]').click(); // a game's instruction screen
       await settle(page);
       row.fits = await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1);

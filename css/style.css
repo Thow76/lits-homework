@@ -169,11 +169,14 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus)
 .tile.pending { border-color: var(--line); }
 
 /* Conversation lines */
-.convo { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: 1rem; }
+.convo { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: var(--gap); }
 .convo:empty { display: none; }
-.convo .opt { align-items: center; }
+.convo .opt { align-items: center; padding-top: 0.5rem; padding-bottom: 0.5rem; }
 .convo .opt.placed { background: var(--good-bg); border-color: var(--good); cursor: default; }
-.convo .speaker { color: var(--muted); font-weight: 600; min-width: 1.5rem; }
+.convo .speaker { color: var(--muted); font-weight: 600; }
+.convo-end { flex: none; width: var(--tap); min-height: var(--tap); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.convo-end.marked .minilisten { display: none; }
+.convo-end .opt-score { font-size: 1.1rem; line-height: 1.2; }
 .minilisten { min-width: var(--tap); min-height: var(--tap); border: 2px solid var(--brand); border-radius: var(--radius); background: var(--card); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
 .minilisten svg { width: 1.5rem; height: 1.5rem; }
 
@@ -301,3 +304,31 @@ p.own.q { margin-top: -0.6rem; }
 @keyframes opt-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 .opt.shake { animation: opt-shake 0.4s; }
 @media (prefers-reduced-motion: reduce) { .opt.shake { animation: none; } }
+
+/* Conversation comic before the ordering game (Andrew, 2026-12-05) */
+.comic-count { margin: 0 0 0.5rem; color: var(--muted); }
+.comic-img { display: block; width: 100%; aspect-ratio: 520 / 356; object-fit: contain; border-radius: var(--radius); margin-bottom: 0.5rem; }
+.comic-lines { min-height: 9.2rem; } /* room for two lines, so Back and Next never move */
+.comic-lines .story-line:last-child { border-bottom: 0; margin-bottom: 0; }
+.comic-lines .speaker { color: var(--muted); font-weight: 600; }
+
+/* Speech bubble game (Andrew, 2026-12-05) */
+.bframe { position: relative; width: 100%; margin-bottom: 0.75rem; border-radius: var(--radius); overflow: hidden; }
+.bframe img { display: block; width: 100%; height: auto; }
+.bslot { position: absolute; min-height: 2.6rem; padding: 0.3rem 0.6rem; border: 3px solid #1c2430; border-radius: 1.3rem; background: #fff; color: #1c2430;
+  font-size: 1rem; line-height: 1.2; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.3rem; text-align: center; }
+.bslot::after { content: ''; position: absolute; bottom: -13px; border: 8px solid transparent; border-top: 12px solid #1c2430; }
+.bslot.tail-left::after { left: 22%; } .bslot.tail-right::after { right: 22%; }
+.bslot.empty { border-style: dashed; border-color: var(--brand); background: rgba(255, 255, 255, 0.85); }
+.bslot.empty::after { border-top-color: var(--brand); }
+.bslot.hot { background: #e6f0f8; box-shadow: 0 0 0 4px rgba(31, 95, 140, 0.3); }
+.bslot.opt { width: auto; min-height: 2.6rem; padding: 0.3rem 0.6rem; font-size: 1rem; cursor: default; }
+.bslot.opt.right, .bslot.opt.reveal { border-color: var(--good); }
+.bslot.opt.right::after, .bslot.opt.reveal::after { border-top-color: var(--good); }
+.bslot .opt-mark { width: 1.2rem; height: 1.2rem; }
+.bslot .opt-score { font-size: 1rem; }
+.bubbles .bub { padding-top: 0.4rem; padding-bottom: 0.4rem; border-radius: 1.6rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.bubbles .bub.lifted { opacity: 0.35; border-style: dashed; }
+.bubbles .bub.used { visibility: hidden; }
+.bub-drag { position: fixed; z-index: 50; pointer-events: none; margin: 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); background: var(--card); }
+
