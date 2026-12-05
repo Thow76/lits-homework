@@ -485,7 +485,69 @@
    "id": "conversation",
    "title": "Conversation practice",
    "release": "2099-01-22",
-   "activities": []
+   "activities": [
+    {
+     "type": "conversation-order",
+     "title": "Listen. Put the conversation in order.",
+     "items": [
+      {
+       "lines": [
+        {
+         "speaker": "Anita",
+         "text": "Excuse me. Can you help me?",
+         "audio": "conversation-1.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Yes, of course.",
+         "audio": "conversation-2.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "Where is the rice? I can't find it.",
+         "audio": "conversation-3.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "No problem. Follow me.",
+         "audio": "conversation-4.mp3"
+        }
+       ],
+       "audio": "conversation-part-1.mp3"
+      },
+      {
+       "lines": [
+        {
+         "speaker": "Anita",
+         "text": "Okay.",
+         "audio": "conversation-5.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Here it is.",
+         "audio": "conversation-6.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "Thank you.",
+         "audio": "conversation-7.mp3"
+        },
+        {
+         "speaker": "Assistant",
+         "text": "Anything else?",
+         "audio": "conversation-8.mp3"
+        },
+        {
+         "speaker": "Anita",
+         "text": "No, that's everything.",
+         "audio": "conversation-9.mp3"
+        }
+       ],
+       "audio": "conversation-part-2.mp3"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "personalisation",

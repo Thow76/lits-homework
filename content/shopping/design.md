@@ -85,7 +85,17 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 
 ## Conversation practice
 
-No games yet.
+### Listen. Put the conversation in order.
+
+- **Game:** Conversation order. **Status:** approved.
+- **Size:** 2 questions, 4 or 5 lines each.
+- **What the learner does:** Sees the lines of a conversation mixed up and taps the line that comes next.
+- **How they work it out:** A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part.
+- **Supports:** audio.
+- **Why:** Andrew asked for this on 2026-12-05, with Friends and Family as the model. It is worksheet activity 3 (page 24, "Listen. Put the conversation in order."): the same two parts, lines 1 to 4 and 5 to 9. Nothing on the screen gives the order of the lines, so the big Listen button plays the whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also has its own small listen button, so a learner who cannot yet read a line can hear it and match it to what they heard. Each line shows who says it, as on the class slide "Say it together". The learner taps instead of writing numbers. No unit had used this game before, so three things on the page changed for it: the big Listen button for the part sits under the lines, where Listen sits in the other tap-to-choose games; the speaker's name runs in line with the words ("Anita: Okay.") and the lines are a little slimmer, so all five lines of part 2 fit the screen; and the tick and points show inside the last green line, as in the other tap-to-choose games, in place of the old green points box that made the screen scroll.
+- **Question for you:** The line recordings were cut by Claude from the full recording at its pauses. Please listen to each line once on your phone.
+- **Question for you:** The speakers are called "Anita" and "Assistant", as on the slide "Say it together". Is "Assistant" right, or "Shop assistant"?
+- **Question for you:** The section stays locked (opening date not set yet, as you asked). Learners cannot see it until it has a date.
 
 ## Personalisation
 
@@ -93,6 +103,9 @@ No games yet.
 
 ## Not made into games
 
+- **Conversation practice 1 and 2, Anita needs help / Watch and listen (worksheet pages 22 and 23):** A picture to set the scene, then the tutor plays the video. Nothing to answer, and the app cannot play video.
+- **Conversation practice 4, Listen and follow the comic (worksheet page 25):** Not built yet. The speech bubbles are too small to read on a phone, so it needs a new listen-and-read screen. A mock (made for Friends and Family) is waiting for Andrew.
+- **Practise with a partner, Say it together, Can you remember? (worksheet page 25, class slides):** Speaking with a partner or the class. The app cannot hear or check speaking.
 - **Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21):** Removed by Andrew on 2026-12-03. Text only, repetitive, and nothing to hold on to. Replaced by the picture game "Choose the answer.", which asks the same six questions once each.
 - **Find and fix the mistake (worksheet page 16):** Removed by Andrew on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
 - **Person place or thing (worksheet page 19):** Removed by Andrew on 2026-11-08. It suits the live class, not the app.

@@ -18,6 +18,7 @@ These games are NOT built yet.
 - Whole story: Word order
 - Understanding the story: Match the picture to the sentence.
 - Understanding the story: Complete the sentences.
+- Conversation practice: Put the conversation in order.
 
 ## Vocabulary
 
@@ -87,16 +88,16 @@ These games are NOT built yet.
 
 ## Conversation practice
 
-### Listen. Put the conversation in order.
+### Put the conversation in order.
 
-- **Game:** Conversation order. **Status:** approved.
+- **Game:** Conversation order. **Status:** proposed (not built).
 - **Size:** 4 questions, 4 lines each.
 - **What the learner does:** Sees the lines of a conversation mixed up and taps the line that comes next.
-- **How they work it out:** A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part.
+- **How they work it out:** A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it.
 - **Supports:** audio.
-- **Why:** Andrew asked for this section on 2026-12-05. It is activity 4 of the worksheet (pages 28 and 29, "Listen. Write the conversation in order."): the same four parts of four lines, in the same order, each with the part recording Andrew made for the slides. Nothing on the screen gives the order of the lines, so the big Listen button plays the whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also has its own small listen button, so a learner who cannot yet read a line can hear what it says and match it to what they heard. Each line shows who says it, as the worksheet's answer lines do. The learner taps instead of writing. No unit had used this game before, so three things on the page changed for it: the big Listen button for the part sits under the lines, where Listen sits in the other tap-to-choose games; the speaker's name runs in line with the words ("Dawit: How are you?") so no line takes more than two rows; and the tick and points show inside the last green line, as in the other tap-to-choose games, in place of the old green points box that made the screen scroll.
-- **Question for you:** The section opens on 2026-12-05 so that you can test it. Friends and Family is not in the list of units, so learners cannot see it yet. What opening date do you want when the unit goes live?
-- **Question for you:** Activity 2 (listen and follow the comic) could become a listen-and-read screen before this game, but that would be a new screen, so it is not built. Do you want a mock of it?
+- **Why:** The 16 lines from PLAN.md in four short turns of four lines. The lines appear mixed up and the learner taps the one that comes next. Each line has its own small Listen button and shows who says it, so the learner can hear a line before choosing it. This game type is in the app but no unit has used it yet, so it has not been through your phone testing.
+- **Question for you:** The slides use two groups of eight lines. I propose four groups of four so there is less to read and hold at once. Which do you want?
+- **Question for you:** This game still shows points in the old green box (noted as open in your Shopping notes). Change it to the new style first?
 
 ## Personalisation
 
@@ -104,10 +105,6 @@ No games yet.
 
 ## Not made into games
 
-- **Conversation practice 1, What do they say? (worksheet page 22):** Learners write their own idea and the tutor plays the video. There is no right answer for the app to check, and the app cannot play video.
-- **Conversation practice 2, Listen and follow the comic (worksheet page 23):** Not built. The comic's speech bubbles are too small to read on a phone, so it would need a new listen-and-read screen. Asked as a question under the conversation game.
-- **Conversation practice 3, Stick the speech bubbles in the comic (slides):** A cut-and-stick paper activity. It practises the same thing as putting the lines in order.
-- **Conversation practice 5, Practise the conversation with a partner (worksheet page 23):** Needs a partner. The app cannot hear or check speaking.
 - **Find and fix the mistake:** Andrew removed this game on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
 - **Question words (Choose the answer, Complete the answers):** On hold. Andrew said on 2026-12-03 that these do not work as games as they are, text only with nothing to hold on to. A different presentation is being decided.
 - **Understanding the actions, part 1 (watch a clip, choose the action):** Needs video in the app, which is a later phase. The clips and montages are ready.
