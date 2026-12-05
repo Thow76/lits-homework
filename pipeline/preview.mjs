@@ -127,6 +127,8 @@ for (let si = 0; si < unit.sections.length; si++) {
     const row = { section: sec, q, n: i + 1, of: n };
     try {
       await page.locator('.qcontent').waitFor();
+      // a game's comic: page through its frames to Start
+      for (let k = 0; k < 30 && await page.locator('.comic-img').count() && !(await page.locator('.btn[data-key="start"]').count()); k++) await page.locator('.story-nav .btn[data-key="next"]').click();
       if (await page.locator('.btn[data-key="start"]').count()) await page.locator('.btn[data-key="start"]').click(); // a game's instruction screen
       await settle(page);
       row.fits = await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1);

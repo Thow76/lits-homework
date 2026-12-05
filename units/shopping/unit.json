@@ -489,6 +489,96 @@
     {
      "type": "conversation-order",
      "title": "Listen. Put the conversation in order.",
+     "intro": {
+      "title": "Listen and read.",
+      "comic": [
+       {
+        "image": "comic-1.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Excuse me. Can you help me?",
+          "audio": "conversation-1.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-2.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Yes, of course.",
+          "audio": "conversation-2.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-3.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Where is the rice? I can't find it.",
+          "audio": "conversation-3.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-4.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "No problem. Follow me.",
+          "audio": "conversation-4.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-5.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Okay.",
+          "audio": "conversation-5.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-6.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Here it is.",
+          "audio": "conversation-6.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-7.jpg",
+        "lines": [
+         {
+          "speaker": "Anita",
+          "text": "Thank you.",
+          "audio": "conversation-7.mp3"
+         }
+        ]
+       },
+       {
+        "image": "comic-8.jpg",
+        "lines": [
+         {
+          "speaker": "Assistant",
+          "text": "Anything else?",
+          "audio": "conversation-8.mp3"
+         },
+         {
+          "speaker": "Anita",
+          "text": "No, that's everything.",
+          "audio": "conversation-9.mp3"
+         }
+        ]
+       }
+      ]
+     },
      "items": [
       {
        "lines": [

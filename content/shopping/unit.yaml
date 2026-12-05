@@ -213,9 +213,23 @@ sections:
         groups:
           - {lines: [1, 2, 3, 4],    audio: conversation-part-1.mp3}
           - {lines: [5, 6, 7, 8, 9], audio: conversation-part-2.mp3}
+        comic:
+          - {image: comic-1.jpg, lines: [1]}
+          - {image: comic-2.jpg, lines: [2]}
+          - {image: comic-3.jpg, lines: [3]}
+          - {image: comic-4.jpg, lines: [4]}
+          - {image: comic-5.jpg, lines: [5]}
+          - {image: comic-6.jpg, lines: [6]}
+          - {image: comic-7.jpg, lines: [7]}
+          - {image: comic-8.jpg, lines: [8, 9]}
         supports: [audio]
         why: >-
-          Andrew asked for this on 2026-12-05, with Friends and Family as the model. It is worksheet
+          Andrew asked for this on 2026-12-05, with Friends and Family as the model. The game opens with
+          the comic (worksheet page 25, "Listen and follow"), one frame at a time: the picture, its line or
+          lines with their own listen buttons, Listen for the frame, Back and Next, and Start after the last
+          frame. So the learner hears and reads the whole conversation, and sees who says what, before
+          ordering it (Andrew, 2026-12-05: "just the introduction to the actual section"). Frames cut from
+          the comic in the class deck. It is worksheet
           activity 3 (page 24, "Listen. Put the conversation in order."): the same two parts, lines 1 to 4
           and 5 to 9. Nothing on the screen gives the order of the lines, so the big Listen button plays the
           whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also
@@ -240,8 +254,6 @@ sections:
 dropped:
   - name: Conversation practice 1 and 2, Anita needs help / Watch and listen (worksheet pages 22 and 23)
     why: A picture to set the scene, then the tutor plays the video. Nothing to answer, and the app cannot play video.
-  - name: Conversation practice 4, Listen and follow the comic (worksheet page 25)
-    why: Not built yet. The speech bubbles are too small to read on a phone, so it needs a new listen-and-read screen. A mock (made for Friends and Family) is waiting for Andrew.
   - name: Practise with a partner, Say it together, Can you remember? (worksheet page 25, class slides)
     why: Speaking with a partner or the class. The app cannot hear or check speaking.
   - name: Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21)

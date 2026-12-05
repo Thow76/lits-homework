@@ -304,3 +304,10 @@ p.own.q { margin-top: -0.6rem; }
 @keyframes opt-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 .opt.shake { animation: opt-shake 0.4s; }
 @media (prefers-reduced-motion: reduce) { .opt.shake { animation: none; } }
+
+/* Conversation comic before the ordering game (Andrew, 2026-12-05) */
+.comic-count { margin: 0 0 0.5rem; color: var(--muted); }
+.comic-img { display: block; width: 100%; aspect-ratio: 520 / 356; object-fit: contain; border-radius: var(--radius); margin-bottom: 0.5rem; }
+.comic-lines { min-height: 9.2rem; } /* room for two lines, so Back and Next never move */
+.comic-lines .story-line:last-child { border-bottom: 0; margin-bottom: 0; }
+.comic-lines .speaker { color: var(--muted); font-weight: 600; }

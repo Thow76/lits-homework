@@ -185,7 +185,21 @@ def conversation_order(unit, g, where):
         if part.get('audio'):
             item['audio'] = part['audio']
         items.append(item)
-    return {'type': 'conversation-order', 'title': g['title'], 'items': items}
+    act = {'type': 'conversation-order', 'title': g['title']}
+    if g.get('comic'):
+        # the comic, one frame at a time with its lines, before the first part (Andrew, 2026-12-05)
+        frames = []
+        for f in g['comic']:
+            need(f.get('image') and f.get('lines'), f'{where}: each comic frame needs image and lines')
+            lines = []
+            for n in f['lines']:
+                need(1 <= n <= len(conv), f'{where}: comic frame {f["image"]}: there is no conversation line {n}')
+                c = conv[n - 1]
+                lines.append({k: c[k] for k in ('speaker', 'text', 'audio') if k in c})
+            frames.append({'image': f['image'], 'lines': lines})
+        act['intro'] = {'title': g.get('comic_title', 'Listen and read.'), 'comic': frames}
+    act['items'] = items
+    return act
 
 
 RECIPES = {
@@ -218,7 +232,7 @@ RECIPES = {
                         'The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.'),
     'conversation-order': (conversation_order, 'Conversation order',
                            'Sees the lines of a conversation mixed up and taps the line that comes next.',
-                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part.'),
+                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part. When the game has a comic, it opens with the comic one frame at a time (picture, lines, Listen, Back and Next), then Start.'),
 }
 EVERY_GAME = ('A wrong tap turns red and Try again switches that choice off. After three wrong answers, '
               'Show answer appears. Spell it and Word order have Undo, and only a wrong Check counts.')
@@ -294,6 +308,9 @@ def check(unit, built, src):
             for r in (act.get('intro') or {}).get('rows', []):
                 if 'image' in r:
                     need((src / r['image']).is_file(), f'{sec["id"]} / {t} / intro: file {r["image"]} is not in {src.relative_to(ROOT)}/')
+            for f in (act.get('intro') or {}).get('comic', []):
+                for name in [f['image']] + [l['audio'] for l in f['lines'] if 'audio' in l]:
+                    need((src / name).is_file(), f'{sec["id"]} / {t} / comic: file {name} is not in {src.relative_to(ROOT)}/')
             for i, it in enumerate(act['items'], 1):
                 q = f'{sec["id"]} / {t} / question {i}'
                 opts = it.get('options') or act.get('bank')
@@ -329,6 +346,10 @@ def copy_media(built, src, dst):
     copied, differ = [], []
     names = [pg[k] for pg in (built.get('story') or {}).get('pages', []) for k in ('image', 'audio') if k in pg]
     names += [r['image'] for sec in built['sections'] for act in sec['activities'] for r in (act.get('intro') or {}).get('rows', []) if 'image' in r]
+    for sec in built['sections']:
+        for act in sec['activities']:
+            for f in (act.get('intro') or {}).get('comic', []):
+                names += [f['image']] + [l['audio'] for l in f['lines'] if 'audio' in l]
     for sec in built['sections']:
         for act in sec['activities']:
             for it in act['items']:
