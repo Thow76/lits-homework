@@ -133,8 +133,8 @@ for (let si = 0; si < unit.sections.length; si++) {
       row.start = await shot(page);
       await remember(page);
       await answer(page, q, true);
+      if (q.type === 'story-question') { await page.locator('#lookBtn').click(); await page.locator('.look .btn.listen').click(); } // Listen and read, then Listen, before Try again
       await page.locator('.btn[data-key="tryAgain"]').waitFor({ timeout: 3000 });
-      if (q.type === 'story-question') await page.locator('.look').waitFor({ timeout: 3000 }); // the story page replaces the question after a wrong tap
       row.afterWrong = await moved(page); row.wrong = await shot(page);
       await page.locator('.btn[data-key="tryAgain"]').click();
       await answer(page, q, false);

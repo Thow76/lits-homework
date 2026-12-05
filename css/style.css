@@ -297,3 +297,7 @@ p.own.q { margin-top: -0.6rem; }
 .q.sentence.story-sentence.tight { min-height: 0; margin-bottom: 0.3rem; }
 .own-sentence { text-align: center; font-size: 1.2rem; margin: 0 0 0.6rem; }
 .own-meaning { text-align: center; }
+/* Story question: a wrong answer gives a short shake as it turns red (Andrew, 2026-12-04). */
+@keyframes opt-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.opt.shake { animation: opt-shake 0.4s; }
+@media (prefers-reduced-motion: reduce) { .opt.shake { animation: none; } }
