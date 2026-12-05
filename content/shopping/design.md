@@ -59,7 +59,7 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 - **What the learner does:** Sees a picture and taps the sentence that goes with it.
 - **How they work it out:** One picture at the top and a list of sentence buttons. Tapping a sentence answers.
 - **Supports:** picture.
-- **Why:** Redone with Andrew on 2026-11-08 and 2026-11-18: three pictures that cannot be mistaken for each other, three sentences, large pictures so the scene can be seen.
+- **Why:** Redone with Andrew on 2026-11-08 and 2026-11-18: three pictures that cannot be mistaken for each other, three sentences, large pictures so the scene can be seen. On 2026-12-05 Andrew asked for the sharp story pictures: each picture is the one on that sentence's page of The story.
 - **Question for you:** The choices are whole sentences to read. Should the learner be able to hear them? The app cannot play audio for a choice today.
 
 ### Complete the sentences.
