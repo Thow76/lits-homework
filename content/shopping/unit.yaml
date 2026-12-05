@@ -118,13 +118,15 @@ sections:
         title: Match the picture to the sentence.
         imageSize: large
         items:
-          - {image: story-pays.jpg,            sentence: pays}
-          - {image: story-assistant-helps.jpg, sentence: helps-rice}
-          - {image: story-shopping-list.jpg,   sentence: has-list}
+          - {image: story-8.jpg, sentence: pays}
+          - {image: story-7.jpg, sentence: helps-rice}
+          - {image: story-3.jpg, sentence: has-list}
         supports: [picture]
         why: >-
           Redone with Andrew on 2026-11-08 and 2026-11-18: three pictures that cannot be mistaken for
           each other, three sentences, large pictures so the scene can be seen.
+          On 2026-12-05 Andrew asked for the sharp story pictures: each picture is the one on that
+          sentence's page of The story.
         questions:
           - The choices are whole sentences to read. Should the learner be able to hear them? The app cannot play audio for a choice today.
 
