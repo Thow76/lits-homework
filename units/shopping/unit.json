@@ -303,22 +303,22 @@
       {
        "sentence": "Anita ___ her shopping list.",
        "answer": "looks at",
-       "image": "story-looks-at-list.jpg"
+       "image": "story-1.jpg"
       },
       {
        "sentence": "A ___ helps Anita.",
        "answer": "shop assistant",
-       "image": "story-assistant-pointing.jpg"
+       "image": "story-assistant-points.jpg"
       },
       {
        "sentence": "A shop assistant ___ Anita to find rice.",
        "answer": "helps",
-       "image": "story-assistant-helps.jpg"
+       "image": "story-7.jpg"
       },
       {
        "sentence": "Anita pays at the ___.",
        "answer": "self-checkout",
-       "image": "story-pays.jpg"
+       "image": "story-8.jpg"
       }
      ]
     },
