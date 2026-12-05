@@ -554,6 +554,91 @@
     }
   };
 
+  /* ---- Speech bubble: put the right words in the empty bubble in a comic frame (Andrew, 2026-12-05) ----
+     item: { image, slot: { x, y, w, tail }, given: [{ text, x, y, w, tail }], options: [{ text, audio }], answer, audio }
+     x, y, w are % of the picture (left, top, width); tail is 'left' or 'right' (which end of the bubble points
+     at the speaker). The learner drags a bubble into the empty one, or just taps it. */
+  A['speech-bubble'] = {
+    icon: 'conversation', label: 'Speech bubble',
+    render(ctx) {
+      const it = ctx.item;
+      const fr = ctx.el('div', 'bframe');
+      const img = ctx.el('img'); img.src = ctx.asset(it.image); img.alt = ''; fr.appendChild(img);
+      const place = (b, g) => { b.style.left = g.x + '%'; b.style.top = g.y + '%'; b.style.width = (g.w || 48) + '%'; b.classList.add('tail-' + (g.tail || 'left')); };
+      (it.given || []).forEach((g) => { const b = ctx.el('div', 'bslot given'); b.appendChild(ctx.el('span', 'opt-text', g.text)); place(b, g); fr.appendChild(b); });
+      const slot = ctx.el('div', 'bslot empty'); place(slot, it.slot || {}); fr.appendChild(slot);
+      ctx.root.appendChild(fr);
+      const box = ctx.el('div', 'options bubbles'); ctx.root.appendChild(box);
+      const opts = it.shuffle === false || ctx.activity.shuffle === false ? it.options.slice() : ctx.shuffle(it.options.slice());
+      const buttons = []; let picked = null;
+      function fill(text, cls) {
+        slot.innerHTML = ''; slot.classList.remove('empty', 'hot'); slot.classList.add('opt', cls);
+        // the words and the tick need more room than the empty bubble: widen it, keeping it inside the picture
+        const g = it.slot || {}; const w = Math.max(g.w || 48, 62);
+        slot.style.width = w + '%'; slot.style.left = Math.max(1, Math.min(g.x, 99 - w)) + '%';
+        slot.appendChild(ctx.el('span', 'opt-text', text));
+        if (cls === 'right' || cls === 'reveal') { const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg('tick')); slot.appendChild(m); }
+      }
+      function choose(b, o) {
+        if (!ctx.canAnswer() || b.disabled) return;
+        if (o.text === it.answer) {
+          buttons.forEach((x) => { x.disabled = true; x.classList.add('used'); });
+          fill(o.text, 'right'); ctx.answer(true);
+        } else { picked = b; markBub(b); ctx.answer(false); }
+      }
+      function markBub(b) {
+        b.classList.add('wrong'); const e = b.querySelector('.convo-end'); e.classList.add('marked');
+        const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg('cross')); e.appendChild(m);
+      }
+      function unmarkBub(b) {
+        b.classList.remove('wrong'); const e = b.querySelector('.convo-end'); e.classList.remove('marked');
+        const m = e.querySelector('.opt-mark'); if (m) m.remove();
+      }
+      opts.forEach((o) => {
+        const b = ctx.el('button', 'opt bub'); b.type = 'button'; b.dataset.value = o.text;
+        b.appendChild(ctx.el('span', 'opt-text', o.text));
+        const endBox = ctx.el('span', 'convo-end'); // the listen button, or the cross in its place, so the words never re-wrap
+        if (o.audio) endBox.appendChild(ctx.listenButton(o.audio, true));
+        b.appendChild(endBox);
+        let start = null, ghost = null, dragged = false;
+        const over = (e) => { const r = slot.getBoundingClientRect(); const m = 24; return e.clientX > r.left - m && e.clientX < r.right + m && e.clientY > r.top - m && e.clientY < r.bottom + m; };
+        b.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.minilisten') || !ctx.canAnswer() || b.disabled) return;
+          start = { x: e.clientX, y: e.clientY }; dragged = false;
+          try { b.setPointerCapture(e.pointerId); } catch (_) { /* old browsers */ }
+        });
+        b.addEventListener('pointermove', (e) => {
+          if (!start) return;
+          if (!dragged && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 10) return;
+          if (!dragged) {
+            dragged = true; const r = b.getBoundingClientRect();
+            ghost = b.cloneNode(true); ghost.classList.add('bub-drag'); ghost.style.width = r.width + 'px';
+            ghost.dataset.dx = String(start.x - r.left); ghost.dataset.dy = String(start.y - r.top);
+            document.body.appendChild(ghost); b.classList.add('lifted');
+          }
+          ghost.style.left = (e.clientX - Number(ghost.dataset.dx)) + 'px'; ghost.style.top = (e.clientY - Number(ghost.dataset.dy)) + 'px';
+          slot.classList.toggle('hot', slot.classList.contains('empty') && over(e));
+          e.preventDefault();
+        });
+        const end = (e, cancel) => {
+          if (!start) return;
+          start = null; slot.classList.remove('hot');
+          if (ghost) { ghost.remove(); ghost = null; b.classList.remove('lifted'); }
+          if (dragged && !cancel && over(e)) choose(b, o);
+        };
+        b.addEventListener('pointerup', (e) => end(e, false));
+        b.addEventListener('pointercancel', (e) => end(e, true));
+        b.addEventListener('click', (e) => { if (e.target.closest('.minilisten')) return; if (dragged) { dragged = false; return; } choose(b, o); });
+        buttons.push(b); box.appendChild(b);
+      });
+      addListen(ctx, ctx.root, it.audio); // the line of this frame, under the bubbles as in the other tap-to-choose games
+      return {
+        retry() { if (picked) { unmarkBub(picked); picked.classList.add('tried'); picked.disabled = true; picked = null; } },
+        reveal() { buttons.forEach((x) => { x.disabled = true; x.classList.add('used'); unmarkBub(x); }); fill(it.answer, 'reveal'); }
+      };
+    }
+  };
+
   /* ---- Capital letters: tap the words that need a capital, then where the full stop goes ---- */
   A['capital-letters'] = {
     icon: 'capitals', label: 'Capital letters',

@@ -207,12 +207,9 @@ sections:
     title: Conversation practice
     release: 2099-01-22
     games:
-      - recipe: conversation-order
+      - recipe: speech-bubbles
         status: approved
-        title: Listen. Put the conversation in order.
-        groups:
-          - {lines: [1, 2, 3, 4],    audio: conversation-part-1.mp3}
-          - {lines: [5, 6, 7, 8, 9], audio: conversation-part-2.mp3}
+        title: Listen. Put the words in the bubble.
         comic:
           - {image: comic-1.jpg, lines: [1]}
           - {image: comic-2.jpg, lines: [2]}
@@ -222,14 +219,43 @@ sections:
           - {image: comic-6.jpg, lines: [6]}
           - {image: comic-7.jpg, lines: [7]}
           - {image: comic-8.jpg, lines: [8, 9]}
+        frames:
+          - {image: bubble-1.jpg, line: 1, others: [2, 3], slot: {x: 22, y: 2, tail: left}}
+          - {image: bubble-2.jpg, line: 2, others: [1, 4], slot: {x: 40, y: 2, tail: right}}
+          - {image: bubble-3.jpg, line: 3, others: [1, 4], slot: {x: 20, y: 2, tail: left}}
+          - {image: bubble-4.jpg, line: 4, others: [2, 6], slot: {x: 36, y: 2, tail: right}}
+          - {image: bubble-5.jpg, line: 5, others: [7, 2], slot: {x: 20, y: 2, tail: left}}
+          - {image: bubble-6.jpg, line: 6, others: [8, 4], slot: {x: 50, y: 1, tail: left}}
+          - {image: bubble-7.jpg, line: 7, others: [5, 9], slot: {x: 11, y: 1, tail: left}}
+          - {image: bubble-8.jpg, line: 9, others: [7], slot: {x: 1, y: 36, w: 34, tail: right},
+             given: [{line: 8, x: 50, y: 2, w: 46, tail: right}]}
+        supports: [picture, audio]
+        why: >-
+          Andrew's idea (2026-12-05), from the class activity "Stick the speech bubbles in the comic", mocked
+          and then asked for: first in the section, before the ordering game. The section opens with the comic
+          (worksheet page 25, "Listen and follow"), one frame at a time with its lines and their listen buttons,
+          Back and Next, then Start: Andrew wants it as "just the introduction to the actual section". Then one
+          question for each frame of the bubble-free comic from the class slides: an empty bubble next to the
+          person who speaks, and under the picture the right line and two other lines of the conversation as
+          bubbles. The learner drags a bubble into the empty one, or taps it (both work; dragging is new to the
+          app and harder on a small phone). Frames 1 to 4 look almost the same, so the picture alone cannot
+          decide: Listen plays the line of this frame, and each bubble has its own listen button, so the learner
+          matches what they hear. In frame 8 Anything else? is already in place and the learner adds the reply,
+          so it has two choices.
+        questions:
+          - The empty bubbles were placed by eye. If one covers a face or points at the wrong person, tell me which frame.
+          - The two wrong bubbles for each frame are lines that sit near the right one in the conversation. Change any you like.
+
+      - recipe: conversation-order
+        status: approved
+        title: Listen. Put the conversation in order.
+        groups:
+          - {lines: [1, 2, 3, 4],    audio: conversation-part-1.mp3}
+          - {lines: [5, 6, 7, 8, 9], audio: conversation-part-2.mp3}
         supports: [audio]
         why: >-
-          Andrew asked for this on 2026-12-05, with Friends and Family as the model. The game opens with
-          the comic (worksheet page 25, "Listen and follow"), one frame at a time: the picture, its line or
-          lines with their own listen buttons, Listen for the frame, Back and Next, and Start after the last
-          frame. So the learner hears and reads the whole conversation, and sees who says what, before
-          ordering it (Andrew, 2026-12-05: "just the introduction to the actual section"). Frames cut from
-          the comic in the class deck. It is worksheet
+          Andrew asked for this on 2026-12-05, with Friends and Family as the model. It comes last in the
+          section, after the speech bubble game (Andrew, 2026-12-05). It is worksheet
           activity 3 (page 24, "Listen. Put the conversation in order."): the same two parts, lines 1 to 4
           and 5 to 9. Nothing on the screen gives the order of the lines, so the big Listen button plays the
           whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also

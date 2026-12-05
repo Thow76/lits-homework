@@ -49,7 +49,7 @@ async function answer(page, q, wrong) {
   const it = q.item;
   const swap = (a) => { const b = a.slice(); const j = b.findIndex((x) => x !== b[0]); if (j > 0) { [b[0], b[j]] = [b[j], b[0]]; } return b; };
   switch (q.type) {
-    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix':
+    case 'match': case 'story-question': case 'which-word': case 'understanding': case 'listen-choose': case 'sort': case 'missing-word': case 'find-and-fix': case 'speech-bubble':
       if (wrong) await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { const e = els.find((x) => x.dataset.value !== a); e.click(); }, String(it.answer));
       else await page.locator('.opt:not(:disabled)').evaluateAll((els, a) => { els.find((x) => x.dataset.value === a).click(); }, String(it.answer));
       break;

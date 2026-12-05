@@ -171,6 +171,18 @@ One question per word; the three category buttons come from the activity's `cate
 ```
 Lines are written in the correct order and shown shuffled. The learner taps the line that comes next; a right tap moves it up into the conversation, a wrong tap costs a life. Each line with `audio` has its own small Listen button. `speaker` is optional. The question itself may carry `"audio"`, a recording of the whole group of lines: it adds one Listen button under the lines.
 
+### `speech-bubble` — put the right words in the empty speech bubble of a comic frame
+```json
+{ "image": "bubble-6.jpg", "slot": { "x": 50, "y": 1, "tail": "left" },
+  "given": [ { "text": "Anything else?", "x": 50, "y": 2, "w": 46, "tail": "right" } ],
+  "options": [ { "text": "Here it is.", "audio": "c6.mp3" }, { "text": "Thank you.", "audio": "c7.mp3" } ],
+  "answer": "Here it is.", "audio": "c6.mp3" }
+```
+`slot` is the empty bubble: `x`, `y` and `w` are % of the picture (left, top, width, default 48) and `tail` (`left` or `right`) is the end of the bubble that points at the speaker. `given` (optional) are bubbles already filled in. The learner drags one of the `options` into the empty bubble, or taps it. Each option with `audio` has its own small listen button; the question's `audio` adds a Listen button under the bubbles.
+
+### Comic intro (`conversation-order` and `speech-bubble`)
+An activity may carry `"intro": { "title": "Listen and read.", "comic": [ { "image": "comic-1.jpg", "lines": [ { "speaker": "Anita", "text": "...", "audio": "..." } ] } ] }`. Before its first question the game shows the comic one frame at a time (picture, lines with their own listen buttons, Listen, Back and Next) and Start after the last frame. There is no summary after a comic game.
+
 ### `capital-letters` — where do the capitals and full stops go?
 ```json
 { "sentence": "Amina lives in Aberdeen." }
