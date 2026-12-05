@@ -205,7 +205,6 @@ sections:
 
   - id: conversation
     title: Conversation practice
-    release: 2099-01-22
     games:
       - recipe: speech-bubbles
         status: approved
@@ -269,7 +268,6 @@ sections:
         questions:
           - The line recordings were cut by Claude from the full recording at its pauses. Please listen to each line once on your phone.
           - The speakers are called "Anita" and "Assistant", as on the slide "Say it together". Is "Assistant" right, or "Shop assistant"?
-          - The section stays locked (opening date not set yet, as you asked). Learners cannot see it until it has a date.
 
   - id: personalisation
     title: Personalisation
