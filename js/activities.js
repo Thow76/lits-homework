@@ -501,14 +501,31 @@
       const placedBox = ctx.el('div', 'convo'); placedBox.id = 'convoPlaced';
       const poolBox = ctx.el('div', 'convo'); poolBox.id = 'convoPool';
       ctx.root.appendChild(placedBox); ctx.root.appendChild(poolBox);
+      addListen(ctx, ctx.root, it.audio); // the whole part, under the lines (optional)
       let nextIdx = 0, pool = ctx.shuffle(lines), lastWrong = null;
       function lineEl(l, placed) {
         const b = ctx.el('button', 'opt' + (placed ? ' placed' : '')); b.type = 'button'; b.dataset.id = l.id;
-        if (l.speaker) b.appendChild(ctx.el('span', 'speaker', l.speaker));
-        b.appendChild(ctx.el('span', 'opt-text', l.text));
-        if (l.audio) b.appendChild(ctx.listenButton(l.audio, true));
+        const tx = ctx.el('span', 'opt-text'); // "Dawit: Hi, Tesfaye." reads as one run, like the worksheet
+        if (l.speaker) tx.appendChild(ctx.el('span', 'speaker', l.speaker + ': '));
+        tx.appendChild(document.createTextNode(l.text));
+        b.appendChild(tx);
+        // One fixed-width place at the end of the line: the small listen button, or the cross / tick and
+        // points in its place, so the words never re-wrap and nothing below moves.
+        const end = ctx.el('span', 'convo-end');
+        if (l.audio) end.appendChild(ctx.listenButton(l.audio, true));
+        b.appendChild(end);
         if (placed) b.disabled = false;
         return b;
+      }
+      function markLine(b, ok) {
+        b.classList.add(ok ? 'right' : 'wrong');
+        const end = b.querySelector('.convo-end'); end.classList.add('marked');
+        const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg(ok ? 'tick' : 'cross')); end.appendChild(m);
+      }
+      function unmarkLine(b) {
+        b.classList.remove('wrong');
+        const end = b.querySelector('.convo-end'); end.classList.remove('marked');
+        const m = end.querySelector('.opt-mark'); if (m) m.remove();
       }
       function render() {
         placedBox.innerHTML = ''; poolBox.innerHTML = '';
@@ -521,16 +538,17 @@
               nextIdx++; pool = pool.filter((x) => x.id !== l.id); render();
               if (nextIdx === lines.length) {
                 placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('right'));
+                markLine(placedBox.lastElementChild, true); // the tick and the points go in the last line, as in the choice games
                 ctx.answer(true);
               }
-            } else { lastWrong = b; mark(ctx, b, false); ctx.answer(false); }
+            } else { lastWrong = b; markLine(b, false); ctx.answer(false); }
           });
           poolBox.appendChild(b);
         });
       }
       render();
       return {
-        retry() { if (lastWrong) { unmark(lastWrong); lastWrong = null; } },
+        retry() { if (lastWrong) { unmarkLine(lastWrong); lastWrong = null; } },
         reveal() { nextIdx = lines.length; pool = []; render(); placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('reveal')); }
       };
     }

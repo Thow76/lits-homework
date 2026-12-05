@@ -3,6 +3,8 @@
 # Content comes from class-templates/topics/friends-and-family/PLAN.md, word for word.
 # Pictures and audio are still in class-templates/topics/friends-and-family/inputs/ ; the paths below
 # are relative to that folder. They are copied and resized when the first game is approved.
+# The conversation recordings are the exception: they are in this folder (conversation-NN.mp3, one per
+# line, and conversation-part-N.mp3, Andrew's four part recordings from 2026-12-01).
 # This file only uses game types the page already has. Video games wait for a later phase.
 
 id: friends-and-family
@@ -27,22 +29,22 @@ sentences:
   s9: {text: Dawit waves goodbye.,                        audio: audio/story/09_dawit_waves_goodbye.mp3,                        picture: "images/story/09_Dawit waves goodbye.png"}
 
 conversation:
-  - {speaker: Dawit,   text: "Hi, Tesfaye. Great to see you.", audio: audio/conversation practice/01_dawit_hi_tesfaye_great_to_see_you.mp3}
-  - {speaker: Tesfaye, text: "Good to see you too, Dawit.",    audio: audio/conversation practice/02_tesfaye_good_to_see_you_too_dawit.mp3}
-  - {speaker: Dawit,   text: "How are you?",                   audio: audio/conversation practice/03_dawit_how_are_you.mp3}
-  - {speaker: Tesfaye, text: "I'm good, thanks.",              audio: audio/conversation practice/04_tesfaye_im_good_thanks.mp3}
-  - {speaker: Tesfaye, text: "And how are you?",               audio: audio/conversation practice/05_tesfaye_and_how_are_you.mp3}
-  - {speaker: Dawit,   text: "I'm great, thanks.",             audio: audio/conversation practice/06_dawit_im_great_thanks.mp3}
-  - {speaker: Dawit,   text: "How's your family?",             audio: audio/conversation practice/07_dawit_hows_your_family.mp3}
-  - {speaker: Tesfaye, text: "They're fine, thanks.",          audio: audio/conversation practice/08_tesfaye_theyre_fine_thanks.mp3}
-  - {speaker: Tesfaye, text: "And you? How are the kids?",     audio: audio/conversation practice/09_tesfaye_and_you_how_are_the_kids.mp3}
-  - {speaker: Dawit,   text: "They're great.",                 audio: audio/conversation practice/10_dawit_theyre_great.mp3}
-  - {speaker: Dawit,   text: "Do you want to have a coffee?",  audio: audio/conversation practice/11_dawit_do_you_want_to_have_a_coffee.mp3}
-  - {speaker: Tesfaye, text: "Yes, that sounds good.",         audio: audio/conversation practice/12_tesfaye_yes_that_sounds_good.mp3}
-  - {speaker: Dawit,   text: "Okay. I know a great place.",    audio: audio/conversation practice/13_dawit_okay_i_know_a_great_place.mp3}
-  - {speaker: Tesfaye, text: "Do they have chocolate cake?",   audio: audio/conversation practice/14_tesfaye_do_they_have_chocolate_cake.mp3}
-  - {speaker: Dawit,   text: "Of course they do.",             audio: audio/conversation practice/15_dawit_of_course_they_do.mp3}
-  - {speaker: Tesfaye, text: "Great. Let's go.",               audio: audio/conversation practice/16_tesfaye_great_lets_go.mp3}
+  - {speaker: Dawit,   text: "Hi, Tesfaye. Great to see you.", audio: conversation-01.mp3}
+  - {speaker: Tesfaye, text: "Good to see you too, Dawit.",    audio: conversation-02.mp3}
+  - {speaker: Dawit,   text: "How are you?",                   audio: conversation-03.mp3}
+  - {speaker: Tesfaye, text: "I'm good, thanks.",              audio: conversation-04.mp3}
+  - {speaker: Tesfaye, text: "And how are you?",               audio: conversation-05.mp3}
+  - {speaker: Dawit,   text: "I'm great, thanks.",             audio: conversation-06.mp3}
+  - {speaker: Dawit,   text: "How's your family?",             audio: conversation-07.mp3}
+  - {speaker: Tesfaye, text: "They're fine, thanks.",          audio: conversation-08.mp3}
+  - {speaker: Tesfaye, text: "And you? How are the kids?",     audio: conversation-09.mp3}
+  - {speaker: Dawit,   text: "They're great.",                 audio: conversation-10.mp3}
+  - {speaker: Dawit,   text: "Do you want to have a coffee?",  audio: conversation-11.mp3}
+  - {speaker: Tesfaye, text: "Yes, that sounds good.",         audio: conversation-12.mp3}
+  - {speaker: Dawit,   text: "Okay. I know a great place.",    audio: conversation-13.mp3}
+  - {speaker: Tesfaye, text: "Do they have chocolate cake?",   audio: conversation-14.mp3}
+  - {speaker: Dawit,   text: "Of course they do.",             audio: conversation-15.mp3}
+  - {speaker: Tesfaye, text: "Great. Let's go.",               audio: conversation-16.mp3}
 
 sections:
   - id: vocabulary
@@ -145,21 +147,33 @@ sections:
 
   - id: conversation
     title: Conversation practice
-    release: 2099-01-01
+    release: 2026-12-05
     games:
       - recipe: conversation-order
-        status: proposed
-        title: Put the conversation in order.
-        groups: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+        status: approved
+        title: Listen. Put the conversation in order.
+        groups:
+          - {lines: [1, 2, 3, 4],     audio: conversation-part-1.mp3}
+          - {lines: [5, 6, 7, 8],     audio: conversation-part-2.mp3}
+          - {lines: [9, 10, 11, 12],  audio: conversation-part-3.mp3}
+          - {lines: [13, 14, 15, 16], audio: conversation-part-4.mp3}
         supports: [audio]
         why: >-
-          The 16 lines from PLAN.md in four short turns of four lines. The lines appear mixed up and the
-          learner taps the one that comes next. Each line has its own small Listen button and shows who
-          says it, so the learner can hear a line before choosing it. This game type is in the app but no
-          unit has used it yet, so it has not been through your phone testing.
+          Andrew asked for this section on 2026-12-05. It is activity 4 of the worksheet (pages 28 and 29,
+          "Listen. Write the conversation in order."): the same four parts of four lines, in the same order,
+          each with the part recording Andrew made for the slides. Nothing on the screen gives the order
+          of the lines, so the big Listen button plays the whole part for the learner to hold on to, as
+          the sentence audio does in Word order. Each line also has its own small listen button, so a
+          learner who cannot yet read a line can hear what it says and match it to what they heard. Each
+          line shows who says it, as the worksheet's answer lines do. The learner taps instead of writing.
+          No unit had used this game before, so three things on the page changed for it: the big Listen
+          button for the part sits under the lines, where Listen sits in the other tap-to-choose games;
+          the speaker's name runs in line with the words ("Dawit: How are you?") so no line takes more
+          than two rows; and the tick and points show inside the last green line, as in the other
+          tap-to-choose games, in place of the old green points box that made the screen scroll.
         questions:
-          - The slides use two groups of eight lines. I propose four groups of four so there is less to read and hold at once. Which do you want?
-          - This game still shows points in the old green box (noted as open in your Shopping notes). Change it to the new style first?
+          - The section opens on 2026-12-05 so that you can test it. Friends and Family is not in the list of units, so learners cannot see it yet. What opening date do you want when the unit goes live?
+          - Activity 2 (listen and follow the comic) could become a listen-and-read screen before this game, but that would be a new screen, so it is not built. Do you want a mock of it?
 
   - id: personalisation
     title: Personalisation
@@ -167,6 +181,14 @@ sections:
     games: []
 
 dropped:
+  - name: Conversation practice 1, What do they say? (worksheet page 22)
+    why: Learners write their own idea and the tutor plays the video. There is no right answer for the app to check, and the app cannot play video.
+  - name: Conversation practice 2, Listen and follow the comic (worksheet page 23)
+    why: Not built. The comic's speech bubbles are too small to read on a phone, so it would need a new listen-and-read screen. Asked as a question under the conversation game.
+  - name: Conversation practice 3, Stick the speech bubbles in the comic (slides)
+    why: A cut-and-stick paper activity. It practises the same thing as putting the lines in order.
+  - name: Conversation practice 5, Practise the conversation with a partner (worksheet page 23)
+    why: Needs a partner. The app cannot hear or check speaking.
   - name: Find and fix the mistake
     why: Andrew removed this game on 2026-12-03. It does not add much, and its purpose is hard to explain inside the app.
   - name: Question words (Choose the answer, Complete the answers)

@@ -170,8 +170,10 @@ def conversation_order(unit, g, where):
     conv = unit.get('conversation') or []
     items = []
     for group in g['groups']:
+        # a group is a list of line numbers, or {lines: [...], audio: file} when the part has its own recording
+        part = group if isinstance(group, dict) else {'lines': group}
         lines = []
-        for n in group:
+        for n in part['lines']:
             need(1 <= n <= len(conv), f'{where}: there is no conversation line {n}')
             c = conv[n - 1]
             line = {'speaker': c['speaker'], 'text': c['text']}
@@ -179,7 +181,10 @@ def conversation_order(unit, g, where):
                 need(c.get('audio'), f'{where}: conversation line {n} has no audio')
                 line['audio'] = c['audio']
             lines.append(line)
-        items.append({'lines': lines})
+        item = {'lines': lines}
+        if part.get('audio'):
+            item['audio'] = part['audio']
+        items.append(item)
     return {'type': 'conversation-order', 'title': g['title'], 'items': items}
 
 
@@ -213,7 +218,7 @@ RECIPES = {
                         'The question word is coloured. Each answer is a picture with its words. After a wrong tap the game shows the story page that holds the answer, with its picture, sentence and Listen; Try again brings the question back.'),
     'conversation-order': (conversation_order, 'Conversation order',
                            'Sees the lines of a conversation mixed up and taps the line that comes next.',
-                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it.'),
+                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part.'),
 }
 EVERY_GAME = ('A wrong tap turns red and Try again switches that choice off. After three wrong answers, '
               'Show answer appears. Spell it and Word order have Undo, and only a wrong Check counts.')
@@ -226,7 +231,7 @@ def supports_of(activity):
     out = []
     items = activity['items']
     for name, key in (('picture', 'image'), ('audio', 'audio'), ('clue', 'clue')):
-        n = sum(1 for it in items if key in it or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines']))
+        n = sum(1 for it in items if (key in it and 'lines' not in it) or (key == 'audio' and 'lines' in it and all('audio' in l for l in it['lines']))
                 or (key == 'image' and it.get('options') and all(isinstance(o, dict) and 'image' in o for o in it['options'])))
         need(n in (0, len(items)), f'"{activity["title"]}": only {n} of {len(items)} questions have {name}')
         if n:
@@ -306,6 +311,9 @@ def check(unit, built, src):
                 for k in ('image', 'audio', 'clue'):
                     if k in it:
                         need((src / it[k]).is_file(), f'{q}: file {it[k]} is not in {src.relative_to(ROOT)}/')
+                for l in it.get('lines') or []:
+                    if 'audio' in l:
+                        need((src / l['audio']).is_file(), f'{q}: file {l["audio"]} is not in {src.relative_to(ROOT)}/')
                 if act['type'] == 'word-order' and len(it['sentence'].split()) > 8:
                     notes.append(f'{q}: the sentence has {len(it["sentence"].split())} words (the page suggests about eight).')
     return notes
@@ -326,6 +334,7 @@ def copy_media(built, src, dst):
             for it in act['items']:
                 names += [it[k] for k in ('image', 'audio', 'clue') if k in it]
                 names += [o['image'] for o in it.get('options') or [] if isinstance(o, dict) and 'image' in o]
+                names += [l['audio'] for l in it.get('lines') or [] if 'audio' in l]
     for name in names:
         a, b = src / name, dst / name
         if not b.is_file():

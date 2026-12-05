@@ -56,8 +56,9 @@ content/<unit>/unit.yaml   -->  python3 pipeline/build.py <unit>  -->  units/<un
 | `missing-word` | `missing-word` | `bank`, `items` |
 | `find-and-fix` | `find-and-fix` | `options`, `items` |
 | `choose-answer` | `understanding` | `items` (question, answer, wrong) |
+| `conversation-order` | `conversation-order` | `conversation` (the lines), `groups` (line numbers, or `{lines, audio}` when the part has its own recording) |
 
 Game types the page has but no unit uses yet (`yes-no`, `audio-true-false`, `listen-choose`, `sort`,
-`conversation-order`, `capital-letters`) get a recipe when a design note first proposes them.
+`capital-letters`) get a recipe when a design note first proposes them.
 
 Needs Python 3 with PyYAML, and Node with Playwright (the same one `test/e2e.mjs` uses).
