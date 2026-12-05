@@ -484,7 +484,6 @@
   {
    "id": "conversation",
    "title": "Conversation practice",
-   "release": "2099-01-22",
    "activities": [
     {
      "type": "speech-bubble",
