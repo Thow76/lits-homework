@@ -270,8 +270,8 @@ RECIPES = {
                        'Sees a comic frame with an empty speech bubble and puts the right words in it.',
                        'The empty bubble is next to the person who speaks. The learner drags one of the bubbles under the picture into it, or taps it. A wrong bubble turns red. A right one stays in the picture, green. Each bubble has its own small listen button, and Listen plays the line of this frame.'),
     'conversation-order': (conversation_order, 'Conversation order',
-                           'Sees the lines of a conversation mixed up and taps the line that comes next.',
-                           'A right tap moves the line up into the conversation. A wrong tap turns red. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part. When the game has a comic, it opens with the comic one frame at a time (picture, lines, Listen, Back and Next), then Start.'),
+                           'Sees the lines of a conversation mixed up beside the numbers 1, 2, 3 ... and puts them in order.',
+                           'The learner drags a line to any number (the others make room), or taps two lines to swap them, then presses Check. Lines in the right place turn green and stay put; the others turn red, and only they move on Try again. A Watch screen first shows a hand dragging a line into place, then Check. Each line shows who says it and has its own small listen button. When the part has a recording, a Listen button under the lines plays the whole part. When the game has a comic, it opens with the comic one frame at a time (picture, lines, Listen, Back and Next), then Start.'),
 }
 EVERY_GAME = ('A wrong tap turns red and Try again switches that choice off. After three wrong answers, '
               'Show answer appears. Spell it and Word order have Undo, and only a wrong Check counts.')

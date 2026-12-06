@@ -68,7 +68,11 @@ async function solveCurrent(page) {
       for (const c of it.word) await page.locator('#spellPool .tile:not(.used)', { hasText: new RegExp('^' + c + '$') }).first().click();
       await page.locator('#confirmBtn').click(); break;
     case 'conversation-order':
-      for (const l of it.lines) await page.locator('#convoPool .opt', { hasText: l.text }).click(); break;
+      for (let pos = 0; pos < it.lines.length; pos++) { // tap a line, then the one it swaps with
+        const cur = Number(await page.locator('#convoList .orow').nth(pos).locator('.oline').getAttribute('data-id'));
+        if (cur !== pos) { await page.locator(`#convoList .oline[data-id="${cur}"]`).click({ position: { x: 40, y: 15 } }); await page.locator(`#convoList .oline[data-id="${pos}"]`).click({ position: { x: 40, y: 15 } }); }
+      }
+      await page.locator('#orderCheck').click(); break;
     case 'find-and-fix':
       await page.locator(`.opt[data-value="${it.answer}"]`).click(); break;
     case 'capital-letters': {
