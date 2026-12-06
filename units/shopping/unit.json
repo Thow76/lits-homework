@@ -808,17 +808,17 @@
          "speaker": "Assistant",
          "text": "No problem. Follow me.",
          "audio": "conversation-4.mp3"
-        }
-       ],
-       "audio": "conversation-part-1.mp3"
-      },
-      {
-       "lines": [
+        },
         {
          "speaker": "Anita",
          "text": "Okay.",
          "audio": "conversation-5.mp3"
-        },
+        }
+       ],
+       "audio": "conversation-part-a.mp3"
+      },
+      {
+       "lines": [
         {
          "speaker": "Assistant",
          "text": "Here it is.",
@@ -840,7 +840,7 @@
          "audio": "conversation-9.mp3"
         }
        ],
-       "audio": "conversation-part-2.mp3"
+       "audio": "conversation-part-b.mp3"
       }
      ]
     }

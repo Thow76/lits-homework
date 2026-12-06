@@ -568,7 +568,7 @@
     render(ctx) {
       const it = ctx.item;
       addImage(ctx, ctx.root, it.image);
-      addPrompt(ctx, ctx.root, it.prompt || 'Drag the lines into order.');
+      if (it.prompt) addPrompt(ctx, ctx.root, it.prompt); // no default: the title says it and the Watch screen shows it, and 5 lines must fit
       const lines = (it.lines || []).map((l, i) => (typeof l === 'string' ? { text: l, id: i } : Object.assign({}, l, { id: i })));
       const n = lines.length;
       const list = ctx.el('div', 'convo olist'); list.id = 'convoList'; ctx.root.appendChild(list);
