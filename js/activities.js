@@ -58,6 +58,31 @@
     }
   }
 
+  /* A tap demo: the type's demoHooks give the next element to tap (next), what tapping it does (tap) and
+     what shows once all are done (done). The hand taps each in turn, on a loop, until stopped(). */
+  async function playTapDemo(type, makeCtx, stopped) {
+    while (!stopped()) {
+      const ctx = makeCtx(); ctx.root.innerHTML = ''; demoHooks = null;
+      A[type].render(ctx);
+      const stage = ctx.root; const hooks = demoHooks; if (!hooks) return;
+      const box = (e) => { const a = e.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
+      const hand = ctx.el('div', 'demo-hand'); hand.appendChild(ctx.svg('handPoint')); stage.appendChild(hand);
+      const go = (x, y, ms) => { hand.style.transition = 'left ' + ms + 'ms ease-in-out, top ' + ms + 'ms ease-in-out'; hand.style.left = x + 'px'; hand.style.top = y + 'px'; return wait(ms + 40); };
+      const rest = { x: stage.clientWidth - 50, y: stage.clientHeight - 40 };
+      hand.style.left = rest.x + 'px'; hand.style.top = rest.y + 'px';
+      await wait(700);
+      let t;
+      while (!stopped() && (t = hooks.next())) {
+        const b = box(t); await go(b.x + b.w * 0.4, b.y + b.h * 0.5, 800); if (stopped()) return;
+        hand.classList.add('press'); t.classList.add('demo-press'); await wait(220);
+        hand.classList.remove('press'); hooks.tap(); stage.appendChild(hand); await wait(450);
+      }
+      if (stopped()) return;
+      hooks.done();
+      await go(rest.x, rest.y, 800); await wait(2000);
+    }
+  }
+
   function addListen(ctx, parent, audio) {
     if (audio) parent.appendChild(ctx.listenButton(audio));
   }
@@ -525,6 +550,8 @@
   /* ---- Conversation order: tap the line that comes next ---- */
   A['conversation-order'] = {
     icon: 'conversation', label: 'Conversation',
+    // The Watch screen (app.js showDemo): a hand taps the lines in order, they move up, then all turn green.
+    demo(makeCtx, stopped) { playTapDemo('conversation-order', makeCtx, stopped); },
     render(ctx) {
       const it = ctx.item;
       addImage(ctx, ctx.root, it.image);
@@ -579,6 +606,11 @@
         });
       }
       render();
+      demoHooks = {
+        next: () => poolBox.querySelector('.opt[data-id="' + nextIdx + '"]'),
+        tap: () => { const id = nextIdx; nextIdx++; pool = pool.filter((x) => x.id !== id); render(); },
+        done: () => { placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('right')); markLine(placedBox.lastElementChild, true); }
+      };
       return {
         retry() { if (lastWrong) { unmarkLine(lastWrong); lastWrong = null; } },
         reveal() { nextIdx = lines.length; pool = []; render(); placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('reveal')); }

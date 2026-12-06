@@ -478,14 +478,14 @@
     const head = contentBox('div', 'act-head');
     head.appendChild(el('span', null, q.activity.title || def.label));
     if (hasDemo) {
-      // Show me: the demo again, then back to this question; wrong answers so far still count
+      // Show me (top bar, beside the crosses): the demo again, then back to this question; wrong answers so far still count
       const db = el('button', 'demo-btn'); db.type = 'button'; db.id = 'demoBtn';
       db.setAttribute('aria-label', t('showMe')); db.title = t('showMe'); db.appendChild(svg('hand'));
       db.addEventListener('click', () => {
         if ((run.qstate !== 'answering' && run.qstate !== 'wrong') || run.wrong >= MAX_WRONG) return;
         const keep = run.wrong; showDemo(q, () => showQuestion(keep));
       });
-      head.appendChild(db);
+      qbar.insertBefore(db, lives); // in the top bar, so the title never wraps for it and nothing moves
     }
     card.appendChild(head);
 

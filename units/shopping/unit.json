@@ -785,6 +785,7 @@
     {
      "type": "conversation-order",
      "title": "Listen. Put the conversation in order.",
+     "demo": true,
      "items": [
       {
        "lines": [
