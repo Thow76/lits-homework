@@ -26,6 +26,38 @@
   function addStory(ctx, parent) {
     if (ctx.activity.story) { const s = ctx.el('div', 'story'); s.textContent = ctx.activity.story; parent.appendChild(s); }
   }
+  /* Watch screens (app.js showDemo). A type with a demo renders its question into the stage and sets
+     demoHooks; playDemo moves a hand from one element to another, on a loop, until stopped(). */
+  let demoHooks = null;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function playDemo(type, makeCtx, stopped, find) {
+    while (!stopped()) {
+      const ctx = makeCtx(); ctx.root.innerHTML = ''; demoHooks = null;
+      A[type].render(ctx);
+      const stage = ctx.root; const [from, to] = find(stage, ctx.item);
+      if (!from || !to) return;
+      const box = (e) => { const a = e.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
+      const hand = ctx.el('div', 'demo-hand'); hand.appendChild(ctx.svg('handPoint')); stage.appendChild(hand);
+      const go = (x, y, ms) => { hand.style.transition = 'left ' + ms + 'ms ease-in-out, top ' + ms + 'ms ease-in-out'; hand.style.left = x + 'px'; hand.style.top = y + 'px'; return wait(ms + 40); };
+      const rest = { x: stage.clientWidth - 50, y: stage.clientHeight - 40 };
+      hand.style.left = rest.x + 'px'; hand.style.top = rest.y + 'px';
+      await wait(700); if (stopped()) return;
+      const f = box(from); const fx = f.x + f.w * 0.45, fy = f.y + f.h * 0.4;
+      await go(fx, fy, 900); if (stopped()) return;
+      hand.classList.add('press'); await wait(250);
+      const ghost = from.cloneNode(true); ghost.classList.add('bub-drag', 'demo-ghost');
+      ghost.style.width = f.w + 'px'; ghost.style.left = f.x + 'px'; ghost.style.top = f.y + 'px';
+      stage.insertBefore(ghost, hand); from.classList.add('lifted');
+      const tb = box(to); const dx = tb.x + tb.w * 0.5 - fx, dy = tb.y + tb.h * 0.4 - fy;
+      ghost.style.transition = 'left 1100ms ease-in-out, top 1100ms ease-in-out';
+      ghost.style.left = (f.x + dx) + 'px'; ghost.style.top = (f.y + dy) + 'px';
+      setTimeout(() => to.classList.add('hot'), 800);
+      await go(fx + dx, fy + dy, 1100); if (stopped()) return;
+      hand.classList.remove('press'); ghost.remove(); if (demoHooks) demoHooks.fill();
+      await go(rest.x, rest.y, 800); await wait(1800);
+    }
+  }
+
   function addListen(ctx, parent, audio) {
     if (audio) parent.appendChild(ctx.listenButton(audio));
   }
@@ -560,6 +592,10 @@
      at the speaker). The learner drags a bubble into the empty one, or just taps it. */
   A['speech-bubble'] = {
     icon: 'conversation', label: 'Speech bubble',
+    // The Watch screen (app.js showDemo): a hand drags the right bubble into the empty one, on a loop.
+    demo(makeCtx, stopped) {
+      playDemo('speech-bubble', makeCtx, stopped, (stage, it) => [Array.from(stage.querySelectorAll('.bub')).find((b) => b.dataset.value === it.answer), stage.querySelector('.bslot.empty')]);
+    },
     render(ctx) {
       const it = ctx.item;
       const fr = ctx.el('div', 'bframe');
@@ -579,6 +615,7 @@
         slot.appendChild(ctx.el('span', 'opt-text', text));
         if (cls === 'right' || cls === 'reveal') { const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg('tick')); slot.appendChild(m); }
       }
+      demoHooks = { fill: () => { buttons.forEach((x) => x.classList.add('used')); fill(it.answer, 'right'); } };
       function choose(b, o) {
         if (!ctx.canAnswer() || b.disabled) return;
         if (o.text === it.answer) {

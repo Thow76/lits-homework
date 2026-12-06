@@ -228,6 +228,8 @@ def speech_bubbles(unit, g, where):
             item['audio'] = ans['audio']
         items.append(item)
     act = {'type': 'speech-bubble', 'title': g['title']}
+    if g.get('demo', True):  # the Watch screen before question 1 and the Show me button (Andrew, 2026-12-06)
+        act['demo'] = True
     if g.get('comic'):
         act['intro'] = comic_intro(conv, g, where)
     act['items'] = items

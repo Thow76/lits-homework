@@ -488,6 +488,7 @@
     {
      "type": "speech-bubble",
      "title": "Listen. Put the words in the bubble.",
+     "demo": true,
      "intro": {
       "title": "Listen and read.",
       "comic": [

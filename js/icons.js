@@ -6,6 +6,10 @@
 
   window.ICONS = {
     // Buttons
+    // A pointing hand: the button that plays a game's demo again, and (filled white) the hand in the demo
+    hand: svg('<path transform="scale(.5)" stroke-width="3.6" d="M18 26V8.5a3.2 3.2 0 0 1 6.4 0V22l.2-3.2a3.1 3.1 0 0 1 6.2.3v3.2a3.1 3.1 0 0 1 6.2.3v2.6a3 3 0 0 1 6 .2v8.8C43 40 38.5 45 31.5 45h-4.4c-4 0-6.6-1.5-9.2-4.6L9.6 30.6a3.2 3.2 0 0 1 4.6-4.4z"/>'),
+    handPoint: svg('<path transform="scale(.5)" fill="#fff" stroke="#1d1d1f" stroke-width="2.6" d="M18 26V8.5a3.2 3.2 0 0 1 6.4 0V22l.2-3.2a3.1 3.1 0 0 1 6.2.3v3.2a3.1 3.1 0 0 1 6.2.3v2.6a3 3 0 0 1 6 .2v8.8C43 40 38.5 45 31.5 45h-4.4c-4 0-6.6-1.5-9.2-4.6L9.6 30.6a3.2 3.2 0 0 1 4.6-4.4z"/>'),
+    watch: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
     next: svg('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>'),
     listen: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>'),
     tryAgain: svg('<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'),
