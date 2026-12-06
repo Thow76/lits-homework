@@ -214,7 +214,7 @@ def speech_bubbles(unit, g, where):
     def spot(d, what):
         need(all(k in d for k in ('x', 'y')) and d.get('tail', 'left') in ('left', 'right'),
              f'{where}: {what} needs x and y (and tail left or right)')
-        return {k: d[k] for k in ('x', 'y', 'w', 'tail') if k in d}
+        return {k: d[k] for k in ('x', 'y', 'w', 'fw', 'tail') if k in d}
     items = []
     for f in g['frames']:
         ans = line(f['line'])

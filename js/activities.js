@@ -574,7 +574,7 @@
       function fill(text, cls) {
         slot.innerHTML = ''; slot.classList.remove('empty', 'hot'); slot.classList.add('opt', cls);
         // the words and the tick need more room than the empty bubble: widen it, keeping it inside the picture
-        const g = it.slot || {}; const w = Math.max(g.w || 48, 62);
+        const g = it.slot || {}; const w = g.fw || Math.max(g.w || 48, 62); // fw: a set width for the filled bubble, so it stays by its speaker
         slot.style.width = w + '%'; slot.style.left = Math.max(1, Math.min(g.x, 99 - w)) + '%';
         slot.appendChild(ctx.el('span', 'opt-text', text));
         if (cls === 'right' || cls === 'reveal') { const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg('tick')); slot.appendChild(m); }

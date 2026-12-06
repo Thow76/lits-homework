@@ -678,9 +678,11 @@
       {
        "image": "bubble-5.jpg",
        "slot": {
-        "x": 20,
-        "y": 2,
-        "tail": "left"
+        "x": 14,
+        "y": 1,
+        "w": 26,
+        "fw": 34,
+        "tail": "right"
        },
        "options": [
         {
