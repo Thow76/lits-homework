@@ -69,8 +69,12 @@ async function answer(page, q, wrong) {
       await page.locator('#confirmBtn').click(); break;
     }
     case 'conversation-order':
-      if (wrong) await page.locator('#convoPool .opt', { hasText: it.lines[it.lines.length - 1].text || it.lines[it.lines.length - 1] }).first().click();
-      else for (const l of it.lines) await page.locator('#convoPool .opt', { hasText: l.text || l }).first().click();
+      if (wrong) { await page.locator('#orderCheck').click(); break; } // the lines start mixed up
+      for (let pos = 0; pos < it.lines.length; pos++) { // tap a line, then the one it swaps with
+        const cur = Number(await page.locator('#convoList .orow').nth(pos).locator('.oline').getAttribute('data-id'));
+        if (cur !== pos) { await page.locator(`#convoList .oline[data-id="${cur}"]`).click({ position: { x: 40, y: 15 } }); await page.locator(`#convoList .oline[data-id="${pos}"]`).click({ position: { x: 40, y: 15 } }); }
+      }
+      await page.locator('#orderCheck').click(); break;
       break;
     case 'capital-letters': {
       const words = it.sentence.trim().split(/\s+/);
@@ -92,9 +96,10 @@ const rightAnswerText = (q) => {
   return String(it.answer);
 };
 
-/* Remember where everything the learner can see is, so a later look can tell what moved. */
+/* Remember where everything the learner can see is, so a later look can tell what moved. The lines of the
+   ordering game are left out: the learner moves those on purpose. */
 const remember = (page) => page.evaluate(() => {
-  window.__seen = Array.from(document.querySelectorAll('.qcontent *, .qbar')).filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && (e.children.length === 0 || e.matches('button, img')))
+  window.__seen = Array.from(document.querySelectorAll('.qcontent *, .qbar')).filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && (e.children.length === 0 || e.matches('button, img')) && !e.closest('.olist'))
     .map((e) => ({ e, top: e.getBoundingClientRect().top + window.scrollY }));
   window.__scroll = window.scrollY;
 });

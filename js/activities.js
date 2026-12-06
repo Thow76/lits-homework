@@ -58,26 +58,35 @@
     }
   }
 
-  /* A tap demo: the type's demoHooks give the next element to tap (next), what tapping it does (tap) and
-     what shows once all are done (done). The hand taps each in turn, on a loop, until stopped(). */
-  async function playTapDemo(type, makeCtx, stopped) {
+  /* The ordering game's demo: from its first question (the demo order puts the first two lines the wrong
+     way round), a hand drags line 1 up to number 1, then taps Check and all the lines turn green. */
+  async function playOrderDemo(makeCtx, stopped) {
     while (!stopped()) {
       const ctx = makeCtx(); ctx.root.innerHTML = ''; demoHooks = null;
-      A[type].render(ctx);
+      A['conversation-order'].render(ctx);
       const stage = ctx.root; const hooks = demoHooks; if (!hooks) return;
+      stage.appendChild(ctx.actions); // the Check button, so the hand can tap it
       const box = (e) => { const a = e.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
       const hand = ctx.el('div', 'demo-hand'); hand.appendChild(ctx.svg('handPoint')); stage.appendChild(hand);
       const go = (x, y, ms) => { hand.style.transition = 'left ' + ms + 'ms ease-in-out, top ' + ms + 'ms ease-in-out'; hand.style.left = x + 'px'; hand.style.top = y + 'px'; return wait(ms + 40); };
-      const rest = { x: stage.clientWidth - 50, y: stage.clientHeight - 40 };
+      const rest = { x: stage.clientWidth - 50, y: stage.clientHeight - 30 };
       hand.style.left = rest.x + 'px'; hand.style.top = rest.y + 'px';
-      await wait(700);
-      let t;
-      while (!stopped() && (t = hooks.next())) {
-        const b = box(t); await go(b.x + b.w * 0.4, b.y + b.h * 0.5, 800); if (stopped()) return;
-        hand.classList.add('press'); t.classList.add('demo-press'); await wait(220);
-        hand.classList.remove('press'); hooks.tap(); stage.appendChild(hand); await wait(450);
-      }
-      if (stopped()) return;
+      await wait(800); if (stopped()) return;
+      const line = hooks.line(0); const f = box(line); const fx = f.x + f.w * 0.45, fy = f.y + f.h * 0.5;
+      await go(fx, fy, 900); if (stopped()) return;
+      hand.classList.add('press'); await wait(250);
+      const ghost = line.cloneNode(true); ghost.classList.add('bub-drag', 'demo-ghost');
+      ghost.style.width = f.w + 'px'; ghost.style.left = f.x + 'px'; ghost.style.top = f.y + 'px';
+      stage.insertBefore(ghost, hand); line.classList.add('lifted');
+      const t = box(hooks.row(0)); const dy = t.y - f.y;
+      ghost.style.transition = 'top 1000ms ease-in-out'; ghost.style.top = (f.y + dy) + 'px';
+      setTimeout(() => { if (!stopped()) hooks.move(0, 0); }, 500); // the other line makes room on the way up
+      await go(fx, fy + dy, 1000); if (stopped()) return;
+      hand.classList.remove('press'); ghost.remove(); line.classList.remove('lifted');
+      await wait(500);
+      const cb = hooks.check(); if (!cb) return; const c = box(cb);
+      await go(c.x + c.w * 0.5, c.y + c.h * 0.4, 900); if (stopped()) return;
+      hand.classList.add('press'); cb.classList.add('demo-press'); await wait(250); hand.classList.remove('press');
       hooks.done();
       await go(rest.x, rest.y, 800); await wait(2000);
     }
@@ -547,73 +556,133 @@
     }
   };
 
-  /* ---- Conversation order: tap the line that comes next ---- */
+  /* ---- Conversation order: drag the lines into order (Andrew, 2026-12-06) ----
+     The numbers 1, 2, 3 ... stay still on the left; the lines start mixed up beside them. The learner drags
+     a line to any number (the others make room), or taps one line and then another to swap them, then
+     presses Check. Lines in the right place turn green and stay put; the others turn red. Try again lets
+     only the red ones move. item: { lines: [{ speaker, text, audio }], audio } in the right order. */
   A['conversation-order'] = {
     icon: 'conversation', label: 'Conversation',
-    // The Watch screen (app.js showDemo): a hand taps the lines in order, they move up, then all turn green.
-    demo(makeCtx, stopped) { playTapDemo('conversation-order', makeCtx, stopped); },
+    // The Watch screen (app.js showDemo): a hand drags a line up into place, then taps Check.
+    demo(makeCtx, stopped) { playOrderDemo(makeCtx, stopped); },
     render(ctx) {
       const it = ctx.item;
       addImage(ctx, ctx.root, it.image);
-      addPrompt(ctx, ctx.root, it.prompt || 'Tap the lines in order.');
-      const lines = (it.lines || []).map((l, i) => (typeof l === 'string' ? { text: l, id: i } : Object.assign({ id: i }, l)));
-      const placedBox = ctx.el('div', 'convo'); placedBox.id = 'convoPlaced';
-      const poolBox = ctx.el('div', 'convo'); poolBox.id = 'convoPool';
-      ctx.root.appendChild(placedBox); ctx.root.appendChild(poolBox);
+      addPrompt(ctx, ctx.root, it.prompt || 'Drag the lines into order.');
+      const lines = (it.lines || []).map((l, i) => (typeof l === 'string' ? { text: l, id: i } : Object.assign({}, l, { id: i })));
+      const n = lines.length;
+      const list = ctx.el('div', 'convo olist'); list.id = 'convoList'; ctx.root.appendChild(list);
       addListen(ctx, ctx.root, it.audio); // the whole part, under the lines (optional)
-      let nextIdx = 0, pool = ctx.shuffle(lines), lastWrong = null;
-      function lineEl(l, placed) {
-        const b = ctx.el('button', 'opt' + (placed ? ' placed' : '')); b.type = 'button'; b.dataset.id = l.id;
-        const tx = ctx.el('span', 'opt-text'); // "Dawit: Hi, Tesfaye." reads as one run, like the worksheet
+      // start mixed up, never already in order
+      let order = lines.map((l) => l.id);
+      for (let k = 0; k < 20 && order.every((id, pos) => id === pos); k++) order = ctx.shuffle(order);
+      const fixed = new Set(); let sel = null; let checked = false;
+      const rows = [];
+      const els = lines.map((l) => {
+        const b = ctx.el('div', 'opt oline'); b.dataset.id = l.id;
+        const grip = ctx.el('span', 'grip'); grip.appendChild(ctx.svg('grip')); b.appendChild(grip);
+        const tx = ctx.el('span', 'opt-text');
         if (l.speaker) tx.appendChild(ctx.el('span', 'speaker', l.speaker + ': '));
         tx.appendChild(document.createTextNode(l.text));
         b.appendChild(tx);
-        // One fixed-width place at the end of the line: the small listen button, or the cross / tick and
-        // points in its place, so the words never re-wrap and nothing below moves.
+        // one fixed-width place at the end: the small listen button, or the cross / tick in its place
         const end = ctx.el('span', 'convo-end');
         if (l.audio) end.appendChild(ctx.listenButton(l.audio, true));
         b.appendChild(end);
-        if (placed) b.disabled = false;
         return b;
+      });
+      for (let pos = 0; pos < n; pos++) {
+        const r = ctx.el('div', 'orow'); r.appendChild(ctx.el('span', 'onum', String(pos + 1)));
+        list.appendChild(r); rows.push(r);
       }
-      function markLine(b, ok) {
+      function place() {
+        order.forEach((id, pos) => { const r = rows[pos]; if (r.children[1] !== els[id]) { if (r.children[1]) r.removeChild(r.children[1]); r.appendChild(els[id]); } });
+      }
+      place();
+      function mark(b, ok) {
         b.classList.add(ok ? 'right' : 'wrong');
         const end = b.querySelector('.convo-end'); end.classList.add('marked');
         const m = ctx.el('span', 'opt-mark'); m.appendChild(ctx.svg(ok ? 'tick' : 'cross')); end.appendChild(m);
       }
-      function unmarkLine(b) {
-        b.classList.remove('wrong');
+      function unmark(b) {
+        b.classList.remove('wrong', 'right');
         const end = b.querySelector('.convo-end'); end.classList.remove('marked');
         const m = end.querySelector('.opt-mark'); if (m) m.remove();
       }
-      function render() {
-        placedBox.innerHTML = ''; poolBox.innerHTML = '';
-        lines.slice(0, nextIdx).forEach((l) => placedBox.appendChild(lineEl(l, true)));
-        pool.forEach((l) => {
-          const b = lineEl(l, false);
-          b.addEventListener('click', () => {
-            if (!ctx.canAnswer()) return;
-            if (l.id === nextIdx) {
-              nextIdx++; pool = pool.filter((x) => x.id !== l.id); render();
-              if (nextIdx === lines.length) {
-                placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('right'));
-                markLine(placedBox.lastElementChild, true); // the tick and the points go in the last line, as in the choice games
-                ctx.answer(true);
-              }
-            } else { lastWrong = b; markLine(b, false); ctx.answer(false); }
-          });
-          poolBox.appendChild(b);
-        });
+      const canMove = (id) => ctx.canAnswer() && !checked && !fixed.has(id);
+      function moveTo(id, pos) { // take the line out, put it at pos; lines already green keep their place
+        const free = order.filter((x) => x !== id && !fixed.has(x));
+        const slots = []; for (let k = 0; k < n; k++) if (!fixed.has(order[k])) slots.push(k);
+        const at = slots.indexOf(pos); if (at < 0) return;
+        free.splice(at, 0, id);
+        slots.forEach((k, idx) => { order[k] = free[idx]; });
+        place();
       }
-      render();
+      function swap(a, b) { const pa = order.indexOf(a), pb = order.indexOf(b); order[pa] = b; order[pb] = a; place(); }
+      function deselect() { if (sel !== null) { els[sel].classList.remove('sel'); sel = null; } }
+      els.forEach((b, id) => {
+        // window listeners, not pointer capture: the line itself moves between rows while it is dragged
+        b.addEventListener('pointerdown', (e) => {
+          if (!canMove(id) || e.target.closest('.minilisten')) return;
+          const sx = e.clientX, sy = e.clientY; let ghost = null, top0 = 0;
+          const move = (ev) => {
+            const dy = ev.clientY - sy;
+            if (!ghost && Math.hypot(ev.clientX - sx, dy) > 10) {
+              deselect();
+              const r = b.getBoundingClientRect();
+              ghost = b.cloneNode(true); ghost.classList.add('bub-drag'); ghost.style.width = r.width + 'px';
+              ghost.style.left = r.left + 'px'; top0 = r.top; document.body.appendChild(ghost); b.classList.add('lifted');
+            }
+            if (!ghost) return;
+            ev.preventDefault();
+            ghost.style.top = (top0 + dy) + 'px';
+            // the row under the finger, if its line can move, becomes this line's place
+            let best = -1, bd = Infinity;
+            rows.forEach((r, pos) => { const rr = r.getBoundingClientRect(); const d = Math.abs(ev.clientY - (rr.top + rr.height / 2)); if (d < bd) { bd = d; best = pos; } });
+            if (best >= 0 && !fixed.has(order[best]) && order.indexOf(id) !== best) moveTo(id, best);
+          };
+          const up = (ev) => {
+            window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+            if (ghost) { ghost.remove(); b.classList.remove('lifted'); return; }
+            if (ev.type === 'pointercancel') return;
+            // a tap: choose this line, then tap another to swap them
+            if (sel === null) { sel = id; b.classList.add('sel'); }
+            else if (sel === id) deselect();
+            else { const a = sel; deselect(); swap(a, id); }
+          };
+          window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+        });
+      });
+      function check() {
+        if (!ctx.canAnswer() || checked) return;
+        deselect();
+        const ok = order.every((id, pos) => id === pos);
+        order.forEach((id, pos) => { const b = els[id]; unmark(b); if (id === pos) { fixed.add(id); b.classList.add('fixed'); if (!ok) mark(b, true); } else mark(b, false); });
+        if (ok) { // all green; the tick and the points go in the last line, as in the other tap-to-choose games
+          els.forEach((b) => b.classList.add('right'));
+          mark(els[order[n - 1]], true);
+        } else checked = true;
+        ctx.answer(ok);
+      }
+      function addCheck() {
+        const cb = ctx.mkBtn('check', 'tick', '', check); cb.id = 'orderCheck'; ctx.actions.appendChild(cb);
+      }
+      addCheck();
       demoHooks = {
-        next: () => poolBox.querySelector('.opt[data-id="' + nextIdx + '"]'),
-        tap: () => { const id = nextIdx; nextIdx++; pool = pool.filter((x) => x.id !== id); render(); },
-        done: () => { placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('right')); markLine(placedBox.lastElementChild, true); }
+        line: (id) => els[id], row: (pos) => rows[pos], check: () => ctx.actions.querySelector('#orderCheck'),
+        move: (id, pos) => moveTo(id, pos),
+        done: () => { order.forEach((id) => { const b = els[id]; b.classList.add('right'); }); mark(els[order[n - 1]], true); }
       };
       return {
-        retry() { if (lastWrong) { unmarkLine(lastWrong); lastWrong = null; } },
-        reveal() { nextIdx = lines.length; pool = []; render(); placedBox.querySelectorAll('.opt').forEach((x) => x.classList.add('reveal')); }
+        retry() { // only the red lines can move now
+          checked = false;
+          order.forEach((id) => { if (!fixed.has(id)) unmark(els[id]); });
+          addCheck();
+        },
+        reveal() {
+          order = lines.map((l) => l.id); checked = true; place();
+          els.forEach((b) => { unmark(b); b.classList.add('reveal'); });
+        }
       };
     }
   };

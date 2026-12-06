@@ -344,3 +344,17 @@ p.own.q { margin-top: -0.6rem; }
 .qbar .demo-btn { margin: -0.7rem 0.75rem -0.7rem auto; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; border: 2px solid var(--brand); background: var(--card); color: var(--brand); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .qbar .demo-btn svg { width: 1.6rem; height: 1.6rem; }
 .demo-stage .opt.demo-press { background: var(--tile); border-color: var(--brand); }
+
+/* Conversation order: numbers that stay still, lines that drag (Andrew, 2026-12-06) */
+.olist { gap: 0.4rem; margin-bottom: 0.5rem; }
+.orow { display: flex; align-items: stretch; gap: 0.4rem; }
+.onum { flex: none; width: 2rem; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 1.1rem; direction: ltr; }
+.convo .oline { flex: 1; min-width: 0; gap: 0.4rem; padding-left: 0.3rem; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.oline .grip { flex: none; display: flex; color: var(--lock); }
+.oline .grip svg { width: 1.1rem; height: 1.1rem; }
+.convo .oline.sel { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31, 95, 139, 0.25); }
+.convo .oline.lifted { opacity: 0.35; border-style: dashed; }
+.convo .oline.fixed, .convo .oline.right, .convo .oline.reveal { cursor: default; }
+.convo .oline.fixed .grip, .convo .oline.right .grip, .convo .oline.reveal .grip { visibility: hidden; }
+.convo .oline.reveal { border-color: var(--good); background: var(--good-bg); }
+.demo-stage .btn.demo-press { filter: brightness(0.85); }

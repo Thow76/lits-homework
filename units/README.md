@@ -169,7 +169,7 @@ One question per word; the three category buttons come from the activity's `cate
   { "speaker": "A", "text": "One pound." }
 ] }
 ```
-Lines are written in the correct order and shown shuffled. The learner taps the line that comes next; a right tap moves it up into the conversation, a wrong tap costs a life. Each line with `audio` has its own small Listen button. `speaker` is optional. The question itself may carry `"audio"`, a recording of the whole group of lines: it adds one Listen button under the lines.
+Lines are written in the correct order and shown mixed up beside the numbers 1, 2, 3 ..., which stay still. The learner drags a line to any number (the others make room), or taps one line and then another to swap them, then presses Check. Lines in the right place turn green and stay put; the others turn red and cost a life. Try again lets only the red ones move (Andrew, 2026-12-06). Each line with `audio` has its own small Listen button. `speaker` is optional. The question itself may carry `"audio"`, a recording of the whole group of lines: it adds one Listen button under the lines.
 
 ### `speech-bubble` — put the right words in the empty speech bubble of a comic frame
 ```json
