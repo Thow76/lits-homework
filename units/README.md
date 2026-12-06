@@ -178,7 +178,7 @@ Lines are written in the correct order and shown shuffled. The learner taps the 
   "options": [ { "text": "Here it is.", "audio": "c6.mp3" }, { "text": "Thank you.", "audio": "c7.mp3" } ],
   "answer": "Here it is.", "audio": "c6.mp3" }
 ```
-`slot` is the empty bubble: `x`, `y` and `w` are % of the picture (left, top, width, default 48) and `tail` (`left` or `right`) is the end of the bubble that points at the speaker. `given` (optional) are bubbles already filled in. The learner drags one of the `options` into the empty bubble, or taps it. Each option with `audio` has its own small listen button; the question's `audio` adds a Listen button under the bubbles.
+`slot` is the empty bubble: `x`, `y` and `w` are % of the picture (left, top, width, default 48) and `tail` (`left` or `right`) is the end of the bubble that points at the speaker. When filled, the bubble widens to 62% so the words and score fit; `fw` (optional) sets that width instead, to keep it beside its speaker. `given` (optional) are bubbles already filled in. The learner drags one of the `options` into the empty bubble, or taps it. Each option with `audio` has its own small listen button; the question's `audio` adds a Listen button under the bubbles.
 
 ### Comic intro (`conversation-order` and `speech-bubble`)
 An activity may carry `"intro": { "title": "Listen and read.", "comic": [ { "image": "comic-1.jpg", "lines": [ { "speaker": "Anita", "text": "...", "audio": "..." } ] } ] }`. Before its first question the game shows the comic one frame at a time (picture, lines with their own listen buttons, Listen, Back and Next) and Start after the last frame. There is no summary after a comic game.

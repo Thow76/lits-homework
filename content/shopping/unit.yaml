@@ -223,7 +223,7 @@ sections:
           - {image: bubble-2.jpg, line: 2, others: [1, 4], slot: {x: 40, y: 2, tail: right}}
           - {image: bubble-3.jpg, line: 3, others: [1, 4], slot: {x: 20, y: 2, tail: left}}
           - {image: bubble-4.jpg, line: 4, others: [2, 6], slot: {x: 36, y: 2, tail: right}}
-          - {image: bubble-5.jpg, line: 5, others: [7, 2], slot: {x: 20, y: 2, tail: left}}
+          - {image: bubble-5.jpg, line: 5, others: [7, 2], slot: {x: 14, y: 1, w: 26, fw: 34, tail: right}}
           - {image: bubble-6.jpg, line: 6, others: [8, 4], slot: {x: 50, y: 1, tail: left}}
           - {image: bubble-7.jpg, line: 7, others: [5, 9], slot: {x: 11, y: 1, tail: left}}
           - {image: bubble-8.jpg, line: 9, others: [7], slot: {x: 1, y: 36, w: 34, tail: right},
