@@ -249,14 +249,14 @@ sections:
         status: approved
         title: Listen. Put the conversation in order.
         groups:
-          - {lines: [1, 2, 3, 4],    audio: conversation-part-1.mp3}
-          - {lines: [5, 6, 7, 8, 9], audio: conversation-part-2.mp3}
+          - {lines: [1, 2, 3, 4, 5], audio: conversation-part-a.mp3}
+          - {lines: [6, 7, 8, 9],    audio: conversation-part-b.mp3}
         supports: [audio]
         why: >-
           Andrew asked for this on 2026-12-05, with Friends and Family as the model. It comes last in the
           section, after the speech bubble game (Andrew, 2026-12-05). It is worksheet
-          activity 3 (page 24, "Listen. Put the conversation in order."): the same two parts, lines 1 to 4
-          and 5 to 9. Nothing on the screen gives the order of the lines, so the big Listen button plays the
+          activity 3 (page 24, "Listen. Put the conversation in order."), in two parts: lines 1 to 5 and 6 to 9
+          (Andrew, 2026-12-06: "Okay." belongs in part 1; the worksheet splits after line 4). Nothing on the screen gives the order of the lines, so the big Listen button plays the
           whole part for the learner to hold on to, as the sentence audio does in Word order. Each line also
           has its own small listen button, so a learner who cannot yet read a line can hear it and match it
           to what they heard. Each line shows who says it, as on the class slide "Say it together". The
