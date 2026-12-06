@@ -214,7 +214,7 @@ sections:
           - {image: comic-2.jpg, lines: [2]}
           - {image: comic-3.jpg, lines: [3]}
           - {image: comic-4.jpg, lines: [4]}
-          - {image: comic-5.jpg, lines: [5]}
+          - {image: comic-5-anita.jpg, lines: [5]}
           - {image: comic-6.jpg, lines: [6]}
           - {image: comic-7.jpg, lines: [7]}
           - {image: comic-8.jpg, lines: [8, 9]}
