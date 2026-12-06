@@ -362,6 +362,30 @@
     row.appendChild(back); row.appendChild(next);
     actions.appendChild(row);
   }
+  /* A game whose type can play itself (def.demo) and that has demo: true shows a Watch screen before its
+     first question: that question plays on a loop, a hand making the right move, then Start. A round hand
+     button on each question plays it again (Andrew, 2026-12-06: learners could not tell they should drag). */
+  function showDemo(q, then) {
+    state.view = 'demo';
+    stopAudio();
+    const def = window.ACTIVITIES[q.type];
+    const { content, actions } = introCard(q.activity.title || def.label);
+    const tag = el('p', 'progress-text demo-tag'); tag.appendChild(svg('watch')); tag.appendChild(el('span', null, t('watch')));
+    content.parentNode.insertBefore(tag, content.parentNode.firstChild);
+    let stopped = false;
+    actions.appendChild(mkBtn('start', 'next', '', () => { stopped = true; then(); }));
+    const stage = el('div', 'demo-stage'); content.appendChild(stage);
+    // the right answer goes second, so the hand has somewhere to travel to
+    const order = (a) => (a.length > 1 ? [a[1], a[0]].concat(a.slice(2)) : a.slice());
+    const makeCtx = () => ({
+      item: q.item, activity: q.activity, section: run.section, root: stage,
+      story: state.unit.story || null, head: null, actions: el('div'),
+      own: () => null, ownText, ownSpan,
+      el, svg, shuffle: order, t, t2, mkBtn, asset: assetUrl, contentBox,
+      listenButton, autoplay: () => {}, canAnswer: () => false, answer: () => {}, next: () => {}
+    });
+    def.demo(makeCtx, () => stopped || !stage.isConnected);
+  }
   function showIntro(activity, then) {
     if (activity.intro.comic) { showComic(activity, then, 0); return; }
     state.view = 'intro';
@@ -418,18 +442,24 @@
     actions.appendChild(mkBtn('next', 'next', '', then));
   }
 
-  function showQuestion() {
+  function showQuestion(keepWrong) {
     const q = run.qs[run.idx];
-    if (q.activity.intro && run.introDone !== q.activity && run.qs.findIndex((x) => x.activity === q.activity) === run.idx) {
+    const firstOfGame = run.qs.findIndex((x) => x.activity === q.activity) === run.idx;
+    if (q.activity.intro && run.introDone !== q.activity && firstOfGame) {
       showIntro(q.activity, () => { run.introDone = q.activity; showQuestion(); });
       return;
     }
-    state.view = 'question';
     const def = window.ACTIVITIES && window.ACTIVITIES[q.type];
-    run.wrong = 0; run.qstate = 'answering';
+    const hasDemo = !!(def && def.demo && q.activity.demo);
+    if (hasDemo && run.demoDone !== q.activity && firstOfGame) {
+      showDemo(q, () => { run.demoDone = q.activity; showQuestion(); });
+      return;
+    }
+    state.view = 'question';
+    run.wrong = keepWrong || 0; run.qstate = 'answering';
 
     const lives = el('div', 'lives'); lives.id = 'lives';
-    for (let i = 0; i < MAX_WRONG; i++) lives.appendChild(svg('cross'));
+    for (let i = 0; i < MAX_WRONG; i++) { const c = svg('cross'); if (i < run.wrong) c.classList.add('lit'); lives.appendChild(c); }
     setTop(run.section.title, true, restartButton(run.section, () => $app.firstElementChild || $app));
     $app.innerHTML = '';
 
@@ -447,6 +477,16 @@
 
     const head = contentBox('div', 'act-head');
     head.appendChild(el('span', null, q.activity.title || def.label));
+    if (hasDemo) {
+      // Show me: the demo again, then back to this question; wrong answers so far still count
+      const db = el('button', 'demo-btn'); db.type = 'button'; db.id = 'demoBtn';
+      db.setAttribute('aria-label', t('showMe')); db.title = t('showMe'); db.appendChild(svg('hand'));
+      db.addEventListener('click', () => {
+        if ((run.qstate !== 'answering' && run.qstate !== 'wrong') || run.wrong >= MAX_WRONG) return;
+        const keep = run.wrong; showDemo(q, () => showQuestion(keep));
+      });
+      head.appendChild(db);
+    }
     card.appendChild(head);
 
     const content = contentBox('div', 'qcontent');
@@ -487,6 +527,8 @@
   function onAnswer(ok) {
     if (run.qstate !== 'answering') return;
     const actions = run.actions; actions.innerHTML = '';
+    const db = document.getElementById('demoBtn');
+    if (db && (ok || run.wrong + 1 >= MAX_WRONG)) db.style.visibility = 'hidden'; // hidden, not removed, so the title does not re-wrap
     if (ok) {
       run.qstate = 'right';
       const score = SCORES[Math.min(run.wrong, SCORES.length - 1)];

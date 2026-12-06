@@ -56,7 +56,7 @@ content/<unit>/unit.yaml   -->  python3 pipeline/build.py <unit>  -->  units/<un
 | `missing-word` | `missing-word` | `bank`, `items` |
 | `find-and-fix` | `find-and-fix` | `options`, `items` |
 | `choose-answer` | `understanding` | `items` (question, answer, wrong) |
-| `speech-bubbles` | `speech-bubble` | `conversation` (the lines), `frames` (picture, line, other lines, empty bubble place, bubbles already in place), optional `comic` |
+| `speech-bubbles` | `speech-bubble` | `conversation` (the lines), `frames` (picture, line, other lines, empty bubble place, bubbles already in place), optional `comic`, optional `demo: false` to leave out the Watch screen (on by default) |
 | `conversation-order` | `conversation-order` | `conversation` (the lines), `groups` (line numbers, or `{lines, audio}` when the part has its own recording), optional `comic` |
 
 Game types the page has but no unit uses yet (`yes-no`, `audio-true-false`, `listen-choose`, `sort`,
