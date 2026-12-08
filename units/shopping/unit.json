@@ -78,6 +78,292 @@
    }
   ]
  },
+ "words": {
+  "title": "My words",
+  "sets": [
+   {
+    "id": "verbs",
+    "title": "Verbs",
+    "items": [
+     {
+      "word": "has",
+      "audio": "word-has.mp3",
+      "image": "story-5.jpg",
+      "sentence": {
+       "text": "She has a shopping list.",
+       "audio": "She-has-a-shopping-list.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "معها",
+        "sentence": "معها قائمة تسوّق.",
+        "mark": "معها"
+       }
+      }
+     },
+     {
+      "word": "remember",
+      "audio": "word-remember.mp3",
+      "sentence": {
+       "text": "It helps her to remember what she needs.",
+       "audio": "It-helps-her-to-remember-what-she-needs.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تتذكّر",
+        "sentence": "تساعدها أن تتذكّر ما تحتاجه.",
+        "mark": "تتذكّر"
+       }
+      }
+     },
+     {
+      "word": "needs",
+      "audio": "word-needs.mp3",
+      "sentence": {
+       "text": "It helps her to remember what she needs.",
+       "audio": "It-helps-her-to-remember-what-she-needs.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تحتاج",
+        "sentence": "تساعدها على تذكّر ما تحتاجه.",
+        "mark": "تحتاج"
+       }
+      }
+     },
+     {
+      "word": "looks at",
+      "audio": "word-looks-at.mp3",
+      "image": "story-1.jpg",
+      "sentence": {
+       "text": "She looks at her list when she shops.",
+       "audio": "She-looks-at-her-list-when-she-shops.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تنظر إلى",
+        "sentence": "تنظر إلى قائمتها عندما تتسوّق.",
+        "mark": "تنظر إلى"
+       }
+      }
+     },
+     {
+      "word": "buys",
+      "audio": "word-buys.mp3",
+      "sentence": {
+       "text": "She buys milk, bread, and bananas.",
+       "audio": "She-buys-milk-bread-and-bananas.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تشتري",
+        "sentence": "تشتري الحليب والخبز والموز.",
+        "mark": "تشتري"
+       }
+      }
+     },
+     {
+      "word": "helps",
+      "audio": "word-helps.mp3",
+      "image": "story-7.jpg",
+      "sentence": {
+       "text": "A shop assistant helps Anita to find rice.",
+       "audio": "A-shop-assistant-helps-Anita-to-find-rice.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تساعد",
+        "sentence": "موظفة المتجر تساعد أنيتا في العثور على الأرز.",
+        "mark": "تساعد"
+       }
+      }
+     },
+     {
+      "word": "find",
+      "audio": "word-find.mp3",
+      "image": "story-assistant-points.jpg",
+      "sentence": {
+       "text": "A shop assistant helps Anita to find rice.",
+       "audio": "A-shop-assistant-helps-Anita-to-find-rice.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تجد",
+        "sentence": "موظفة المتجر تساعد أنيتا لتجد الأرز.",
+        "mark": "تجد"
+       }
+      }
+     },
+     {
+      "word": "pays",
+      "audio": "word-pays.mp3",
+      "image": "story-8.jpg",
+      "sentence": {
+       "text": "She pays at the self-checkout.",
+       "audio": "She-pays-at-the-self-checkout.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تدفع",
+        "sentence": "تدفع عند صندوق الدفع الذاتي.",
+        "mark": "تدفع"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "things",
+    "title": "Things",
+    "items": [
+     {
+      "word": "supermarket",
+      "audio": "word-supermarket.mp3",
+      "image": "story-aisle.jpg",
+      "sentence": {
+       "text": "Anita is at the supermarket.",
+       "audio": "Anita-is-at-the-supermarket.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "سوبر ماركت",
+        "sentence": "أنيتا في السوبر ماركت.",
+        "mark": "السوبر ماركت"
+       }
+      }
+     },
+     {
+      "word": "shopping list",
+      "audio": "word-shopping-list.mp3",
+      "image": "shopping-list.jpg",
+      "sentence": {
+       "text": "She has a shopping list.",
+       "audio": "She-has-a-shopping-list.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "قائمة تسوّق",
+        "sentence": "معها قائمة تسوّق.",
+        "mark": "قائمة تسوّق"
+       }
+      }
+     },
+     {
+      "word": "milk",
+      "audio": "word-milk.mp3",
+      "image": "word-milk.jpg",
+      "sentence": {
+       "text": "She buys milk, bread, and bananas.",
+       "audio": "She-buys-milk-bread-and-bananas.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "حليب",
+        "sentence": "تشتري الحليب والخبز والموز.",
+        "mark": "الحليب"
+       }
+      }
+     },
+     {
+      "word": "bread",
+      "audio": "word-bread.mp3",
+      "image": "word-bread.jpg",
+      "sentence": {
+       "text": "She buys milk, bread, and bananas.",
+       "audio": "She-buys-milk-bread-and-bananas.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "خبز",
+        "sentence": "تشتري الحليب والخبز والموز.",
+        "mark": "الخبز"
+       }
+      }
+     },
+     {
+      "word": "bananas",
+      "audio": "word-bananas.mp3",
+      "image": "word-bananas.jpg",
+      "sentence": {
+       "text": "She buys milk, bread, and bananas.",
+       "audio": "She-buys-milk-bread-and-bananas.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "موز",
+        "sentence": "تشتري الحليب والخبز والموز.",
+        "mark": "الموز"
+       }
+      }
+     },
+     {
+      "word": "shop assistant",
+      "audio": "word-shop-assistant.mp3",
+      "image": "shop-assistant.jpg",
+      "sentence": {
+       "text": "A shop assistant helps Anita to find rice.",
+       "audio": "A-shop-assistant-helps-Anita-to-find-rice.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "موظفة المتجر",
+        "sentence": "موظفة المتجر تساعد أنيتا في العثور على الأرز.",
+        "mark": "موظفة المتجر"
+       }
+      }
+     },
+     {
+      "word": "rice",
+      "audio": "word-rice.mp3",
+      "image": "rice.jpg",
+      "sentence": {
+       "text": "A shop assistant helps Anita to find rice.",
+       "audio": "A-shop-assistant-helps-Anita-to-find-rice.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "أرز",
+        "sentence": "موظفة المتجر تساعد أنيتا في العثور على الأرز.",
+        "mark": "الأرز"
+       }
+      }
+     },
+     {
+      "word": "basket",
+      "audio": "word-basket.mp3",
+      "image": "basket.jpg",
+      "sentence": {
+       "text": "Anita has everything on her list in the basket.",
+       "audio": "Anita-has-everything-on-her-list-in-the-basket.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "سلة",
+        "sentence": "كل ما في قائمة أنيتا موجود في السلة.",
+        "mark": "السلة"
+       }
+      }
+     },
+     {
+      "word": "self-checkout",
+      "audio": "word-self-checkout.mp3",
+      "image": "self-checkout.jpg",
+      "sentence": {
+       "text": "She pays at the self-checkout.",
+       "audio": "She-pays-at-the-self-checkout.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "صندوق الدفع الذاتي",
+        "sentence": "تدفع عند صندوق الدفع الذاتي.",
+        "mark": "صندوق الدفع الذاتي"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
  "sections": [
   {
    "id": "vocabulary",
@@ -845,12 +1131,6 @@
      ]
     }
    ]
-  },
-  {
-   "id": "personalisation",
-   "title": "Personalisation",
-   "release": "2099-01-29",
-   "activities": []
   }
  ]
 }

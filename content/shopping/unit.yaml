@@ -70,6 +70,107 @@ story:
     - {text: Anita has everything on her list in the basket.,  image: story-list-basket.jpg, audio: Anita-has-everything-on-her-list-in-the-basket.mp3, l2: {ar: "كل ما في قائمة أنيتا موجود في السلة."}}
     - {text: She pays at the self-checkout.,                   image: story-8.jpg, audio: She-pays-at-the-self-checkout.mp3, l2: {ar: "تدفع عند صندوق الدفع الذاتي."}}
 
+# My words (Andrew, 2026-12-08). It takes the place of the Personalisation section, which was never opened.
+# A row at the bottom of the home screen, always open, no score. Only verbs and things: other words may not
+# translate word for word. No word is shown alone: each has its story sentence, with the word picked out.
+# Inside: a word list for each set (picture, word, sentence, a listen button for each, and a button that shows
+# the meaning in the learner's language), flashcards (Practise) and a matching game (Match).
+# audio = the word alone, made in ElevenLabs with the Charles voice (Andrew, 2026-12-08: the older word
+# recordings were too theatrical and words cut out of the sentences sounded clipped). The sentence audio is
+# the story recording. l2.mark = the part of the own-language sentence that is the word.
+# The Arabic was translated by Claude and has not been checked by an Arabic speaker.
+my_words:
+  title: My words
+  sets:
+    - id: verbs
+      title: Verbs
+      items:
+      - word: has
+        audio: word-has.mp3
+        image: story-5.jpg
+        sentence: {text: "She has a shopping list.", audio: She-has-a-shopping-list.mp3}
+        l2: {ar: {word: "معها", sentence: "معها قائمة تسوّق.", mark: "معها"}}
+      - word: remember
+        audio: word-remember.mp3
+        sentence: {text: "It helps her to remember what she needs.", audio: It-helps-her-to-remember-what-she-needs.mp3}
+        l2: {ar: {word: "تتذكّر", sentence: "تساعدها أن تتذكّر ما تحتاجه.", mark: "تتذكّر"}}
+      - word: needs
+        audio: word-needs.mp3
+        sentence: {text: "It helps her to remember what she needs.", audio: It-helps-her-to-remember-what-she-needs.mp3}
+        l2: {ar: {word: "تحتاج", sentence: "تساعدها على تذكّر ما تحتاجه.", mark: "تحتاج"}}
+      - word: looks at
+        audio: word-looks-at.mp3
+        image: story-1.jpg
+        sentence: {text: "She looks at her list when she shops.", audio: She-looks-at-her-list-when-she-shops.mp3}
+        l2: {ar: {word: "تنظر إلى", sentence: "تنظر إلى قائمتها عندما تتسوّق.", mark: "تنظر إلى"}}
+      - word: buys
+        audio: word-buys.mp3
+        sentence: {text: "She buys milk, bread, and bananas.", audio: She-buys-milk-bread-and-bananas.mp3}
+        l2: {ar: {word: "تشتري", sentence: "تشتري الحليب والخبز والموز.", mark: "تشتري"}}
+      - word: helps
+        audio: word-helps.mp3
+        image: story-7.jpg
+        sentence: {text: "A shop assistant helps Anita to find rice.", audio: A-shop-assistant-helps-Anita-to-find-rice.mp3}
+        l2: {ar: {word: "تساعد", sentence: "موظفة المتجر تساعد أنيتا في العثور على الأرز.", mark: "تساعد"}}
+      - word: find
+        audio: word-find.mp3
+        image: story-assistant-points.jpg
+        sentence: {text: "A shop assistant helps Anita to find rice.", audio: A-shop-assistant-helps-Anita-to-find-rice.mp3}
+        l2: {ar: {word: "تجد", sentence: "موظفة المتجر تساعد أنيتا لتجد الأرز.", mark: "تجد"}}
+      - word: pays
+        audio: word-pays.mp3
+        image: story-8.jpg
+        sentence: {text: "She pays at the self-checkout.", audio: She-pays-at-the-self-checkout.mp3}
+        l2: {ar: {word: "تدفع", sentence: "تدفع عند صندوق الدفع الذاتي.", mark: "تدفع"}}
+    - id: things
+      title: Things
+      items:
+      - word: supermarket
+        audio: word-supermarket.mp3
+        image: story-aisle.jpg
+        sentence: {text: "Anita is at the supermarket.", audio: Anita-is-at-the-supermarket.mp3}
+        l2: {ar: {word: "سوبر ماركت", sentence: "أنيتا في السوبر ماركت.", mark: "السوبر ماركت"}}
+      - word: shopping list
+        audio: word-shopping-list.mp3
+        image: shopping-list.jpg
+        sentence: {text: "She has a shopping list.", audio: She-has-a-shopping-list.mp3}
+        l2: {ar: {word: "قائمة تسوّق", sentence: "معها قائمة تسوّق.", mark: "قائمة تسوّق"}}
+      - word: milk
+        audio: word-milk.mp3
+        image: word-milk.jpg
+        sentence: {text: "She buys milk, bread, and bananas.", audio: She-buys-milk-bread-and-bananas.mp3}
+        l2: {ar: {word: "حليب", sentence: "تشتري الحليب والخبز والموز.", mark: "الحليب"}}
+      - word: bread
+        audio: word-bread.mp3
+        image: word-bread.jpg
+        sentence: {text: "She buys milk, bread, and bananas.", audio: She-buys-milk-bread-and-bananas.mp3}
+        l2: {ar: {word: "خبز", sentence: "تشتري الحليب والخبز والموز.", mark: "الخبز"}}
+      - word: bananas
+        audio: word-bananas.mp3
+        image: word-bananas.jpg
+        sentence: {text: "She buys milk, bread, and bananas.", audio: She-buys-milk-bread-and-bananas.mp3}
+        l2: {ar: {word: "موز", sentence: "تشتري الحليب والخبز والموز.", mark: "الموز"}}
+      - word: shop assistant
+        audio: word-shop-assistant.mp3
+        image: shop-assistant.jpg
+        sentence: {text: "A shop assistant helps Anita to find rice.", audio: A-shop-assistant-helps-Anita-to-find-rice.mp3}
+        l2: {ar: {word: "موظفة المتجر", sentence: "موظفة المتجر تساعد أنيتا في العثور على الأرز.", mark: "موظفة المتجر"}}
+      - word: rice
+        audio: word-rice.mp3
+        image: rice.jpg
+        sentence: {text: "A shop assistant helps Anita to find rice.", audio: A-shop-assistant-helps-Anita-to-find-rice.mp3}
+        l2: {ar: {word: "أرز", sentence: "موظفة المتجر تساعد أنيتا في العثور على الأرز.", mark: "الأرز"}}
+      - word: basket
+        audio: word-basket.mp3
+        image: basket.jpg
+        sentence: {text: "Anita has everything on her list in the basket.", audio: Anita-has-everything-on-her-list-in-the-basket.mp3}
+        l2: {ar: {word: "سلة", sentence: "كل ما في قائمة أنيتا موجود في السلة.", mark: "السلة"}}
+      - word: self-checkout
+        audio: word-self-checkout.mp3
+        image: self-checkout.jpg
+        sentence: {text: "She pays at the self-checkout.", audio: She-pays-at-the-self-checkout.mp3}
+        l2: {ar: {word: "صندوق الدفع الذاتي", sentence: "تدفع عند صندوق الدفع الذاتي.", mark: "صندوق الدفع الذاتي"}}
+
 sections:
   - id: vocabulary
     title: Vocabulary
@@ -272,13 +373,10 @@ sections:
           - The line recordings were cut by Claude from the full recording at its pauses. Please listen to each line once on your phone.
           - The speakers are called "Anita" and "Assistant", as on the slide "Say it together". Is "Assistant" right, or "Shop assistant"?
 
-  - id: personalisation
-    title: Personalisation
-    release: 2099-01-29
-    games: []
-
 # Activities from the worksheet that are not games in the app, and why.
 dropped:
+  - name: Personalisation (worksheet section)
+    why: Replaced by My words on 2026-12-08 (Andrew). Writing about yourself cannot be checked by the app.
   - name: Conversation practice 1 and 2, Anita needs help / Watch and listen (worksheet pages 22 and 23)
     why: A picture to set the scene, then the tutor plays the video. Nothing to answer, and the app cannot play video.
   - name: Practise with a partner, Say it together, Can you remember? (worksheet page 25, class slides)

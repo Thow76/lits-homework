@@ -110,3 +110,4 @@ Home totals count open sections only; section released yesterday open, released 
 - Audio autoplay on Listen-first activities (True/False, Listen and choose) — phones often block it; the Listen button always works.
 - Time a learner on each section.
 2026-11-03: Section 2 (story) built with Word order, 4 questions, release 2026-11-03, on Andrew's 'make it active now'.
+2026-12-08: My words added (js/words.js, a freestanding row below the sections): word lists for Verbs and Things, flashcards and a matching game, on Andrew's 'Build it into the app properly'. It replaces the Personalisation section, which was locked and never had a game. Cache lits-v44. The standalone test page prototypes/my-words.html was removed.
