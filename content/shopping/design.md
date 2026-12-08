@@ -107,12 +107,9 @@ In every game: A wrong tap turns red and Try again switches that choice off. Aft
 - **Question for you:** The line recordings were cut by Claude from the full recording at its pauses. Please listen to each line once on your phone.
 - **Question for you:** The speakers are called "Anita" and "Assistant", as on the slide "Say it together". Is "Assistant" right, or "Shop assistant"?
 
-## Personalisation
-
-No games yet.
-
 ## Not made into games
 
+- **Personalisation (worksheet section):** Replaced by My words on 2026-12-08 (Andrew). Writing about yourself cannot be checked by the app.
 - **Conversation practice 1 and 2, Anita needs help / Watch and listen (worksheet pages 22 and 23):** A picture to set the scene, then the tutor plays the video. Nothing to answer, and the app cannot play video.
 - **Practise with a partner, Say it together, Can you remember? (worksheet page 25, class slides):** Speaking with a partner or the class. The app cannot hear or check speaking.
 - **Question words. Choose the answer. / Complete the answers. / Read. Choose the answer. (worksheet pages 17, 18, 21):** Removed by Andrew on 2026-12-03. Text only, repetitive, and nothing to hold on to. Replaced by the picture game "Choose the answer.", which asks the same six questions once each.

@@ -31,6 +31,9 @@
   },
   "ar": {
     "name": "العربية",
+    "nameEn": "Arabic",
+    "first": "العربية أولاً",
+    "letter": "ع",
     "dir": "rtl",
     "next": "التالي",
     "listen": "استمع",

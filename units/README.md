@@ -271,3 +271,36 @@ A `story-question` game may carry an `intro`:
   question only. The English always stays on screen.
 - After the game's last question a summary shows each question word with one question and its
   answer, and the own-language meaning when a language is chosen.
+
+## My words (freestanding)
+
+A unit may carry its word lists at the top level of `unit.json`, beside `story` and `sections`:
+
+```json
+"words": {
+  "title": "My words",
+  "sets": [ { "id": "verbs", "title": "Verbs", "items": [
+    { "word": "pays", "audio": "word-pays.mp3", "image": "story-8.jpg",
+      "sentence": { "text": "She pays at the self-checkout.", "audio": "She-pays-at-the-self-checkout.mp3" },
+      "l2": { "ar": { "word": "تدفع", "sentence": "تدفع عند صندوق الدفع الذاتي.", "mark": "تدفع" } } } ] } ]
+}
+```
+
+When it is there, the home screen shows one extra row below the sections (Andrew, 2026-12-08; it took
+the place of the Personalisation section). It is always open and has no number and no score. Drawn by
+`js/words.js`. Inside:
+
+- one row for each set, which opens its **word list**: picture, word, the sentence with the word
+  picked out, a listen button for the word and one for the sentence, and a button written in the
+  learner's language that shows the meaning and the sentence in that language;
+- **Practise** (flashcards): the sentence and the word first, Turn over adds the meaning, then
+  Again or I know it. Again cards come first next time and fill the Again pile;
+- **Match** (one for each set): every word and every meaning as face-down cards; turn over two.
+  A set with a multiple of four cards uses four columns, otherwise three. Keep a set to about
+  nine words so the grid fits a phone screen;
+- a switch that shows the learner's language first on the flashcards.
+
+Rules: `word` must appear in `sentence.text` exactly; a word is never shown without its sentence.
+`audio` is the word alone; `image` is optional. `l2` is keyed by a language code that `strings.json`
+knows; `mark` is the part of the own-language sentence to pick out. Progress is kept on the phone
+under `lits.<unit>.words`.

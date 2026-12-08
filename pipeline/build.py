@@ -330,8 +330,36 @@ def build(unit):
         out['story'] = {'title': story.get('title', 'The story'),
                         'pages': [{k: pg[k] for k in ('text', 'image', 'audio', 'l2') if k in pg} for pg in story['pages']]}
         need(all('text' in pg for pg in out['story']['pages']), 'story: every page needs its sentence (text)')
+    words = unit.get('my_words')
+    if words:
+        need(words.get('sets'), 'my_words: there are no sets')
+        sets = []
+        for st in words['sets']:
+            need(st.get('id') and st.get('title') and st.get('items'), 'my_words: every set needs id, title and items')
+            items = []
+            for it in st['items']:
+                w = f'my_words / {st["id"]} / "{it.get("word", "")}"'
+                need(it.get('word') and (it.get('sentence') or {}).get('text'), f'{w}: needs the word and its sentence')
+                need(it['word'] in it['sentence']['text'], f'{w}: the word is not in its sentence')
+                need(it.get('l2'), f'{w}: needs its meaning in at least one language (l2)')
+                for code, tr in it['l2'].items():
+                    need(tr.get('word') and tr.get('sentence'), f'{w}: l2 "{code}" needs word and sentence')
+                    need(not tr.get('mark') or tr['mark'] in tr['sentence'], f'{w}: l2 "{code}" mark is not in its sentence')
+                items.append({k: it[k] for k in ('word', 'audio', 'image', 'sentence', 'l2') if k in it})
+            sets.append({'id': st['id'], 'title': st['title'], 'items': items})
+        out['words'] = {'title': words.get('title', 'My words'), 'sets': sets}
     out['sections'] = sections
     return out
+
+
+def word_files(built):
+    names = []
+    for st in (built.get('words') or {}).get('sets', []):
+        for it in st['items']:
+            names += [it[k] for k in ('image', 'audio') if k in it]
+            if 'audio' in it['sentence']:
+                names.append(it['sentence']['audio'])
+    return names
 
 
 def check(unit, built, src):
@@ -341,6 +369,8 @@ def check(unit, built, src):
         for k in ('image', 'audio'):
             if k in pg:
                 need((src / pg[k]).is_file(), f'story page {n}: file {pg[k]} is not in {src.relative_to(ROOT)}/')
+    for name in word_files(built):
+        need((src / name).is_file(), f'my_words: file {name} is not in {src.relative_to(ROOT)}/')
     for sec in built['sections']:
         for act in sec['activities']:
             t = act['title']
@@ -386,6 +416,7 @@ def copy_media(built, src, dst):
     never overwritten: learners' phones have it, and it may have been resized for the page."""
     copied, differ = [], []
     names = [pg[k] for pg in (built.get('story') or {}).get('pages', []) for k in ('image', 'audio') if k in pg]
+    names += word_files(built)
     names += [r['image'] for sec in built['sections'] for act in sec['activities'] for r in (act.get('intro') or {}).get('rows', []) if 'image' in r]
     for sec in built['sections']:
         for act in sec['activities']:
@@ -496,7 +527,8 @@ def main(argv):
         live_file = dst / 'unit.json'
         if live_file.is_file():
             live = json.loads(live_file.read_text(encoding='utf-8'))
-            gone = [s['id'] for s in live['sections'] if s['id'] not in {x['id'] for x in built['sections']}]
+            # a section that never had a game has no saved scores, so it may go
+            gone = [s['id'] for s in live['sections'] if s.get('activities') and s['id'] not in {x['id'] for x in built['sections']}]
             need(not gone, f'section id(s) {gone} are live and would disappear; saved scores depend on them')
         if checking:
             need(live_file.is_file(), f'units/{uid}/unit.json does not exist, nothing to check against')

@@ -218,12 +218,32 @@
     });
     $app.appendChild(list);
 
+    if (window.WORDS && unit.words && Array.isArray(unit.words.sets) && unit.words.sets.length) {
+      // My words is freestanding like the story: always open, no number, no score (Andrew, 2026-12-08).
+      const row = el('button', 'words-row'); row.type = 'button'; row.dataset.section = 'words';
+      row.appendChild(svg('cards'));
+      const name = contentBox('span', 'name'); name.textContent = unit.words.title || 'My words'; row.appendChild(name);
+      row.addEventListener('click', () => showWords());
+      $app.appendChild(row);
+    }
+
     const note = el('p', 'note'); note.id = 'countingNote';
     const en = el('span', 'en', t('countingNote')); en.lang = 'en'; note.appendChild(en);
     const n2 = t2('countingNote');
     if (n2) { note.appendChild(el('br')); const s = el('span', null, n2); s.lang = state.lang2; note.appendChild(s); }
     $app.appendChild(note);
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- My words (freestanding, no score): js/words.js draws it ---------- */
+  function showWords() {
+    state.view = 'words';
+    stopAudio();
+    window.WORDS.open({
+      root: $app, words: state.unit.words, strings: state.strings, own: state.own,
+      t, shuffle, setTop, asset: assetUrl, play: playAudio, stop: stopAudio,
+      load: () => store.get('words'), save: (d) => store.set('words', d)
+    });
   }
 
   /* ---------- the story (freestanding, no score) ----------
@@ -653,6 +673,7 @@
     };
     unit.sections.filter(isOpen).forEach(walk);
     walk(unit.story);
+    walk(unit.words);
     if (!urls.size) return;
     navigator.serviceWorker.ready.then((reg) => {
       if (reg.active) reg.active.postMessage({ type: 'precache', urls: Array.from(urls) });
@@ -698,6 +719,6 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
   // Exposed for tests and for Andrew to inspect; no learner data here.
-  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, showStory, openSection, get run() { return run; } };
+  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, showStory, showWords, openSection, get run() { return run; } };
   boot();
 })();

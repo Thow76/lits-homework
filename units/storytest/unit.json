@@ -30,6 +30,102 @@
    }
   ]
  },
+ "words": {
+  "title": "My words",
+  "sets": [
+   {
+    "id": "verbs",
+    "title": "Verbs",
+    "items": [
+     {
+      "word": "goes",
+      "audio": "../dummy/s1.mp3",
+      "image": "../dummy/shop.svg",
+      "sentence": {
+       "text": "Amina goes to the shop.",
+       "audio": "../dummy/s1.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تذهب",
+        "sentence": "أمينة تذهب إلى المتجر.",
+        "mark": "تذهب"
+       }
+      }
+     },
+     {
+      "word": "buys",
+      "audio": "../dummy/s2.mp3",
+      "sentence": {
+       "text": "She buys bread.",
+       "audio": "../dummy/s2.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "تشتري",
+        "sentence": "تشتري الخبز.",
+        "mark": "تشتري"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "things",
+    "title": "Things",
+    "items": [
+     {
+      "word": "shop",
+      "audio": "../dummy/s1.mp3",
+      "image": "../dummy/shop.svg",
+      "sentence": {
+       "text": "Amina goes to the shop.",
+       "audio": "../dummy/s1.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "متجر",
+        "sentence": "أمينة تذهب إلى المتجر.",
+        "mark": "المتجر"
+       }
+      }
+     },
+     {
+      "word": "bread",
+      "audio": "../dummy/s2.mp3",
+      "image": "../dummy/bread.svg",
+      "sentence": {
+       "text": "She buys bread.",
+       "audio": "../dummy/s2.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "خبز",
+        "sentence": "تشتري الخبز.",
+        "mark": "الخبز"
+       }
+      }
+     },
+     {
+      "word": "milk",
+      "audio": "../dummy/s3.mp3",
+      "image": "../dummy/milk.svg",
+      "sentence": {
+       "text": "She buys milk.",
+       "audio": "../dummy/s3.mp3"
+      },
+      "l2": {
+       "ar": {
+        "word": "حليب",
+        "sentence": "تشتري الحليب.",
+        "mark": "الحليب"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
  "sections": [
   {
    "id": "one",
