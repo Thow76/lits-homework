@@ -36,6 +36,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // never touch GoatCounter or other origins
+  if (url.pathname.includes('/prototypes/')) return; // test pages: always from the network, never answered with the app
 
   if (url.pathname.includes('/units/') && url.pathname.endsWith('.json')) {
     e.respondWith(networkFirst(req));
