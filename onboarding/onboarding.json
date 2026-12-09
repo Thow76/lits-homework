@@ -1,0 +1,66 @@
+{
+  "languages": [
+    "ar",
+    "uk",
+    "fa",
+    "lt"
+  ],
+  "audio": [
+    "ar",
+    "uk",
+    "fa",
+    "lt"
+  ],
+  "steps": {
+    "en": [
+      "Choose a unit.",
+      "Listen to the story. Read it.",
+      "Do the exercises.",
+      "Answer the questions in each section.",
+      "Green is right. You get points.",
+      "Red is wrong. Try again.",
+      "Practise the words and the sounds any time.",
+      "Your points are saved. Come back any time."
+    ],
+    "ar": [
+      "اختر وحدة.",
+      "استمع إلى القصة واقرأها.",
+      "حلّ التمارين.",
+      "أجب عن الأسئلة في كل قسم.",
+      "الأخضر صحيح. تحصل على نقاط.",
+      "الأحمر خطأ. حاول مرة أخرى.",
+      "تدرّب على الكلمات والأصوات في أي وقت.",
+      "نقاطك محفوظة. يمكنك العودة في أي وقت."
+    ],
+    "uk": [
+      "Оберіть розділ.",
+      "Послухайте історію та прочитайте її.",
+      "Виконайте вправи.",
+      "Відповідайте на запитання в кожній частині.",
+      "Зелений: правильно. Ви отримуєте бали.",
+      "Червоний: неправильно. Спробуйте ще раз.",
+      "Тренуйте слова та звуки будь-коли.",
+      "Ваші бали збережено. Повертайтеся будь-коли."
+    ],
+    "fa": [
+      "یک درس را انتخاب کنید.",
+      "به داستان گوش کنید و آن را بخوانید.",
+      "تمرین‌ها را انجام دهید.",
+      "در هر بخش به سؤال‌ها جواب دهید.",
+      "سبز یعنی درست. امتیاز می‌گیرید.",
+      "قرمز یعنی اشتباه. دوباره امتحان کنید.",
+      "هر وقت خواستید کلمه‌ها و صداها را تمرین کنید.",
+      "امتیازهای شما ذخیره می‌شود. هر وقت خواستید برگردید."
+    ],
+    "lt": [
+      "Pasirinkite temą.",
+      "Klausykite istorijos ir skaitykite ją.",
+      "Atlikite pratimus.",
+      "Atsakykite į kiekvienos dalies klausimus.",
+      "Žalia: teisingai. Gaunate taškų.",
+      "Raudona: neteisingai. Bandykite dar kartą.",
+      "Žodžius ir garsus mokykitės bet kada.",
+      "Jūsų taškai išsaugoti. Grįžkite bet kada."
+    ]
+  }
+}

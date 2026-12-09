@@ -28,10 +28,15 @@ means `units/<unit-id>/bread.jpg`). Keep files small: the page is for phones on 
 }
 ```
 
-- `current` — the id of the unit the page loads. Learners only ever see this unit.
-- `units` — list of `{ "id", "title" }`. `id` is the folder name under `units/`.
+- `current` — the id of the unit the walkthrough uses for its small demos.
+- `units` — the units a learner can choose from, in order: `{ "id", "title", "image", "l2" }`.
+  `id` is the folder name under `units/`. `image` is a picture in that folder, shown beside the
+  name in the list. `l2` is the name in each language, for example `{ "ar": "التسوّق" }`.
+- A first visit opens on the language screen, then the walkthrough, then this list
+  (`js/onboarding.js`, text and recordings in `onboarding/`). Later visits open on the list.
 - A unit that is not listed can still be opened for testing with `?unit=<id>` in the URL
-  (for example `index.html?unit=dummy`). Never list the dummy unit.
+  (for example `index.html?unit=dummy`). That opens the unit directly, with no onboarding and
+  no list. Never list the dummy unit.
 
 ## units/<unit-id>/unit.json
 
