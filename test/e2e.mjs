@@ -13,7 +13,7 @@ try { pw = require('playwright'); } catch (_) { pw = require('/opt/node-tools/no
 const { chromium } = pw;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
 
 let server, base = process.env.BASE;
 if (!base) {
@@ -456,6 +456,63 @@ console.log('Testing ' + URL_);
   check((await page.locator('#matchTurns').textContent()) === '4', 'the end screen counts the turns');
   await page.locator('#homeBtn').click();
   check((await page.locator('.words-row').count()) === 1, 'Home returns to the unit home screen');
+  await ctx.close();
+}
+{
+  console.log('\n[10] Sounds (listen, meet the words, which letter, which word)');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+  page.on('pageerror', (e) => consoleErrors.push(String(e)));
+  await page.goto(base + '?unit=shopping');
+  await page.locator('.sounds-row').waitFor();
+  const total = (await page.locator('#unitTotal').textContent()).trim();
+  check((await page.locator('.sounds-row').count()) === 1 && (await page.evaluate(() => document.querySelector('.sounds-row').getBoundingClientRect().top >= document.querySelector('.words-row').getBoundingClientRect().bottom)) === true, 'home shows one Sounds row below My words');
+  await page.locator('.sounds-row').click();
+  await page.locator('#soundRows').waitFor();
+  check((await page.locator('#soundRows [data-sound]').evaluateAll((els) => els.map((e) => e.dataset.sound).join('|'))) === 'intro|a|i|o|u', 'Sounds lists Listen and the four contrasts');
+  await page.locator('[data-sound="intro"]').click();
+  check((await page.locator('.sd-card').count()) === 2 && (await page.locator('.sd-card[data-word="self-checkout"] .sd-word b').count()) === 2, 'Listen shows the two unit words with every e picked out');
+  check((await page.locator('.sd-card').first().locator('.sd-chip').allTextContents()).join(' ') === 'sound word sound word', 'each word has the sound, word, sound, word labels');
+  await page.locator('.sd-card').first().locator('.sd-play').click();
+  check((await page.locator('.sd-card').first().locator('.sd-chip.on').count()) === 1, 'pressing play lights up the first label');
+  check((await page.locator('.sd-one').count()) === 4, 'each word has Sound only and Word only');
+  await page.locator('#sdNext').click();
+  check((await page.locator('[data-sound="intro"] .status svg').count()) === 1, 'Listen is ticked once it has been seen');
+  await page.locator('[data-sound="i"]').click();
+  check((await page.locator('.sd').getAttribute('data-step')) === 'meet' && (await page.locator('.sd-card[data-word="pen"] .sd-word b').textContent()) === 'e' && (await page.locator('.sd-card[data-word="pin"] .sd-word b').textContent()) === 'i', 'meet the words: pen and pin side by side with the vowel picked out');
+  check((await page.locator('.sd-card img').count()) === 2 && (await page.evaluate(() => Array.from(document.querySelectorAll('.sd-card img')).every((i) => i.complete && i.naturalWidth > 0))) === true, 'both pictures load');
+  check((await page.locator('#sdCount').textContent()) === '1 / 14', 'a contrast has 14 steps: 2 pairs, 4 letters, 8 words');
+  await page.locator('#sdNext').click(); await page.locator('#sdNext').click();
+  check((await page.locator('.sd').getAttribute('data-step')) === 'letter' && (await page.locator('.sd-slot').textContent()).trim() === '' && (await page.locator('#sdCheck').isDisabled()), 'which letter: the vowel is missing and Check waits for a letter');
+  let ans = await page.locator('.sd').getAttribute('data-answer');
+  const not = ans === 'e' ? 'i' : 'e';
+  await page.locator(`.sd-letter[data-letter="${not}"]`).click();
+  check((await page.locator('.sd-slot').textContent()) === not, 'tapping a letter puts it in the gap');
+  await page.locator('#sdCheck').click();
+  check((await page.locator('.sd-letter.wrong').count()) === 1 && (await page.locator('.feedback.wrong').count()) === 1 && (await page.locator('#sdNext').count()) === 0, 'the wrong letter turns red and the learner stays on the question');
+  await page.locator(`.sd-letter[data-letter="${ans}"]`).click(); await page.locator('#sdCheck').click();
+  check((await page.locator('.sd-letter.right').count()) === 1 && (await page.locator('.feedback.right').count()) === 1, 'the right letter turns green');
+  check((await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)) === true, 'the letter question fits the phone screen');
+  await page.locator('#sdNext').click();
+  for (let i = 0; i < 3; i++) { ans = await page.locator('.sd').getAttribute('data-answer'); await page.locator(`.sd-letter[data-letter="${ans}"]`).click(); await page.locator('#sdCheck').click(); await page.locator('#sdNext').click(); }
+  check((await page.locator('.sd').getAttribute('data-step')) === 'word' && (await page.locator('.sd img').count()) === 0 && (await page.locator('.sd-choice').count()) === 2, 'which word: no picture, one play button and two words');
+  ans = await page.locator('.sd').getAttribute('data-answer');
+  await page.locator(`.sd-choice:not([data-word="${ans}"])`).click();
+  check((await page.locator('.sd-choice.wrong').count()) === 1 && (await page.locator('#sdBoth').count()) === 1 && (await page.locator('#sdAgain').count()) === 1, 'a wrong word offers Listen to both and Try again');
+  await page.locator('#sdAgain').click();
+  check((await page.locator('.sd-choice.wrong').count()) === 0 && (await page.locator('.sd').getAttribute('data-answer')) === ans, 'Try again brings the same word back');
+  const asked = [];
+  for (let i = 0; i < 8; i++) { ans = await page.locator('.sd').getAttribute('data-answer'); asked.push(ans); await page.locator(`.sd-choice[data-word="${ans}"]`).click(); await page.locator('#sdNext').click(); }
+  check(['pen', 'pin', 'peg', 'pig'].every((w) => asked.filter((x) => x === w).length === 2), 'every word is asked twice');
+  await page.locator('#sdHome').click();
+  check((await page.locator('[data-sound="i"] .status svg').count()) === 1 && (await page.locator('[data-sound="a"] .status svg').count()) === 0, 'the finished contrast is ticked');
+  await page.reload(); await page.locator('.sounds-row').waitFor();
+  check((await page.locator('#unitTotal').textContent()).trim() === total, 'Sounds adds nothing to the score');
+  await page.locator('.sounds-row').click();
+  check((await page.locator('[data-sound="i"] .status svg').count()) === 1, 'progress survives a reload');
+  await page.locator('#homeBtn').click();
+  check((await page.locator('.sounds-row').count()) === 1, 'Home returns to the unit home screen');
   await ctx.close();
 }
 await browser.close();

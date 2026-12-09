@@ -348,8 +348,48 @@ def build(unit):
                 items.append({k: it[k] for k in ('word', 'audio', 'image', 'sentence', 'l2') if k in it})
             sets.append({'id': st['id'], 'title': st['title'], 'items': items})
         out['words'] = {'title': words.get('title', 'My words'), 'sets': sets}
+    sounds = unit.get('sounds')
+    if sounds:
+        L = sounds.get('letter')
+        need(L and len(L) == 1 and sounds.get('audio'), 'sounds: needs its letter (one letter) and the recording of the sound alone (audio)')
+        need(sounds.get('contrasts'), 'sounds: there are no contrasts')
+        intro = []
+        for it in sounds.get('intro') or []:
+            need(it.get('word') and it.get('audio'), 'sounds / intro: every word needs word and audio')
+            need(L in it['word'], f'sounds / intro / "{it["word"]}": the letter "{L}" is not in the word')
+            intro.append({k: it[k] for k in ('word', 'audio')})
+        contrasts = []
+        for c in sounds['contrasts']:
+            M = c.get('letter')
+            need(M and len(M) == 1 and M != L and c.get('audio'), 'sounds: every contrast needs another letter and the recording of its sound (audio)')
+            need(c.get('pairs'), f'sounds / {L}-{M}: there are no pairs')
+            pairs = []
+            for pr in c['pairs']:
+                need(len(pr) == 2, f'sounds / {L}-{M}: a pair needs exactly two words')
+                a, b = pr
+                w = f'sounds / {L}-{M} / "{a.get("word", "")}" and "{b.get("word", "")}"'
+                for x in (a, b):
+                    need(x.get('word') and x.get('image') and x.get('audio'), f'{w}: each word needs word, image and audio')
+                need(len(a['word']) == len(b['word']), f'{w}: the two words must be the same length')
+                diff = [i for i in range(len(a['word'])) if a['word'][i] != b['word'][i]]
+                need(len(diff) == 1 and a['word'][diff[0]] == L and b['word'][diff[0]] == M,
+                     f'{w}: the words must differ in one letter only, "{L}" in the first and "{M}" in the second')
+                pairs.append([{k: x[k] for k in ('word', 'image', 'audio')} for x in (a, b)])
+            contrasts.append({'letter': M, 'audio': c['audio'], 'pairs': pairs})
+        out['sounds'] = {'title': sounds.get('title', 'Sounds'), 'letter': L, 'audio': sounds['audio'], 'intro': intro, 'contrasts': contrasts}
     out['sections'] = sections
     return out
+
+
+def sound_files(built):
+    s = built.get('sounds')
+    if not s:
+        return []
+    names = [s['audio']] + [it['audio'] for it in s['intro']]
+    for c in s['contrasts']:
+        names.append(c['audio'])
+        names += [x[k] for pr in c['pairs'] for x in pr for k in ('image', 'audio')]
+    return names
 
 
 def word_files(built):
@@ -371,6 +411,8 @@ def check(unit, built, src):
                 need((src / pg[k]).is_file(), f'story page {n}: file {pg[k]} is not in {src.relative_to(ROOT)}/')
     for name in word_files(built):
         need((src / name).is_file(), f'my_words: file {name} is not in {src.relative_to(ROOT)}/')
+    for name in sound_files(built):
+        need((src / name).is_file(), f'sounds: file {name} is not in {src.relative_to(ROOT)}/')
     for sec in built['sections']:
         for act in sec['activities']:
             t = act['title']
@@ -417,6 +459,7 @@ def copy_media(built, src, dst):
     copied, differ = [], []
     names = [pg[k] for pg in (built.get('story') or {}).get('pages', []) for k in ('image', 'audio') if k in pg]
     names += word_files(built)
+    names += sound_files(built)
     names += [r['image'] for sec in built['sections'] for act in sec['activities'] for r in (act.get('intro') or {}).get('rows', []) if 'image' in r]
     for sec in built['sections']:
         for act in sec['activities']:
