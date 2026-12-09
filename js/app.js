@@ -18,6 +18,9 @@
     strings: null, lang: 'en', lang2: null,
     own: null, // the learner's own language for help text (chosen once, or the phone's language)
     index: null, unit: null, unitBase: '',
+    single: false, // opened with ?unit=<id>: that unit only, no onboarding and no unit list
+    onb: null, // onboarding/onboarding.json
+    units: {}, // unit.json files already fetched, by id
     view: null
   };
 
@@ -121,11 +124,13 @@
     playAudio(names[0], btn);
     queue = names.slice(1);
   }
-  function playAudio(name, btn) {
+  function playAudio(name, btn) { playUrl(assetUrl(name), btn); }
+  /* Play a file that is not inside a unit folder (the onboarding recordings). */
+  function playUrl(url, btn) {
     try {
       queue = [];
       player.pause();
-      player.src = assetUrl(name);
+      player.src = url;
       if (playingBtn) playingBtn.classList.remove('playing');
       playingBtn = btn || null;
       if (btn) btn.classList.add('playing');
@@ -165,14 +170,15 @@
   }
   $homeBtn.innerHTML = '';
   $homeBtn.appendChild(svg('home'));
-  $homeBtn.addEventListener('click', () => showHome());
+  // From inside a unit, Home is the unit page. From the unit page, it is the list of units.
+  $homeBtn.addEventListener('click', () => { if (state.view === 'home' && !state.single) showUnits(); else showHome(); });
 
   /* ---------- home screen ---------- */
   function showHome() {
     state.view = 'home';
     stopAudio();
     const unit = state.unit;
-    setTop(unit.title || 'Homework', false, null);
+    setTop(unit.title || 'Homework', !state.single, null);
     $app.innerHTML = '';
 
     const open = unit.sections.filter(isOpen);
@@ -693,6 +699,58 @@
     return null;
   }
 
+  /* The learner's language, chosen on the first screen: it sets the second line on buttons and the
+     language of help. null means English only. Kept in localStorage as lits.lang ('en' for none). */
+  function setLanguage(code) {
+    state.lang2 = code && state.strings[code] ? code : null;
+    state.own = state.lang2;
+    try { localStorage.setItem('lits.lang', state.lang2 || 'en'); } catch (_) { /* ignore */ }
+    document.documentElement.dir = state.lang2 ? (state.strings[state.lang2].dir || 'ltr') : 'ltr';
+    if (state.lang2 && 'serviceWorker' in navigator && (state.onb.audio || []).indexOf(state.lang2) !== -1) {
+      const urls = []; for (let i = 1; i <= window.ONBOARD.steps; i++) urls.push(new URL('onboarding/' + state.lang2 + '-' + i + '.mp3', location.href).href);
+      navigator.serviceWorker.ready.then((reg) => { if (reg.active) reg.active.postMessage({ type: 'precache', urls }); }).catch(() => {});
+    }
+  }
+  function onboarded() { try { return localStorage.getItem('lits.onboarded') === '1'; } catch (_) { return true; } }
+
+  /* ---------- onboarding and the list of units: js/onboarding.js draws them ---------- */
+  function obApi() {
+    return {
+      root: $app, strings: state.strings, data: state.onb, index: state.index, unit: state.unit,
+      lang: () => state.lang2, t, mkBtn, setTop, play: playUrl, asset: assetUrl,
+      choose: setLanguage,
+      next: () => showWalk(0), step: (i) => showWalk(i), back: () => showLanguage(),
+      done: () => { try { localStorage.setItem('lits.onboarded', '1'); } catch (_) { /* ignore */ } showUnits(); },
+      open: (id) => openUnit(id), totals: unitTotals
+    };
+  }
+  function showLanguage() { state.view = 'language'; stopAudio(); window.ONBOARD.language(obApi()); }
+  function showWalk(i) { state.view = 'walk'; stopAudio(); window.ONBOARD.walk(obApi(), i); }
+  function showUnits() { state.view = 'units'; stopAudio(); window.ONBOARD.units(obApi()); }
+  /* Best score and maximum for a unit that may not be the open one. */
+  function unitTotals(id) {
+    const u = state.units[id]; if (!u) return null;
+    const best = (sec) => { try { return (JSON.parse(localStorage.getItem('lits.' + id + '.' + sec.id)) || {}).best || 0; } catch (_) { return 0; } };
+    const open = (u.sections || []).filter(isOpen);
+    return { total: open.reduce((s, sec) => s + best(sec), 0), max: open.reduce((s, sec) => s + sectionMax(sec), 0) };
+  }
+  async function loadUnit(id) {
+    if (!state.units[id]) {
+      const u = await fetchJson('units/' + id + '/unit.json');
+      u.id = u.id || id; u.sections = u.sections || [];
+      state.units[id] = u;
+    }
+    return state.units[id];
+  }
+  async function openUnit(id) {
+    try {
+      state.unit = await loadUnit(id);
+      state.unitBase = 'units/' + id + '/';
+      showHome();
+      precacheUnit(state.unit);
+    } catch (err) { console.error(err); }
+  }
+
   /* ---------- offline precache of unit assets ---------- */
   function precacheUnit(unit) {
     if (!('serviceWorker' in navigator)) return;
@@ -726,19 +784,28 @@
   async function boot() {
     try {
       state.strings = await fetchJson('strings.json');
-      state.lang2 = pickLanguage();
-      try { const c = localStorage.getItem('lits.lang'); state.own = c && state.strings[c] ? c : state.lang2; } catch (_) { state.own = state.lang2; }
+      const params = new URLSearchParams(location.search);
+      state.single = params.has('unit');
+      // The language the learner chose; before they have chosen, the phone's language.
+      let chosen = null; try { chosen = localStorage.getItem('lits.lang'); } catch (_) { /* ignore */ }
+      state.lang2 = chosen === 'en' ? null : (chosen && state.strings[chosen] ? chosen : pickLanguage());
+      state.own = state.lang2;
       const dir = state.lang2 ? (state.strings[state.lang2].dir || 'ltr') : 'ltr';
       document.documentElement.dir = dir;
       document.documentElement.lang = 'en';
-      const params = new URLSearchParams(location.search);
       state.index = await fetchJson('units/index.json');
       const unitId = params.get('unit') || state.index.current || (state.index.units[0] && state.index.units[0].id);
       state.unitBase = 'units/' + unitId + '/';
-      state.unit = await fetchJson(state.unitBase + 'unit.json');
-      state.unit.id = state.unit.id || unitId;
-      state.unit.sections = state.unit.sections || [];
-      showHome();
+      state.unit = await loadUnit(unitId);
+      if (state.single || !window.ONBOARD) {
+        // A link to one unit (?unit=<id>) opens it directly, as the page always did.
+        state.single = true;
+        showHome();
+      } else {
+        state.onb = await fetchJson('onboarding/onboarding.json');
+        await Promise.all(state.index.units.map((u) => loadUnit(u.id).catch(() => null)));
+        if (onboarded()) showUnits(); else showLanguage();
+      }
       count('opened');
       precacheUnit(state.unit);
     } catch (err) {
@@ -755,6 +822,6 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
   // Exposed for tests and for Andrew to inspect; no learner data here.
-  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, showStory, showWords, showSounds, openSection, get run() { return run; } };
+  window.LITS = { state, store, todayLondon, isOpen, questionsOf, sectionMax, showHome, showStory, showWords, showSounds, openSection, showLanguage, showWalk, showUnits, get run() { return run; } };
   boot();
 })();

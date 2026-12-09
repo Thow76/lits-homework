@@ -516,6 +516,64 @@ console.log('Testing ' + URL_);
   check((await page.locator('.sounds-row').count()) === 1, 'Home returns to the unit home screen');
   await ctx.close();
 }
+
+/* 11. Onboarding: language, walkthrough, choose a unit (no ?unit= in the address) */
+{
+  console.log('\n[11] Onboarding (language, walkthrough, choose a unit)');
+  const ctx = await newContext();
+  const page = await ctx.newPage(); watch(page);
+  await page.goto(base);
+  await page.locator('.ob-lang').first().waitFor();
+  check((await page.locator('.ob-lang').evaluateAll((els) => els.map((e) => e.dataset.lang).join('|'))) === 'ar|uk|fa|lt', 'first visit shows the four languages, English is not a choice');
+  check((await page.locator('.ob-lang[data-lang=ar] .ob-name').textContent()) === 'العربية' && (await page.locator('.ob-lang[data-lang=uk] .ob-name').textContent()) === 'Українська', 'each language is named in its own script');
+  check((await page.locator('#obNext').isDisabled()) === true, 'Next waits for a language');
+  check((await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)) === true, 'language screen fits the phone width');
+  await page.locator('.ob-lang[data-lang=uk]').click();
+  check((await page.locator('.ob-lang.on').getAttribute('data-lang')) === 'uk' && (await page.evaluate(() => localStorage.getItem('lits.lang'))) === 'uk', 'tapping a language selects and remembers it');
+  check((await page.evaluate(() => document.querySelector('audio') === null && window.LITS.state.lang2)) === 'uk' && (await page.locator('#obNext .l2').textContent()) === 'Далі', 'Next now carries the chosen language under the English');
+  await page.locator('#obNext').click();
+  const steps = await page.evaluate(() => window.ONBOARD.steps);
+  check(steps === 8 && (await page.locator('.ob-dots i').count()) === 8, 'the walkthrough has eight steps');
+  check((await page.locator('#obCap').textContent()) === 'Оберіть розділ.' && (await page.locator('.ob-cap-en').textContent()) === 'Choose a unit.', 'a step shows its sentence in the chosen language with the English under it');
+  check((await page.locator('#obListen').count()) === 1, 'a step has a Listen button when the language has recordings');
+  let fits = true, hands = true;
+  for (let i = 0; i < steps; i++) {
+    if (!(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))) fits = false;
+    if (i < steps - 1 && !(await page.evaluate(() => { const h = document.querySelector('.ob-demo .ob-hand'); if (!h) return false; const d = document.querySelector('.ob-demo').getBoundingClientRect(); return d.height > 100; }))) hands = false;
+    if (i === 1) check((await page.locator('.ob-demo [data-ob=story]').count()) === 1 && (await page.locator('.ob-demo .ob-mm-row').count()) >= 5, 'step 2 shows the whole unit menu with The story on it');
+    if (i === 3) check((await page.waitForFunction(() => { const im = document.querySelector('.ob-shot img'); return !!im && im.complete && im.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => true, () => false)) === true, 'step 4 shows a real game screen');
+    if (i < steps - 1) await page.locator('#obNext').click();
+  }
+  check(fits, 'every step fits the phone width');
+  check(hands, 'every step before the last has a demo with the pointing hand');
+  check((await page.locator('#obNext').getAttribute('data-key')) === 'start', 'the last step ends with Start');
+  await page.locator('#obNext').click();
+  await page.locator('.ob-unit').first().waitFor();
+  check((await page.locator('.ob-unit').count()) === 1 && (await page.locator('.ob-unit .ob-ut').textContent()) === 'Shopping' && (await page.locator('.ob-unit .ob-ua').textContent()) === 'Покупки', 'the unit list shows Shopping with its name in the chosen language');
+  check(/^0 \/ \d+$/.test((await page.locator('.ob-unit .ob-sc').textContent()).trim()), 'the unit shows its score');
+  await page.locator('.ob-unit').click();
+  await page.locator('.section-row').first().waitFor();
+  check((await page.locator('#homeBtn').isVisible()) === true && (await page.locator('.unit-title').textContent()) === 'Shopping', 'choosing a unit opens its page, with a Home button');
+  await page.locator('#homeBtn').click();
+  check((await page.locator('.ob-unit').count()) === 1, 'Home on the unit page goes back to the list of units');
+  await page.reload(); await page.locator('.ob-unit').first().waitFor();
+  check((await page.locator('.ob-lang').count()) === 0, 'a later visit opens on the list of units, not the language screen');
+  await page.locator('#obShowMe').click();
+  check((await page.locator('.ob-dots i').count()) === 8, 'Show me replays the walkthrough');
+  await page.locator('#obSkip').click();
+  await page.locator('#obLang').click();
+  check((await page.locator('.ob-lang.on').getAttribute('data-lang')) === 'uk', 'the letter button reopens the language screen with the choice kept');
+  await page.locator('#obEnglish').click();
+  check((await page.evaluate(() => localStorage.getItem('lits.lang'))) === 'en' && (await page.locator('.ob-cap-en').count()) === 0 && (await page.locator('#obListen').count()) === 0 && (await page.locator('#obCap').textContent()) === 'Choose a unit.', 'English only gives the walkthrough in English alone');
+  await ctx.close();
+
+  const ctx2 = await newContext({ locale: 'ar' });
+  const page2 = await ctx2.newPage(); watch(page2);
+  await page2.goto(base);
+  await page2.locator('.ob-lang').first().waitFor();
+  check((await page2.locator('.ob-lang.on').getAttribute('data-lang')) === 'ar' && (await page2.locator('#obNext').isDisabled()) === false, 'a phone set to Arabic starts with Arabic selected');
+  await ctx2.close();
+}
 await browser.close();
 if (server) server.close();
 console.log('\nConsole errors: ' + (consoleErrors.length ? '\n  ' + consoleErrors.join('\n  ') : 'none'));
