@@ -188,6 +188,17 @@
     head.appendChild(bar);
     $app.appendChild(head);
 
+    /* Two labels split the page: the story and the sections revise the class; My words and Sounds
+       are extra practice (Andrew, 2026-12-09). English first, the phone's language after it. */
+    const groupLabel = (key) => {
+      const p = el('p', 'group-label'); p.dataset.group = key;
+      const en = el('span', 'en', t(key)); en.lang = 'en'; p.appendChild(en);
+      const l2 = t2(key);
+      if (l2) { const s = el('span', 'l2', l2); s.lang = state.lang2; p.appendChild(s); }
+      return p;
+    };
+    $app.appendChild(groupLabel('classReview'));
+
     if (unit.story && Array.isArray(unit.story.pages) && unit.story.pages.length) {
       // The story is freestanding: always open, no number, no score (Andrew, 2026-12-03).
       const row = el('button', 'story-row'); row.type = 'button'; row.dataset.section = 'story';
@@ -217,6 +228,10 @@
       li.appendChild(row); list.appendChild(li);
     });
     $app.appendChild(list);
+
+    const hasWords = window.WORDS && unit.words && Array.isArray(unit.words.sets) && unit.words.sets.length;
+    const hasSounds = window.SOUNDS && unit.sounds && Array.isArray(unit.sounds.contrasts) && unit.sounds.contrasts.length;
+    if (hasWords || hasSounds) $app.appendChild(groupLabel('practice'));
 
     if (window.WORDS && unit.words && Array.isArray(unit.words.sets) && unit.words.sets.length) {
       // My words is freestanding like the story: always open, no number, no score (Andrew, 2026-12-08).

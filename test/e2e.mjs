@@ -468,6 +468,7 @@ console.log('Testing ' + URL_);
   await page.locator('.sounds-row').waitFor();
   const total = (await page.locator('#unitTotal').textContent()).trim();
   check((await page.locator('.sounds-row').count()) === 1 && (await page.evaluate(() => document.querySelector('.sounds-row').getBoundingClientRect().top >= document.querySelector('.words-row').getBoundingClientRect().bottom)) === true, 'home shows one Sounds row below My words');
+  check((await page.evaluate(() => { const y = (s) => document.querySelector(s).getBoundingClientRect().top; const c = document.querySelector('[data-group=classReview]'), p = document.querySelector('[data-group=practice]'); return !!c && !!p && c.textContent.includes('Class review') && p.textContent.includes('Practice') && y('[data-group=classReview]') < y('.section-row') && y('[data-group=practice]') > y('.section-row') && y('[data-group=practice]') < y('.words-row'); })) === true, 'Class review label sits above the sections and Practice above My words');
   await page.locator('.sounds-row').click();
   await page.locator('#soundRows').waitFor();
   check((await page.locator('#soundRows [data-sound]').evaluateAll((els) => els.map((e) => e.dataset.sound).join('|'))) === 'intro|a|i|o|u', 'Sounds lists Listen and the four contrasts');

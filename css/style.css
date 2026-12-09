@@ -83,6 +83,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus)
 .section-row .status .tick { color: var(--good); }
 .note { font-size: 0.9375rem; color: var(--muted); text-align: center; margin: 1.5rem 0 0; }
 
+/* Labels over the two groups of rows on the unit page (Andrew, 2026-12-09) */
+.group-label { margin: 1rem 0.25rem 0.4rem; color: var(--muted); font-weight: 700; font-size: 1rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.group-label .l2 { font-weight: 400; }
+.card + .group-label { margin-top: 0.25rem; }
+
 /* Learning content is always English, left-to-right */
 .content { direction: ltr; text-align: left; }
 

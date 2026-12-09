@@ -27,7 +27,9 @@
     "text": "Text",
     "start": "Start",
     "watch": "Watch",
-    "showMe": "Show me"
+    "showMe": "Show me",
+    "classReview": "Class review",
+    "practice": "Practice"
   },
   "ar": {
     "name": "العربية",
@@ -57,6 +59,8 @@
     "pictures": "صور",
     "text": "نص",
     "start": "ابدأ",
-    "helpOwn": "مساعدة بالعربية"
+    "helpOwn": "مساعدة بالعربية",
+    "classReview": "مراجعة الدرس",
+    "practice": "تدريب"
   }
 }
