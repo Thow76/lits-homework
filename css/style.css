@@ -360,15 +360,15 @@ p.own.q { margin-top: -0.6rem; }
 .demo-stage .btn.demo-press { filter: brightness(0.85); }
 
 /* My words (Andrew, 2026-12-08): word lists, flashcards and the matching game. js/words.js */
-.words-row {
+.words-row, .sounds-row {
   width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: 0.75rem;
   background: var(--card); border: 2px solid var(--brand); border-radius: var(--radius);
   padding: 0.75rem 1rem; text-align: start; cursor: pointer; margin-top: var(--gap);
   color: var(--brand); font-weight: 700; font-size: 1.25rem;
 }
-.words-row:active { background: var(--tile); }
-.words-row .name { flex: 1; }
-.words-row > svg { width: 1.75rem; height: 1.75rem; flex: none; }
+.words-row:active, .sounds-row:active { background: var(--tile); }
+.words-row .name, .sounds-row .name { flex: 1; }
+.words-row > svg, .sounds-row > svg { width: 1.75rem; height: 1.75rem; flex: none; }
 .mw .btn { flex-direction: row; gap: 0.5rem; min-height: 4rem; font-size: 1.2rem; }
 .mw .btn.ghost { min-height: var(--tap); font-size: 1rem; width: auto; }
 .mw-known { font-size: 1.25rem; }
@@ -439,3 +439,48 @@ p.own.q { margin-top: -0.6rem; }
 .mw-tile.done { border-color: var(--good); background: var(--good-bg); color: #1b5e3a; cursor: default; }
 @media (max-height: 640px) { .mw-card { height: 23.5rem; } .mw-img { height: 7rem; } .mw-img.small { height: 4.5rem; } }
 @media (prefers-reduced-motion: reduce) { .mw-card.turn { animation: none; } }
+
+/* Sounds (Andrew, 2026-12-08): the unit's vowel sound against the other short vowels. js/sounds.js */
+.sd { --hl: #c2410c; --hl-bg: #fde6d8; }
+.sd b { color: var(--hl); }
+.sd-big { margin: 0; font-size: 3rem; font-weight: 800; line-height: 1; }
+.sd-pairname { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.15em; }
+.sd .mw-row .status svg { color: var(--good); }
+.sd-instr { margin: 0 0 0.75rem; font-size: 1.3rem; font-weight: 700; }
+.sd-stack { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: var(--gap); }
+.sd-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: var(--gap); }
+.sd-two > * { min-width: 0; }
+.sd-card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.sd > .sd-card { margin-bottom: var(--gap); }
+.sd-card .sd-two { margin-bottom: 0; }
+.sd-head { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.sd-head.mid { justify-content: center; gap: 1rem; }
+.sd-play { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--brand); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.sd-play svg { width: 1.9rem; height: 1.9rem; }
+.sd-play.playing, .sd-choice.playing { box-shadow: 0 0 0 4px var(--focus); }
+.sd-play.big { width: 6rem; height: 6rem; display: flex; margin: 0.5rem auto 1.25rem; }
+.sd-play.big svg { width: 3.2rem; height: 3.2rem; }
+.sd-word { font-size: 2rem; font-weight: 800; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
+.sd-word b { background: var(--hl-bg); border-radius: 0.35rem; padding: 0 0.15rem; }
+.sd-two .sd-word { font-size: 1.75rem; }
+.sd-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.sd-chip { border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.75rem; font-size: 0.95rem; color: var(--muted); }
+.sd-chip.on { background: var(--hl); border-color: var(--hl); color: #fff; font-weight: 700; }
+.sd .btn.sd-one { min-height: var(--tap); font-size: 1rem; padding: 0.25rem 0.5rem; }
+.sd .btn.sd-one svg { width: 1.4rem; height: 1.4rem; }
+.sd .btn.playing { background: var(--tile); }
+.sd-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 0.5rem; }
+.sd-img.one { width: 13rem; max-width: 100%; align-self: center; }
+.sd-gap { font-size: 3rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1.1; }
+.sd-slot { display: inline-block; min-width: 1.1em; text-align: center; border-bottom: 4px solid var(--hl); color: var(--hl); }
+.sd-gap.right .sd-slot { color: var(--good); border-color: var(--good); }
+.sd-letter, .sd-choice { min-height: 5rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; }
+.sd-letter span { font-size: 2.6rem; line-height: 1; }
+.sd-letter svg { width: 1.3rem; height: 1.3rem; color: var(--brand); }
+.sd-choice { font-size: 2.1rem; min-height: 4.5rem; }
+.sd-letter.sel { border-color: var(--brand); background: var(--tile); }
+.sd-letter.playing { box-shadow: 0 0 0 4px var(--focus); }
+.sd-letter.right, .sd-choice.right { border-color: var(--good); background: var(--good-bg); }
+.sd-letter.wrong, .sd-choice.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.sd .feedback { margin: 0 0 var(--gap); }
+.sd .feedback.wrong { background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); }

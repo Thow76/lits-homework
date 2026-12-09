@@ -29,6 +29,7 @@ content/<unit>/unit.yaml   -->  python3 pipeline/build.py <unit>  -->  units/<un
    - a game whose built supports (picture, audio, clue) differ from the supports its design note lists
    - a two-word item in Spell it
    - in `my_words`: a word that is not in its sentence, a missing meaning, or a missing file
+   - in `sounds`: a pair whose words differ in more than the one vowel letter, or a missing file
 5. **Preview sheet.** `node pipeline/preview.mjs <unit>` plays every question at phone size
    (390 x 844) and makes one page: three pictures per question (first look, after a wrong answer,
    after the right answer), the right answer, and whether the question fits the screen and whether

@@ -3,9 +3,9 @@
    - Unit JSON (units/**.json): network first, cache fallback, so newly opened sections appear.
    - Images and audio: cache first, fetched once and kept.
    Bump CACHE_VERSION when shipping breaking changes to the shell. */
-const CACHE_VERSION = 'lits-v44';
+const CACHE_VERSION = 'lits-v45';
 const SHELL = [
-  './', './index.html', './css/style.css', './js/icons.js', './js/activities.js', './js/words.js', './js/app.js',
+  './', './index.html', './css/style.css', './js/icons.js', './js/activities.js', './js/words.js', './js/sounds.js', './js/app.js',
   './strings.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
 ];
 

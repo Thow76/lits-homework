@@ -304,3 +304,34 @@ Rules: `word` must appear in `sentence.text` exactly; a word is never shown with
 `audio` is the word alone; `image` is optional. `l2` is keyed by a language code that `strings.json`
 knows; `mark` is the part of the own-language sentence to pick out. Progress is kept on the phone
 under `lits.<unit>.words`.
+
+## Sounds (freestanding)
+
+A unit may carry one vowel sound at the top level of `unit.json`, beside `story`, `words` and `sections`:
+
+```json
+"sounds": {
+  "title": "Sounds", "letter": "e", "audio": "sound-e.mp3",
+  "intro": [ { "word": "helps", "audio": "sounds-helps.mp3" } ],
+  "contrasts": [ { "letter": "a", "audio": "sound-a.mp3", "pairs": [
+    [ { "word": "pen", "image": "sounds-pen.jpg", "audio": "sounds-pen.mp3" },
+      { "word": "pan", "image": "sounds-pan.jpg", "audio": "sounds-pan.mp3" } ] ] } ]
+}
+```
+
+When it is there, the home screen shows one more row below My words (Andrew, 2026-12-08). It is always
+open and has no number and no score. Drawn by `js/sounds.js`. Inside:
+
+- **Listen**: each `intro` word with the letter picked out. The round button plays sound, word,
+  sound, word, and the four labels light up in turn. Sound only and Word only play one recording.
+- one row for each contrast. It runs in three steps, counted together (2 pairs make 14 steps):
+  1. **Meet the words**: each pair side by side with picture, word and recording.
+  2. **Which letter?**: picture and recording with the vowel missing. Tapping a letter plays its
+     sound and puts it in the gap; Check confirms. A wrong letter turns red and the learner tries again.
+  3. **Which word?**: no picture. The recording plays and the learner taps one of the two words.
+     Every word is asked twice in mixed order. After a wrong tap: Listen to both, then Try again.
+
+Rules: `letter` and each contrast `letter` are one letter. The two words of a pair are the same length
+and differ in that one letter only; the first word has the unit's sound. Every word needs `image` and
+`audio`; `audio` at the top and on a contrast is the sound alone. Progress (which rows are finished)
+is kept on the phone under `lits.<unit>.sounds`.

@@ -171,6 +171,39 @@ my_words:
         sentence: {text: "She pays at the self-checkout.", audio: She-pays-at-the-self-checkout.mp3}
         l2: {ar: {word: "صندوق الدفع الذاتي", sentence: "تدفع عند صندوق الدفع الذاتي.", mark: "صندوق الدفع الذاتي"}}
 
+# Sounds (Andrew, 2026-12-08): one vowel sound for the unit. Freestanding like My words: always open,
+# no score. "intro" words come from the unit and show the sound inside a word. Each contrast sets the
+# unit's sound against another vowel with pairs of words that differ only in that letter; the first
+# word of a pair has the unit's sound. Every word has a picture and a recording.
+sounds:
+  title: Sounds
+  letter: e
+  audio: sound-e.mp3
+  intro:
+    - {word: helps, audio: sounds-helps.mp3}
+    - {word: self-checkout, audio: sounds-self-checkout.mp3}
+  contrasts:
+    - letter: a
+      audio: sound-a.mp3
+      pairs:
+        - [{word: pen, image: sounds-pen.jpg, audio: sounds-pen.mp3}, {word: pan, image: sounds-pan.jpg, audio: sounds-pan.mp3}]
+        - [{word: men, image: sounds-men.jpg, audio: sounds-men.mp3}, {word: man, image: sounds-man.jpg, audio: sounds-man.mp3}]
+    - letter: i
+      audio: sound-i.mp3
+      pairs:
+        - [{word: pen, image: sounds-pen.jpg, audio: sounds-pen.mp3}, {word: pin, image: sounds-pin.jpg, audio: sounds-pin.mp3}]
+        - [{word: peg, image: sounds-peg.jpg, audio: sounds-peg.mp3}, {word: pig, image: sounds-pig.jpg, audio: sounds-pig.mp3}]
+    - letter: o
+      audio: sound-o.mp3
+      pairs:
+        - [{word: leg, image: sounds-leg.jpg, audio: sounds-leg.mp3}, {word: log, image: sounds-log.jpg, audio: sounds-log.mp3}]
+        - [{word: pets, image: sounds-pets.jpg, audio: sounds-pets.mp3}, {word: pots, image: sounds-pots.jpg, audio: sounds-pots.mp3}]
+    - letter: u
+      audio: sound-u.mp3
+      pairs:
+        - [{word: net, image: sounds-net.jpg, audio: sounds-net.mp3}, {word: nut, image: sounds-nut.jpg, audio: sounds-nut.mp3}]
+        - [{word: bench, image: sounds-bench.jpg, audio: sounds-bench.mp3}, {word: bunch, image: sounds-bunch.jpg, audio: sounds-bunch.mp3}]
+
 sections:
   - id: vocabulary
     title: Vocabulary
